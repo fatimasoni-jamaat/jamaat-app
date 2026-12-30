@@ -78,6 +78,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .app .hint{outline:3px solid var(--pen);outline-offset:3px}
 .app .hint:focus-visible{box-shadow:0 0 0 3px var(--color-page),0 0 0 11px var(--color-action)} /* focus must still show on the outlined control */
 .phone h2:focus{outline:0} /* focus lands here so the screen name is read out; it is not a control */
+.team-note{color:var(--pen);font-size:var(--text-caption);border:1px dashed var(--pen);border-radius:var(--corner-small);padding:8px 12px}
 .app .tabbar .hint{outline-offset:-1px}
 /* rows have no side padding, so their outline sits 8px out, clear of the date tile and chip */
 .app .row.hint,.app .event.hint{outline:0;box-shadow:none}
@@ -199,7 +200,7 @@ const base=()=>({phase:1,its:'00000001',code:'123456',via:{wa:true,sms:true,em:t
   {id:'tnc',t:'TNC update for February',ty:'TNC',when:'Feb 5',b:'Sample text for a TNC notice.'},
   {id:'park2',t:'New parking rules at the masjid',ty:'General',when:'Nov 14, 2026',old:1,b:'Sample text for an older notice that only turns up in search.'}],
  msg:{t:'Niyaz timing change on Wednesday',b:'Iftar and Niyaz on Wednesday now starts at 5:15 PM.',ty:'Miqaat',imp:true},slot:'',sent:0,
- fday:'Mon',fmb:{},fsaved:'',dq:'',dtab:'people',person:0,bq:'',bcat:'',biz:0,
+ fday:'Mon',fmb:{},fsaved:'',dq:'',person:0,bq:'',bcat:'',biz:0,
  addr:'123 Sample Street',pend:'',
  reqs:[{ty:'Relay access',tx:'Please add my mother to relay access.',st:'Answered',an:'Done. She can open Relay from the app today.'}],rq:0,rty:'Question to a committee',rtx:'Can the women’s section have more seating for seniors?',anon:true,
  pe:{st:'',n:'Housewarming',guests:[],ok:'',up:''},gits:'00000003',sv:'',play:false
@@ -235,6 +236,8 @@ function answer(id){const r=S.rsvp[id];if(!r)return'';if(r.p)return r.p[0]+r.p[1
 const sentTo=()=>{const p=[S.via.wa&&'WhatsApp',S.via.sms&&'text'].filter(Boolean).join(' and '),a=[p&&`by ${p} to the number ending in 42`,S.via.em&&'by email to z•••@•••.com'].filter(Boolean);return `Sent ${a.join(', and ')}.`};
 const date=e=>`${e.w}, Feb ${e.d}`;
 const tag_=id=>{const r=S.rsvp[id];if(!r)return EV[id].rsvp?['RSVP','ask']:'';if(r.p)return[r.p[0]+r.p[1]?'Going':'Not going',''];return[r.n?`${r.n} going`:'Not going','']};
+/* blue, because it is a note for the team and not part of the app */
+const optional=()=>S.phase===1?'<p class="team-note">Key contacts: optional in phase one. Ask the team when this should come in.</p>':'';
 const evBtn=(at,w,d,m,n,s,g)=>`<button class="event" ${at}><span class="date ${m?'main':''}">${mid(w)}<b class="label">${d}</b></span><span class="words"><b>${n}</b><span class="caption">${s}</span></span>${g?`<span class="chip status ${g[1]}">${mid(g[0])}${g[1]==='ask'?'<span class="sr-only">, not answered yet</span>':''}</span>`:''}</button>`;
 const evRow=id=>{const e=EV[id];return evBtn(`data-act="open:${id}"`,e.w,e.d,e.miq,e.n,`${e.t}${e.miq?', Miqaat':''}${S.rsvp[id]&&S.rsvp[id].p?`. ${answer(id)}`:''}`,tag_(id))};
 const evs=a=>list(a,'events');
@@ -289,19 +292,21 @@ myrsvps:{t:'My RSVPs',tab:'calendar',up:'calendar',r:['1.14','1.15'],
  b:()=>`<p class="quiet-text">Your household’s answers.</p>${evs(Object.keys(S.rsvp).map(evRow))}`},
 count:{t:'RSVP count',tab:'home',up:'me',r:['1.16'],q:['rsvp'],a:'Only organizers see this. It shows totals, not names, until the team agrees otherwise.',
  b:()=>{const r=S.rsvp.c,n=r?(r.p?r.p[1]:r.n):0;return `<h3 class="big">Iftar and Niyaz</h3><p>Wed, Feb 10, 5:00 PM</p><div class="card"><p class="caption">People coming</p><h3>${212+n}</h3></div>${rows([row('Households answered','','58'),row('Not going','','9'),row('Last updated','','Just now')])}`}},
-me:{t:'Me',tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16']:['2.4','2.5','1.4'],a:'The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
- b:()=>`<h3 class="big">Your name</h3><p class="quiet-text">ITS ending in 0001</p>${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[])])}<h3 class="heading">Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
+contacts:{t:'Key contacts',tab:'home',up:'me',r:['2.3'],q:()=>S.phase===1?['contacts']:0,a:'Optional in phase one, until the team decides. The document only mentions key contacts as the minimum if the phase two directory is delayed. They sit under Me so they do not need the Services tab, and they stay here in later phases.',
+ b:()=>`${optional()}<p class="quiet-text">Whom to ask about what.</p>${rows(CONTACTS.map(c=>row(c[0],c[1],'Call or message')))}`},
+me:{t:'Me',tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16','2.3']:['2.4','2.5','1.4','2.3'],q:()=>S.phase===1?['contacts']:0,a:'The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
+ b:()=>`<h3 class="big">Your name</h3><p class="quiet-text">ITS ending in 0001</p>${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[]),row('Key contacts','Whom to ask about what','','data-go="contacts"')])}${optional()}<h3 class="heading">Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
  f:()=>act('Log out','logout')},
 
 services:{t:'Services',tab:'services',r:()=>S.phase===2?['2.1','2.3','2.6','2.8']:['3.1','3.3','3.6'],a:'One new tab holds everything phases two and three add, so the tabs members already know never move.',
- b:()=>{const t=(n,s,g)=>`<button data-go="${g}">${n}<span class="caption">${s}</span></button>`;return `<div class="doors">${t('FMB meals','Menu, sizes, cancel','fmb')}${t('Member directory','People and key contacts','directory')}${t('Businesses','Find local services','biz')}${t('Resources','Madresa, Relay and more','resources')}${S.phase>2?t('Requests','Ask and get an answer','requests')+t('Private events','Host and invite','pehost')+t('Toloba','Sports schedule','group'):''}</div>${S.phase>2?`<h3 class="heading">For the app team</h3>${rows([row('What members are using','','View','data-go="insight"')])}`:''}`}},
+ b:()=>{const t=(n,s,g)=>`<button data-go="${g}">${n}<span class="caption">${s}</span></button>`;return `<div class="doors">${t('FMB meals','Menu, sizes, cancel','fmb')}${t('Member directory','Search for a member','directory')}${t('Businesses','Find local services','biz')}${t('Resources','Madresa, Relay and more','resources')}${S.phase>2?t('Requests','Ask and get an answer','requests')+t('Private events','Host and invite','pehost')+t('Toloba','Sports schedule','group'):''}</div>${S.phase>2?`<h3 class="heading">For the app team</h3>${rows([row('What members are using','','View','data-go="insight"')])}`:''}`}},
 fmb:{t:'FMB meals',tab:'services',up:'services',r:['2.1','2.2'],q:['fmb'],a:'Size names are placeholders until the new Tiffin sizes are known.',
  b:()=>`<p>Meals for your household this week. Anyone in the family can change them.</p>${S.fsaved?`<div class="notice"><b>${S.fsaved}</b></div>`:''}${rows(Object.keys(FMB).map(d=>row({Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'}[d],FMB[d].join(', '),S.fmb[d]==='off'?'Cancelled':S.fmb[d]?'Changed':'Medium',`data-act="fday:${d}"`)))}`},
 fmbday:{t:'Change meal',tab:'services',up:'fmb',r:['2.1'],q:['fmb'],
  b:()=>`<h3 class="big">${{Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'}[S.fday]}</h3>${FMB[S.fday].map((m,i)=>{const v=(Array.isArray(S.fmb[S.fday])?S.fmb[S.fday]:[])[i]||'Medium';return `<div class="stack"><p class="strong-text">${m}</p><div class="sizes" role="group" aria-label="${m} size">${['None','Small','Medium','Large'].map(z=>`<button data-act="size:${i}:${z}" aria-pressed="${z===v}">${mid(z)}</button>`).join('')}</div></div>`}).join('')}`,
  f:()=>act('Save meal','savemeal','go')+act('Cancel this day’s meal','cancelmeal')},
-directory:{t:'Directory',tab:'services',up:'services',r:['2.3'],q:['priv','contacts'],a:'Key contacts are their own list, so they can ship first if the full directory is delayed.',
- b:()=>{const q=S.dq.toLowerCase(),l=PEOPLE.map((p,i)=>[p,i]).filter(([p])=>p[0].toLowerCase().includes(q));return `<div class="choices" role="group" aria-label="Show">${choice('People','dtab=people',S.dtab==='people')}${choice('Key contacts','dtab=key',S.dtab==='key')}</div>${S.dtab==='key'?`<p class="quiet-text">Whom to ask about what.</p>${rows(CONTACTS.map(c=>row(c[0],c[1],'Call or message')))}`:inp('Search by name','dq','','type="search"')+(l.length?rows(l.map(([p,i])=>row(p[0],'','',`data-act="person:${i}"`))):'<p>No one matches that name. Check the spelling.</p>')}`}},
+directory:{t:'Directory',tab:'services',up:'services',r:['2.3'],q:['priv'],a:'Key contacts are their own screen under Me, so they can ship before the full directory. This screen links to them.',
+ b:()=>{const q=S.dq.toLowerCase(),l=PEOPLE.map((p,i)=>[p,i]).filter(([p])=>p[0].toLowerCase().includes(q));return `${inp('Search by name','dq','','type="search"')+(l.length?rows(l.map(([p,i])=>row(p[0],'','',`data-act="person:${i}"`))):'<p>No one matches that name. Check the spelling.</p>')}<h3 class="heading">Not sure whom to ask?</h3>${rows([row('Key contacts','Whom to ask about what','','data-go="contacts"')])}`}},
 person:{t:'Member',tab:'services',up:'directory',r:['2.3'],q:['priv'],a:'Shows only what the member has chosen to share.',
  b:()=>`<div class="img logo"><span>Photo</span></div><h3 class="big">${PEOPLE[S.person][0]}</h3>${rows([row('Phone','Shared by this member','Call or message'),row('Email','Shared by this member','Email'),row('Address','Not shared')])}`},
 household:{t:'My household',tab:'home',up:'me',r:['2.4'],q:['hh'],
@@ -400,12 +405,14 @@ const F=[
  {s:'home',h:act_('notice:relay'),say:'Tap the pinned notice'},{s:'notice',h:'.tabbar '+go_('notices'),say:'Tap Notices'},{s:'notices',h:'[data-bind=q]',say:'Search for “parking”'},{s:'notices',c:'Search results include old notices',d:s=>s.q='parking',h:act_('notice:park2'),say:'Tap the older notice'},{s:'notice',d:s=>s.nid='park2'}]},
 {id:'organize',ph:1,n:'Check the RSVP count',w:'For an organizer. Proposed, not yet agreed.',st:[
  {s:'home',h:go_('me'),say:'Tap the person icon'},{s:'me',h:go_('count'),say:'Tap “See count”'},{s:'count'}]},
+{id:'contact',ph:1,n:'Find whom to ask',w:'Key contacts under Me. Optional in phase one: the team has not decided when this comes in.',st:[
+ {s:'home',h:go_('me'),say:'Tap the person icon'},{s:'me',h:go_('contacts'),say:'Tap Key contacts'},{s:'contacts'}]},
 {id:'comms',ph:1,par:1,n:'Send a notice',w:'For senders and approvers, in the communications app. This runs alongside all three phases.',st:[
  {s:'compose',h:go_('review'),say:'Tap “Send for approval”'},{s:'review',h:'[data-set="slot=8:30 PM"]',say:'Pick a clear time and approve'},{s:'sched',d:s=>s.slot='8:30 PM',h:act_('publish'),say:'The send time arrives'},{s:'notice',c:'The member sees it',d:s=>{s.sent=1;s.notices.unshift({id:'new',t:s.msg.t,b:s.msg.b,ty:s.msg.ty,when:'Just now',pin:'Pinned until Wed, Feb 10'});s.nid='new'}}]},
 {id:'fmb',ph:2,n:'Change FMB meals',w:'Choose a size for each dish, or cancel the day.',st:[
  {s:'home',h:go_('fmb'),say:'Tap tonight’s meal'},{s:'fmb',h:act_('fday:Tue'),say:'Tap Tuesday'},{s:'fmbday',d:s=>s.fday='Tue',h:act_('size:0:Large'),say:'Pick sizes, then save'},{s:'fmb',c:'Meal saved',d:s=>{s.fmb.Tue=['Large','Medium','Medium'];s.fsaved='Meal saved for Tue'}}]},
 {id:'person',ph:2,n:'Find a person or contact',w:'Search members, or see whom to ask about what.',st:[
- {s:'services',h:go_('directory'),say:'Tap Member directory'},{s:'directory',h:act_('person:6'),say:'Tap a name'},{s:'person',d:s=>s.person=6,h:'.back',say:'Go back, then Key contacts'},{s:'directory',c:'Key contacts',d:s=>s.dtab='key'}]},
+ {s:'services',h:go_('directory'),say:'Tap Member directory'},{s:'directory',h:act_('person:6'),say:'Tap a name'},{s:'person',d:s=>s.person=6,h:'.back',say:'Go back to the directory'},{s:'directory',h:go_('contacts'),say:'Tap Key contacts'},{s:'contacts'}]},
 {id:'biz',ph:2,n:'Find a local business',w:'Start from a need, not a name.',st:[
  {s:'services',h:go_('biz'),say:'Tap Businesses'},{s:'biz',h:'[data-set="bcat=Health"]',say:'Tap Health'},{s:'biz',c:'Health listings',d:s=>s.bcat='Health',h:act_('biz:0'),say:'Tap a business'},{s:'bizone',d:s=>s.biz=0}]},
 {id:'house',ph:2,n:'Update my household',w:'Ask for a change and see that it is being checked.',st:[
@@ -466,7 +473,7 @@ function mark(ph,sc){const st=flow&&flow.st[step];if(!st||!st.h)return;const t=p
 function news(sc,before,b){
  const n=texts(sc,'.notice:not(.error)').filter(t=>!before.includes(t));if(n.length)return n.join('. ');
  if(/"(n|p0|p1):/.test(b)){const s=sc.querySelector(b).closest('.stepper');return `${s.getAttribute('aria-label')}: ${s.querySelector('output').textContent}`}
- if(/"(q|dq|bq|type=|mine=|dtab=|bcat=|week:)/.test(b)){const c=sc.querySelectorAll('li').length,w=sc.querySelector('.week b');return `${w?w.textContent+', ':''}${c===1?'1 item':c+' items'}`}
+ if(/"(q|dq|bq|type=|mine=|bcat=|week:)/.test(b)){const c=[...sc.querySelectorAll('li')].filter(l=>!l.querySelector('[data-go=contacts]')).length,w=sc.querySelector('.week b');return `${w?w.textContent+', ':''}${c===1?'1 item':c+' items'}`}
  return ''}
 function side(change=''){
  const a=document.activeElement,k=a&&(a.dataset.flow?`[data-flow="${a.dataset.flow}"]`:a.dataset.step?`[data-step="${a.dataset.step}"]`:'');
@@ -478,7 +485,7 @@ function side(change=''){
  document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.phase===S.phase));
  const s=SC[cur];const r=val(s.r)||[];
  const tag=t=>t?`<span class="tag ${t==='Decided'?'dec':'prop'}">${t}</span>`:'';
- $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${s.q?`<h3>Still to settle</h3><ul>${s.q.map(k=>`<li>${Q[k]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Black and white on purpose, so we can focus on the flow. Blue is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
+ $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${val(s.q)?`<h3>Still to settle</h3><ul>${val(s.q).map(k=>`<li>${Q[k]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Black and white on purpose, so we can focus on the flow. Blue is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
  if(k){const e=$(k);(e&&!e.disabled?e:$('[data-step]:not(:disabled)')||$('#restart')).focus({preventScroll:true})}
  const guide=flow?`Step ${step+1} of ${flow.st.length}. ${last?'End of this journey':st.say}`:'';
  const both=[change,guide!==told?guide:''].filter(Boolean).join('. ');told=guide;if(both)say(both);

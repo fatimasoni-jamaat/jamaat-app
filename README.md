@@ -31,7 +31,7 @@ To change the whole system, pick settings on the page, press **Copy settings** a
 
 After changing either file, run `sh design/stamp.sh` before committing. It updates the `?v=` on the style links so browsers fetch the new styles straight away.
 
-The clickable prototype uses these files, so all 42 screens follow them. It replaces the typeface, corners, lace and palette with plain low-fi ones. `directions.html` and `colours.html` are earlier explorations and keep their own styles.
+The clickable prototype uses these files, so all 43 screens follow them. It replaces the typeface, corners, lace and palette with plain low-fi ones. `directions.html` and `colours.html` are earlier explorations and keep their own styles.
 
 ## Source
 
@@ -44,6 +44,7 @@ All names, events, menus, businesses and numbers are invented. Nothing connects 
 - Login codes go out by WhatsApp, text and email, as on the ITS site. Requirement 1.1 mentions only the phone number.
 - One RSVP per household, with a headcount.
 - Household details are view-only in phase one and editable in phase two. The document's summary and requirement 2.4 disagree on the phase.
+- Key contacts sit under Me from phase one, marked as optional. The team still needs to decide when they come in: the document mentions them only as the minimum if the phase two directory is delayed (2.3), and asks whether to move them up.
 - Phases two and three add a single Services tab, so existing tabs never move.
 - Address changes are approved in Rock before they are saved.
 - Tiffin size names, business categories, help contacts, code expiry and attempt limits are placeholders.

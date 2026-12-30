@@ -29,6 +29,8 @@ Icons are from [Phosphor](https://phosphoricons.com) (MIT licence), built into t
 
 To change the whole system, pick settings on the page, press **Copy settings** and paste the `--set-` lines over the ones in `tokens.css`. Set the palette with `data-palette` on the page's `<html>` element. `--set-font-shift` belongs to the typeface, so change the two together.
 
+After changing either file, run `sh design/stamp.sh` before committing. It updates the `?v=` on the style links so browsers fetch the new styles straight away.
+
 The clickable prototype uses these files, so all 42 screens follow them. It replaces the typeface, corners, lace and palette with plain low-fi ones. `directions.html` and `colours.html` are earlier explorations and keep their own styles.
 
 ## Source

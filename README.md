@@ -18,7 +18,7 @@ Icons are from [Phosphor](https://phosphoricons.com) (MIT licence), built into t
 
 ## Visual directions
 
-`prototype/directions.html` shows three looks (Familiar, Festive, Clear) on the same Home, Calendar and RSVP screens, for the team to react to. None is chosen yet. It loads typefaces from Google Fonts, so open it online to see the intended type.
+`prototype/directions.html` shows three looks (Familiar, Festive, Clear) on the same Home, Calendar and RSVP screens, for the team to react to. The rounded shapes and placement of Festive are the preferred base, and its colours were rejected. `prototype/colours.html` tries six new palettes on that base. It loads typefaces from Google Fonts, so open it online to see the intended type.
 
 ## Source
 

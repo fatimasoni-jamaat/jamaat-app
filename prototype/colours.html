@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamaat app: colour options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebed;color:#1c2329;font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+h1,h2,h4,h5,p,ul{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #0a58b0;outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:16px 24px;background:#fff;border-bottom:1px solid #aab3ba}
+.head h1{font-size:18px;font-weight:600;margin-right:auto}
+.seg{display:inline-flex;border:1px solid #1c2329;border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:8px 16px;min-height:44px}
+.seg button+button{border-left:1px solid #1c2329}
+.seg [aria-pressed=true]{background:#1c2329;color:#fff}
+main{max-width:1100px;margin:0 auto;padding:24px}
+main p{max-width:70ch}
+.pal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:24px 0 32px}
+.pal button{background:#fff;border:2px solid transparent;border-radius:16px;padding:16px;text-align:left;font-weight:600}
+.pal button[aria-pressed=true]{border-color:#1c2329}
+.pal span{display:flex;height:40px;border-radius:8px;overflow:hidden;margin-bottom:8px;border:1px solid #0002}
+.pal i{flex:1}.pal i:first-child{flex:2}
+h2{font-size:24px;font-weight:600}
+.row3{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px}
+.all{margin-top:48px;padding-top:24px;border-top:2px solid #1c2329}
+figure{margin:0}figcaption{font-weight:600;margin-bottom:8px}
+
+/* ===== the app: rounded shapes and placement from "Festive". Colour only through variables ===== */
+.ph{width:320px;height:680px;border:2px solid #1c2329;border-radius:32px;overflow:hidden;display:flex;flex-direction:column;background:var(--page);color:var(--ink);font:17px/1.35 "Baloo Bhaijaan 2","Trebuchet MS",sans-serif}
+.top{flex:none;position:relative;background:var(--head);padding:24px 16px 16px;margin-bottom:8px}
+.top h4{font-size:29px;font-weight:700;line-height:1.1}
+.top p{font-size:16px;color:var(--mute)}
+.lace .top::after,.lace .card::after{content:"";position:absolute;left:0;right:0;top:100%;height:13px;background:var(--trim);-webkit-mask:var(--m);mask:var(--m);--m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='13'%3E%3Cpath fill-rule='evenodd' d='M0 0h20a10 12 0 01-20 0zM12.3 5.5a2.3 2.3 0 10-4.6 0 2.3 2.3 0 004.6 0z'/%3E%3C/svg%3E") repeat-x center top/20px 13px}
+.lace .card::after{background:var(--cb)}
+.bd{flex:1;overflow:hidden;padding:16px 16px 0}
+.bd>*+*{margin-top:16px}
+.note{background:var(--soft);border-radius:16px;padding:8px 16px}
+.note b{display:block;line-height:1.25}.note small{font-size:15px;color:var(--mute)}
+.card{position:relative;background:var(--cb);color:var(--cf);border-radius:24px;padding:16px}
+.lace .card{border-radius:24px 24px 0 0;margin-bottom:29px}
+.card small{font-size:15px;color:var(--cm)}
+.card h4{font-size:26px;font-weight:700;line-height:1.15}
+.btn{display:grid;place-items:center;min-height:50px;padding:4px 16px 0;border-radius:26px;background:var(--main);color:#fff;font-weight:700;font-size:18px}
+.card .btn{margin-top:16px;background:var(--bb);color:var(--bf)}
+.btn.alt{background:var(--soft);color:var(--main)}
+.bd h5{font-size:20px;font-weight:700;line-height:1.2}
+.ev{display:flex;gap:12px;align-items:center;padding:8px 0}
+.ev>div:last-of-type{flex:1;min-width:0}
+.ev b{display:block;line-height:1.25}.ev small{font-size:15px;color:var(--mute)}
+.dt{width:52px;height:52px;border-radius:16px;background:var(--head);display:grid;align-content:center;justify-items:center;line-height:1;font-size:14px;padding-top:4px;flex:none}
+.dt b{font-size:22px;line-height:1!important}
+.m .dt{background:var(--main);color:#fff}
+.st{flex:none;display:grid;place-items:center;font-size:14px;font-weight:600;border-radius:14px;min-height:28px;padding:3px 12px 0;background:var(--head);line-height:1}
+.st.ask{background:var(--page);color:var(--main);box-shadow:inset 0 0 0 2px var(--main)}
+.nav{flex:none;display:flex;background:#fff;padding:8px 0}
+.nav span{flex:1;display:grid;justify-items:center;font-size:13px;color:var(--mute)}
+.nav .on{color:var(--main);font-weight:700}
+.nav svg{width:24px;height:24px;fill:currentColor}
+.menu{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.menu li{background:var(--soft);border-radius:16px;padding:6px 14px 3px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pick button{height:52px;border:0;border-radius:16px;background:var(--soft);font-size:22px;font-weight:600;padding:4px 0 0}
+.pick [aria-pressed=true]{background:var(--main);color:#fff}
+.ft{flex:none;padding:16px;display:grid;gap:8px}
+@media(max-width:700px){.row3{flex-wrap:nowrap;overflow-x:auto;margin-inline:-24px;padding:0 24px 16px}}
+</style>
+</head>
+<body>
+<header class="head"><h1>Jamaat app: colour options</h1>
+<div class="seg" role="group" aria-label="Main card"><button data-card="soft">Soft card</button><button data-card="strong">Strong card</button></div>
+<div class="seg" role="group" aria-label="Lace edge"><button data-lace="1">Lace edge</button><button data-lace="0">Plain edge</button></div></header>
+<main id="m"></main>
+<script>
+const P=[
+{k:'navy',n:'Navy',w:'Close to what members know from ITS, without the gold.',main:'#1f3b73',head:'#d9e4f5',soft:'#edf2fa',page:'#fbfcff',ink:'#14213d',mute:'#4c5b78'},
+{k:'emerald',n:'Emerald',w:'A traditional green, kept cool and fresh.',main:'#1b5e3b',head:'#d8eadd',soft:'#ecf5ee',page:'#fbfdfb',ink:'#12291c',mute:'#466052'},
+{k:'topi',n:'White and gold',w:'From the topi: white and charcoal, with gold only as a trim.',main:'#35322c',head:'#f4f3f0',soft:'#f6f5f2',page:'#ffffff',ink:'#24221e',mute:'#625e55',trim:'#c79c37'},
+{k:'indigo',n:'Indigo',w:'A relative of the Biz Connect purple, so the two feel like family.',main:'#453a94',head:'#e2dff6',soft:'#f1effb',page:'#fdfcff',ink:'#211b45',mute:'#595479'},
+{k:'brick',n:'Chicago brick',w:'Warm and local. The boldest of the six.',main:'#963d29',head:'#f5dfd7',soft:'#fbf0ec',page:'#fffdfc',ink:'#3a1a12',mute:'#73524a'},
+{k:'slate',n:'Slate',w:'Almost neutral. Photos and notices bring the colour.',main:'#3c4b59',head:'#e1e7ec',soft:'#f0f3f5',page:'#ffffff',ink:'#1e2831',mute:'#54626e'}];
+const h=location.hash.slice(1).split('-');
+let c=P.some(p=>p.k===h[0])?h[0]:'navy',card=h[1]==='strong'?'strong':'soft',lace=h[2]==='plain'?0:1,n=3;
+/* Phosphor icons, MIT licence */
+const I={"home": "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z", "homeF": "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z", "cal": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z", "calF": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z", "bell": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z", "bellF": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z"};
+const css=p=>`--main:${p.main};--head:${p.head};--soft:${p.soft};--page:${p.page};--ink:${p.ink};--mute:${p.mute};--trim:${p.trim||p.head};`+(card==='strong'?`--cb:${p.main};--cf:#fff;--cm:${p.head};--bb:#fff;--bf:${p.main}`:`--cb:${p.head};--cf:${p.ink};--cm:${p.mute};--bb:${p.main};--bf:#fff`);
+const nav=a=>`<div class="nav">${[['home','Home'],['cal','Calendar'],['bell','Notices']].map(([k,l])=>`<span class="${a===k?'on':''}"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="${I[a===k?k+'F':k]}"/></svg>${l}</span>`).join('')}</div>`;
+const ev=(w,d,t,s,st,m)=>`<div class="ev ${m?'m':''}"><div class="dt">${w}<b>${d}</b></div><div><b>${t}</b><small>${s}</small></div>${st?`<span class="st ${st==='RSVP'?'ask':''}">${st}</span>`:''}</div>`;
+const S={
+Home:()=>`<div class="top"><h4>Salaam, Member</h4><p>Monday, February 8</p></div><div class="bd"><div class="note"><b>Relay on Friday, Feb 19: arrive early</b><small>Pinned notice</small></div><div class="card"><small>Waiting for your answer</small><h4>Iftar and Niyaz</h4><p>Wed, Feb 10, 5:00 PM</p><span class="btn">See menu and RSVP</span></div><h5>Next two weeks</h5><div style="margin-top:0">${ev('Mon',8,'Iftar and Niyaz','5:00 PM','4 going',1)}${ev('Tue',9,'Madresa parents’ evening','8:30 PM')}</div></div>${nav('home')}`,
+Calendar:()=>`<div class="top"><h4>Calendar</h4><p>February 8 to 14</p></div><div class="bd"><div>${ev('Mon',8,'Iftar and Niyaz','5:00 PM','4 going',1)}${ev('Tue',9,'Madresa parents’ evening','8:30 PM')}${ev('Wed',10,'Iftar and Niyaz','5:00 PM','RSVP',1)}${ev('Thu',11,'Miqaat majlis','7:00 PM','',1)}${ev('Thu',11,'Seniors’ social','10:00 AM')}${ev('Sat',13,'Family craft morning','11:00 AM','RSVP')}</div></div>${nav('cal')}`,
+RSVP:()=>`<div class="top"><h4>Iftar and Niyaz</h4><p>Wed, Feb 10, 5:00 PM</p></div><div class="bd"><h5>Menu</h5><ul class="menu" style="margin-top:8px"><li>Dates and sherbet</li><li>Kari chawal</li><li>Vegetable cutlets</li><li>Fruit cream</li></ul><h5>How many from your household?</h5><div class="pick" style="margin-top:8px">${[1,2,3,4,5,6,7,8].map(i=>`<button data-n="${i}" aria-pressed="${i===n}">${i}</button>`).join('')}</div></div><div class="ft"><span class="btn">Save RSVP</span><span class="btn alt">We are not going</span></div>`};
+const phone=(p,s,cap)=>`<figure><figcaption>${cap}</figcaption><div class="ph ${lace?'lace':''}" style="${css(p)}">${S[s]()}</div></figure>`;
+const m=document.getElementById('m');
+function draw(){const p=P.find(x=>x.k===c);
+ m.innerHTML=`<p>The same rounded shapes and placement in six colours. Pick a colour, then try the card and edge switches at the top. The page address remembers your choice, so you can copy it to share.</p>
+ <div class="pal">${P.map(x=>`<button data-c="${x.k}" aria-pressed="${x.k===c}"><span><i style="background:${x.main}"></i><i style="background:${x.trim||x.head}"></i><i style="background:${x.soft}"></i></span>${x.n}</button>`).join('')}</div>
+ <h2>${p.n}</h2><p>${p.w}</p><div class="row3">${Object.keys(S).map(s=>phone(p,s,s)).join('')}</div>
+ <section class="all"><h2>All six side by side</h2><div class="row3">${P.map(x=>phone(x,'Home',x.n)).join('')}</div></section>`;
+ document.querySelectorAll('[data-card]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.card===card));
+ document.querySelectorAll('[data-lace]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.lace===lace));
+ try{history.replaceState(null,'','#'+[c,card,lace?'lace':'plain'].join('-'))}catch(e){}}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.c)c=d.c;if(d.card)card=d.card;if(d.lace)lace=+d.lace;if(d.n)n=+d.n;draw();
+ const t=d.c?`[data-c="${d.c}"]`:d.n?`[data-n="${d.n}"]`:'';t&&document.querySelector(t).focus({preventScroll:true})});
+draw();
+</script>
+</body>
+</html>

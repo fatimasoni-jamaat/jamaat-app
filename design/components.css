@@ -1,7 +1,7 @@
 /* Jamaat app starter components. Every size and colour comes from tokens.css.
    .is-pressed and .is-focus only exist to show those states on the component page. */
 
-.app { background: var(--color-page); color: var(--color-text); font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--set-font); }
+.app { overflow-wrap: break-word; background: var(--color-page); color: var(--color-text); font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--set-font); }
 .app :where(h1, h2, h3, h4, p, ul, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
 .app :where(button, input) { font: inherit; color: inherit; }
 .app :where(button:not(:disabled), label) { cursor: pointer; }
@@ -16,6 +16,9 @@
 .strong-text { font-weight: var(--weight-medium); }
 .heading { font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
 
+/* Read out by screen readers, not shown */
+.sr-only { position: absolute; width: var(--line); height: var(--line); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 /* Button */
 .btn { display: flex; align-items: center; justify-content: center; gap: var(--space-1); width: 100%; min-height: var(--height-control); padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--corner-control); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); }
 .app .btn { color: var(--color-on-action); font-weight: var(--weight-bold); }
@@ -28,7 +31,7 @@
 @media (prefers-reduced-motion: reduce) { .btn .spin { animation: none; } }
 
 /* Chip and status */
-.chip { display: inline-grid; place-items: center; flex: none; min-height: var(--height-chip); padding: 0 var(--space-2); border-radius: var(--corner-chip); background: var(--color-soft); }
+.chip { position: relative; max-width: 100%; display: inline-grid; place-items: center; flex: none; min-height: var(--height-chip); padding: 0 var(--space-2); border-radius: var(--corner-chip); background: var(--color-soft); }
 .chip.status { background: var(--color-tint); font-size: var(--text-caption); font-weight: var(--weight-medium); }
 .chip.ask { background: var(--color-page); color: var(--color-action); box-shadow: inset 0 0 0 var(--line-strong) currentColor; }
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; }
@@ -42,8 +45,8 @@
 .words { overflow-wrap: anywhere; }
 
 /* Event row */
-.event { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
-.event > .words { flex: 1; min-width: 0; text-box: trim-both cap alphabetic; }
+.event { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
+.event > .words { flex: 1; min-width: min(100%, 5em); text-box: trim-both cap alphabetic; }
 button.event { width: 100%; border: 0; background: none; text-align: left; }
 button.event:active { background: var(--color-soft); }
 .event .caption { display: block; }
@@ -88,8 +91,9 @@ button.notice:active { background: var(--color-soft-pressed); }
 
 /* Checkbox tile */
 .app legend { padding: 0; margin-bottom: var(--space-2); }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--text-caption) * 5.5), 1fr)); gap: var(--space-1); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--text-caption) * 5.5)), 1fr)); gap: var(--space-1); }
 .tile { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: calc(var(--height-control) * 2); padding: var(--space-2) var(--space-half); border: var(--line) solid var(--color-border); border-radius: var(--corner-small); background: var(--color-bar); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.tile .label { max-width: 100%; text-align: center; overflow-wrap: anywhere; }
 .tile input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
 .tile .tick { position: absolute; top: var(--space-1); right: var(--space-1); display: grid; place-items: center; width: calc(var(--size-icon) * .8); height: calc(var(--size-icon) * .8); border-radius: 50%; background: var(--color-action); color: var(--color-on-action); visibility: hidden; }
 .tile .tick svg { width: 70%; height: 70%; fill: none; stroke: currentColor; stroke-width: 3; }
@@ -102,13 +106,14 @@ button.notice:active { background: var(--color-soft-pressed); }
 .top { padding: var(--space-3) var(--space-2) var(--space-2); background: var(--color-tint); --lace-color: var(--color-trim); }
 .top h2 { font-size: var(--text-title); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
 .nav { display: flex; background: var(--color-bar); padding: var(--space-half) 0; }
-.nav button { flex: 1; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: var(--height-control); padding: var(--space-half) 0; border: 0; background: none; font-size: var(--text-caption); color: var(--color-text-quiet); }
+.nav button { flex: 1; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: var(--height-control); padding: var(--space-half) 0; border: 0; background: none; font-size: var(--text-tab); color: var(--color-text-quiet); }
 .nav [aria-current=page] { color: var(--color-action); font-weight: var(--weight-bold); }
 
 /* Compact header for screens below a tab: back button, then a smaller title */
 .top.sub { padding: var(--space-half) var(--space-2) var(--space-1); }
 .top.sub h2 { font-size: var(--text-heading); }
-.top .line { display: flex; align-items: center; min-height: var(--height-control); gap: var(--space-half); }
+.top:not(.sub) .line h2 { min-width: min-content; }
+.top .line { display: flex; flex-wrap: wrap; align-items: center; min-height: var(--height-control); gap: var(--space-half); }
 .top .line h2 { flex: 1; min-width: 0; text-box: trim-both cap alphabetic; }
 .top.over { flex: none; padding-top: var(--space-half); margin-bottom: 0; z-index: 1; }
 
@@ -118,12 +123,13 @@ button.notice:active { background: var(--color-soft-pressed); }
 .app .icon-btn:disabled { color: var(--color-on-disabled); opacity: .4; }
 
 /* List row. A row you can tap ends in an arrow. */
+.rows, .events { list-style: none; }
 .rows { border-top: var(--line) solid var(--color-tint); }
-.row { display: flex; align-items: center; gap: var(--space-1); width: 100%; min-height: calc(var(--height-control) + var(--space-1)); padding: var(--space-1) 0; border: 0; border-bottom: var(--line) solid var(--color-tint); background: none; text-align: left; }
-.row > .words { flex: 1; min-width: 0; text-box: trim-both cap alphabetic; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); width: 100%; min-height: calc(var(--height-control) + var(--space-1)); padding: var(--space-1) 0; border: 0; border-bottom: var(--line) solid var(--color-tint); background: none; text-align: left; }
+.row > .words { flex: 1; min-width: min(100%, 6em); text-box: trim-both cap alphabetic; }
 .row b { display: block; font-weight: var(--weight-medium); line-height: var(--leading-tight); }
 .row .caption { display: block; }
-.row .end { flex: none; text-box: trim-both cap alphabetic; max-width: 45%; text-align: right; font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.row .end { flex: 0 1 auto; margin-left: auto; text-box: trim-both cap alphabetic; text-align: right; font-size: var(--text-caption); font-weight: var(--weight-medium); }
 button.row .end, button.row .icon { color: var(--color-action); }
 button.row:active { background: var(--color-soft); }
 
@@ -139,7 +145,7 @@ button.row:active { background: var(--color-soft); }
 .choices button:disabled { background: var(--color-disabled); color: var(--color-on-disabled); }
 
 /* Size picker: one choice from a short fixed set */
-.sizes { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--space-half); border-radius: var(--corner-small); background: var(--color-soft); }
+.sizes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--text-caption) * 4.4)), 1fr)); padding: var(--space-half); border-radius: var(--corner-small); background: var(--color-soft); }
 .sizes button { display: grid; place-items: center; min-height: var(--height-control); padding: 0; border: 0; border-radius: calc(var(--corner-small) - var(--space-half)); background: none; font-size: var(--text-caption); }
 .sizes [aria-pressed=true] { background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-medium); }
 
@@ -152,7 +158,7 @@ button.row:active { background: var(--color-soft); }
 .stepper output { width: 2ch; text-align: center; font-size: var(--text-card-title); font-weight: var(--weight-bold); }
 
 /* Door: a large tile that leads to a section */
-.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--text-body) * 8.5), 1fr)); gap: var(--space-1); }
+.doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--text-body) * 8.5)), 1fr)); gap: var(--space-1); }
 .doors button { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-1); min-height: calc(var(--height-control) * 2); padding: var(--space-2); border: 0; border-radius: var(--corner-small); background: var(--color-soft); text-align: left; font-weight: var(--weight-bold); line-height: var(--leading-tight); }
 .doors .caption { font-weight: var(--weight-regular); }
 .doors button:active { background: var(--color-soft-pressed); }
@@ -176,3 +182,14 @@ button.row:active { background: var(--color-soft); }
 .stack > .heading:not(:first-child) { margin-top: var(--space-1); }
 .screen { padding: var(--space-2); }
 .top.over + .screen { padding-top: calc(var(--lace-height) + var(--space-2)); }
+
+/* High contrast mode drops backgrounds, so edges and selected states need lines and system colours */
+@media (forced-colors: active) {
+  .app button:not(.event, .icon-btn), .chip, .date, .card, .notice { border: var(--line) solid; }
+  .app [aria-pressed=true], .app .nav [aria-current=page], .date.main { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+  .app :disabled { color: GrayText; }
+  .check input { appearance: auto; -webkit-appearance: auto; }
+  .tile:has(:checked) { border: var(--line-focus) solid Highlight; }
+  .meter { border: var(--line) solid; }
+  .meter i { forced-color-adjust: none; background: Highlight; }
+}

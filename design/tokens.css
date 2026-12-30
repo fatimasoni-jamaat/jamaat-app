@@ -30,6 +30,7 @@
   /* ---------- 3. Roles ---------- */
   /* Text */
   --text-caption: var(--size-small);
+  --text-tab: min(var(--size-small), 17px);  /* tab names stop growing here so four still fit on a phone */
   --text-body: var(--size-body);
   --text-heading: var(--size-1);
   --text-card-title: var(--size-2);

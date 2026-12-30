@@ -15,7 +15,7 @@ Open `prototype/index.html` in any browser. There is no build step. It uses the 
 
 Call, Message, Email and Directions are real links with made-up details, so on a phone they open the matching app. If a newer version is published while the prototype is open, a Refresh button appears.
 
-To demo login problems, use ITS number `00000000` (no access) or code `000000` (wrong code).
+To demo login problems, use ITS number `00000000` (no access) code `000000` (wrong code) or code `111111` (expired code).
 
 Icons are from [Phosphor](https://phosphoricons.com) (MIT licence), built into the file.
 

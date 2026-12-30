@@ -141,6 +141,8 @@ button.notice:active { background: var(--color-soft-pressed); }
 .icon-btn:active { background: var(--color-soft); }
 .app .icon-btn:disabled { color: var(--color-on-disabled); opacity: .4; }
 
+/* A plain list to read, such as a menu. Not chips, which look like buttons */
+.dishes { display: grid; gap: var(--space-1); margin: 0; padding-left: var(--space-3); list-style: disc; }
 /* Row actions, as links that open another app: an icon with its name under it, for rows that offer more than one action */
 .reach { display: flex; flex-wrap: wrap; margin-left: auto; gap: var(--space-1); }
 .reach a { display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-width: calc(var(--height-control) + var(--space-1)); min-height: calc(var(--height-control) + var(--space-1)); padding: var(--space-half) var(--space-1); border: 0; border-radius: var(--corner-small); background: var(--color-soft); color: var(--color-action); font-size: var(--text-caption); font-weight: var(--weight-medium); text-decoration: none; }

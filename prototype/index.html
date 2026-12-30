@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
 <link rel="stylesheet" href="../design/tokens.css?v=ebeb1c10">
-<link rel="stylesheet" href="../design/components.css?v=4b5827b8">
+<link rel="stylesheet" href="../design/components.css?v=818f7f8f">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -149,7 +149,7 @@ const REQ={
 '1.10':['Older notices stay searchable.','A member can find a past notice by keyword.'],
 '1.11':['Notices arrive from the communications app.','An approved message appears without being retyped.'],
 '1.12':['All Jamaat events are in one calendar view.','The week’s events and times are visible at a glance. Miqaats come first.'],
-'1.13':['Menus can be shown on an event.','A member sees the menu before deciding whether to RSVP.'],
+'1.13':['Menus can be shown on an event.','A member sees the menu before deciding whether to RSVP, when the organizer has provided one.'],
 '1.14':['Members can RSVP to a limited set of events, including Niyaz.','They respond from the event, then see what they answered and for how many.'],
 '1.15':['Members can change an RSVP.','The new answer replaces the old one.'],
 '1.16':['Organizers can see the count.','The organizer gets a current total without asking the app team.','Proposed'],
@@ -176,6 +176,8 @@ const REQ={
 const Q={
  pilot:['Does the small Ramzan pilot go ahead, with login, the calendar and Niyaz RSVPs?',1,'The team, in early January','Document, page 10'],
  rsvp:['Which events take RSVPs at launch, and is the answer per person or per household?',1,'Event organizers','Document, page 10'],
+ menu:['Who adds the menu to an event, and where?',1,'Event organizers','Design'],
+ order:['Does “Miqaats come first” mean first within each day, or at the top of the whole week?',1,'The team','Design'],
  cutoff:['What is the cutoff for changing an RSVP?',1,'Event organizers','Document, page 6'],
  flag:['Who sets the access flag for visitors, and when does it end?',1,'Rock administrators','Document, page 10'],
  comms:['Is the communications app separate or built into this one, and when will it be ready?',1,'The team','Document, page 11'],
@@ -198,13 +200,13 @@ const Q={
 
 /* ================= sample data: everything here is invented ================= */
 const EV={
- a:{d:8,w:'Mon',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,menu:['Dates and sherbet','Chicken biryani','Dal and rice','Kheer']},
+ a:{d:8,w:'Mon',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,food:1,menu:['Dates and sherbet','Chicken biryani','Dal and rice','Kheer']},
  b:{d:9,w:'Tue',t:'8:30 PM',n:'Madresa parents’ evening'},
- c:{d:10,w:'Wed',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,menu:['Dates and sherbet','Kari chawal','Vegetable cutlets','Fruit cream']},
+ c:{d:10,w:'Wed',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,food:1,menu:['Dates and sherbet','Kari chawal','Vegetable cutlets','Fruit cream']},
  e:{d:11,w:'Thu',t:'10:00 AM',n:'Seniors’ social'},
  f:{d:11,w:'Thu',t:'7:00 PM',n:'Miqaat majlis',miq:1},
  g:{d:13,w:'Sat',t:'11:00 AM',n:'Family craft morning',rsvp:1},
- h:{d:15,w:'Mon',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1},
+ h:{d:15,w:'Mon',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,food:1},
  i:{d:19,w:'Fri',t:'7:00 PM',n:'Relay',miq:1},
  j:{d:21,w:'Sun',t:'9:00 PM',n:'Toloba basketball'}
 };
@@ -223,7 +225,7 @@ const base=()=>({phase:1,its:'00000001',code:'123456',via:{wa:true,sms:true,em:t
   {id:'tnc',t:'TNC update for February',ty:'TNC',when:'Feb 5',b:'Sample text for a TNC notice.'},
   {id:'park2',t:'New parking rules at the masjid',ty:'General',when:'Nov 14, 2026',old:1,b:'Sample text for an older notice that only turns up in search.'}],
  msg:{t:'Niyaz timing change on Wednesday',b:'Iftar and Niyaz on Wednesday now starts at 5:15 PM.',ty:'Miqaat',imp:true},slot:'',sent:0,
- fday:'Mon',fmb:{},fsaved:'',dq:'',person:0,bq:'',bcat:'',biz:0,did:'',
+ fday:'Mon',fmb:{},fsaved:'',resent:0,dq:'',person:0,bq:'',bcat:'',biz:0,did:'',
  addr:'123 Sample Street',pend:'',
  reqs:[{ty:'Relay access',tx:'Please add my mother to relay access.',st:'Answered',an:'Done. She can open Relay from the app today.'}],rq:0,rty:'Question to a committee',rtx:'Can the women’s section have more seating for seniors?',anon:true,
  pe:{st:'',n:'Housewarming',guests:[],ok:'',up:''},gits:'00000003',sv:'',play:false
@@ -262,16 +264,20 @@ const get=p=>p.split('.').reduce((o,k)=>o[k],S);
 const put=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,i)=>o[i],S)[l]=v};
 const err=()=>S.err?`<div class="notice error" role="alert" id="err"><b>${S.err}</b></div>`:'';
 const ppl=n=>n===1?'1 person':n+' people';
-const parts=e=>S.phase===3&&e.menu;
+const parts=e=>S.phase===3&&e.food;
 function answer(id){const r=S.rsvp[id];if(!r)return'';if(r.p)return r.p[0]+r.p[1]?`Iftar ${r.p[0]}, Niyaz ${r.p[1]}`:'Not going';return r.n?`Going, ${ppl(r.n)}`:'Not going'}
 const sentTo=()=>{const p=[S.via.wa&&'WhatsApp',S.via.sms&&'text'].filter(Boolean).join(' and '),a=[p&&`by ${p} to the number ending in 42`,S.via.em&&'by email to m•••@•••.com'].filter(Boolean);return `Sent ${a.join(', and ')}.`};
 const date=e=>`${e.w}, Feb ${e.d}`;
 const tag_=id=>{const r=S.rsvp[id];if(!r)return EV[id].rsvp?['RSVP','ask']:'';if(r.p)return[r.p[0]+r.p[1]?'Going':'Not going',''];return[r.n?`${r.n} going`:'Not going','']};
+/* home: everything in the next two weeks that is not already higher up the screen */
+const ahead=skip=>[...Array(14)].flatMap((_,i)=>[...(hosted(8+i)?[hostRow()]:[]),...byDay(Object.keys(EV).filter(k=>!S.rsvp[k]&&k!==skip),8+i).map(evRow)]);
 /* calendar: which events show, and the rows for one day (Miqaats first) */
 const shown_=()=>Object.keys(EV).filter(i=>!+S.mine||S.rsvp[i]);
-const dayIds=d=>shown_().filter(i=>EV[i].d===d).sort((a,b)=>(EV[b].miq||0)-(EV[a].miq||0));
+const byDay=(a,d)=>a.filter(i=>EV[i].d===d).sort((a,b)=>(EV[b].miq||0)-(EV[a].miq||0));
+const dayIds=d=>byDay(shown_(),d);
 const hosted=d=>d===20&&S.pe.ok==='yes';
-const dayRows=d=>[...(hosted(d)?[evBtn('data-go="invite"','Sat',20,0,x(S.pe.n),'6:00 PM, private event',['Going',''])]:[]),...dayIds(d).map(evRow)];
+const hostRow=()=>evBtn('data-go="invite"','Sat',20,0,x(S.pe.n),'6:00 PM, private event',['Going','']);
+const dayRows=d=>[...(hosted(d)?[hostRow()]:[]),...dayIds(d).map(evRow)];
 const arrows=(k,title,on,prev,next)=>`<div class="week"><button class="icon-btn" data-act="${k}:0" aria-label="${prev}" title="${prev}" ${on?'':'disabled'}>${ic('l')}</button><b>${title}</b><button class="icon-btn" data-act="${k}:1" aria-label="${next}" title="${next}" ${on?'disabled':''}>${ic('r')}</button></div>`;
 function weekView(){const lo=S.week?15:8,a=[...Array(7)].flatMap((_,i)=>dayRows(lo+i));
  return arrows('week',`Feb ${lo} to ${lo+6}`,S.week,'Previous week','Next week')+(a.length?evs(a):'<p>You have not answered any events this week. Choose All events to find one.</p>')}
@@ -293,38 +299,38 @@ const evs=a=>list(a,'events');
    t title, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
 const SC={
 login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here. Try 00000000 to see someone without access. WhatsApp, text and email match what the ITS site offers today, and all three start ticked so nobody has to choose. Requirement 1.1 mentions only the phone number, so email needs the team’s agreement. The logo is a placeholder.',
- b:()=>`<div class="img logo"><span>Logo</span></div><h3 class="big">Log in with your ITS number</h3><p class="quiet-text">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset><legend class="strong-text">Send the code by</legend><div class="tiles">${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="tile"><input type="checkbox" data-tick="via.${k}" ${flag('via.'+k)} ${S.via[k]?'checked':''}>${ic(k)}${mid(l)}<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5"/></svg></span></label>`).join('')}</div></fieldset>`,
+ b:()=>`<div class="img logo"><span>Logo</span></div><h3 class="big">Log in with your ITS number</h3><p class="quiet-text">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset><legend class="strong-text">Send the code by</legend><div class="tiles">${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="tile"><input type="checkbox" data-tick="via.${k}" ${flag('via.'+k)} ${S.via[k]?'checked':''}>${ic(k)}${mid(l)}<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5"/></svg></span></label>`).join('')}</div></fieldset><p class="quiet-text">New phone number? Update it in ITS, or ask the Jamaat office.</p>`,
  f:()=>act('Send my code','sendcode','go')+`<button class="link" data-go="help">My phone number has changed</button>`},
-code:{t:'Enter your code',bare:1,up:'login',r:['1.1','1.4','1.5'],a:'Any 6 digits work except 000000, which shows the wrong-code message. Three attempts and a 10-minute expiry are our suggestion.',
- b:()=>`<h3 class="big">Enter the code we sent you</h3><p class="quiet-text">${sentTo()} The code works for 10 minutes.</p>${err()}${inp('6-digit code','code','','inputmode="numeric" maxlength="6" autocomplete="one-time-code"','code')}<p class="quiet-text">You will stay logged in on this phone until you log out.</p>`,
- f:()=>act('Log in','login','go',S.tries>2?'disabled':'')+`<button class="link" data-go="help">I did not get a code</button>`},
+code:{t:'Enter your code',bare:1,up:'login',r:['1.1','1.4','1.5'],a:'Any 6 digits work except 000000 (wrong code) and 111111 (expired code). Three attempts, a 10-minute expiry and a 15-minute wait are our suggestion.',
+ b:()=>`<h3 class="big">Enter the code we sent you</h3><p class="quiet-text">${sentTo()} The code works for 10 minutes.</p>${S.resent?'<div class="notice"><b>We sent you a new code.</b> <p>Your old code no longer works.</p></div>':''}${err()}${inp('6-digit code','code','','inputmode="numeric" maxlength="6" autocomplete="one-time-code"','code')}<p class="quiet-text">You will stay logged in on this phone until you log out.</p>`,
+ f:()=>act('Log in','login','go',S.tries>2?'disabled':'')+(S.tries>2?'':'<button class="link" data-act="resend">Send a new code</button>')+`<button class="link" data-go="help">I did not get a code</button>`},
 help:{t:'Login help',bare:1,up:'login',r:['1.2','1.6'],q:['helper'],a:'The contact is a placeholder. The team needs to name who handles this.',
- b:()=>`<h3 class="big">Get back in</h3><h3 class="heading">Your phone number has changed</h3><p>WhatsApp and text codes go to the number in ITS. Update it there, then come back and log in. If ITS has your email, you can get the code by email instead.</p><h3 class="heading">You share a phone with family</h3><p>Ask whoever has the phone to read you the code.</p><h3 class="heading">Still stuck?</h3>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
+ b:()=>`<h3 class="big">Get back in</h3><h3 class="heading">Your phone number has changed</h3><p>WhatsApp and text codes go to the number in ITS. Update it there, then come back and log in. If ITS has your email, you can get the code by email instead.</p><h3 class="heading">You share a phone with family</h3><p>Ask whoever has the phone to read you the code.</p><h3 class="heading">Still stuck?</h3>${rows([reach('Jamaat office','Contact name to be confirmed',callMsg('the Jamaat office',14))])}`,
  f:()=>go('Back to log in','login')},
 noaccess:{t:'No access yet',bare:1,up:'login',r:['1.3','1.2'],q:['flag'],a:'The screen gives a next step but says nothing about the Jamaat or the member record.',
- b:()=>`<h3 class="big">This ITS number does not have access yet</h3><p>If you are visiting or have just moved to Chicago, the Jamaat office can turn on access for you.</p>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
+ b:()=>`<h3 class="big">This ITS number does not have access yet</h3><p>If you are visiting or have just moved to Chicago, the Jamaat office can turn on access for you.</p>${rows([reach('Jamaat office','Contact name to be confirmed',callMsg('the Jamaat office',14))])}`,
  f:()=>go('Try another ITS number','login')},
 
-home:{t:`Salaam, ${NAME}`,sub:'Monday, February 8',tab:'home',r:['1.7','1.9'],q:()=>S.phase===1?['pilot']:0,a:'Order is one pinned notice, the next thing that needs an answer, then the two weeks ahead. Later phases add to this screen without rearranging it.',
- b:()=>{const need=['c','g','h'].find(i=>!S.rsvp[i]),e=need&&EV[need],pin=S.notices.find(n=>n.pin);
- return `${pin?`<button class="notice" data-act="notice:${pin.id}"><b>${x(pin.t)}</b><span class="caption">${pin.pin}</span></button>`:''}
- ${e?`<div class="card lace"><p class="caption">Waiting for your answer</p><h3>${e.n}</h3><p>${date(e)}, ${e.t}</p>${act('See menu and RSVP','open:'+need,'go')}</div>`:''}
+home:{t:`Salaam, ${NAME}`,sub:'Monday, February 8',tab:'home',r:['1.7','1.9'],q:()=>S.phase===1?['pilot']:0,a:'Order is pinned notices, the next thing that needs an answer, your RSVPs, then everything else in the next two weeks. Later phases add to this screen without rearranging it.',
+ b:()=>{const need=['c','g','h'].find(i=>!S.rsvp[i]),e=need&&EV[need],pins=S.notices.filter(n=>n.pin);
+ return `${pins.map(n=>`<button class="notice" data-act="notice:${n.id}"><b>${x(n.t)}</b><span class="caption">${n.pin}</span></button>`).join('')}
+ ${e?`<div class="card lace"><p class="caption">Waiting for your answer</p><h3>${e.n}</h3><p>${date(e)}, ${e.t}</p>${act(e.menu?'See menu and RSVP':'See event and RSVP','open:'+need,'go')}</div>`:''}
  ${S.phase>1?rows([row('Tonight’s FMB meal',S.fmb.Mon==='off'?'Cancelled':FMB.Mon.join(', '),'Change','data-go="fmb"')]):''}
  ${S.phase>2&&!S.sv?rows([row('Survey: children’s activities','Two questions, for families with children aged 5 to 12','Answer','data-go="survey"')]):''}
  <h3 class="heading">Your RSVPs</h3>${evs(Object.keys(S.rsvp).map(evRow))}
- <h3 class="heading">Next two weeks</h3>${evs(['b','f','i'].map(evRow))}<button class="link" data-go="calendar">Open calendar</button>`}},
+ <h3 class="heading">Next two weeks</h3>${evs(ahead(need))}<button class="link" data-go="calendar">Open calendar</button>`}},
 notices:{t:'Notices',tab:'notices',r:['1.8','1.9','1.10'],a:'Older notices stay out of the list and turn up in search. “General” is a type we added.',
  b:()=>{const q=S.q.trim().toLowerCase(),l=S.notices.filter(n=>(S.type==='All'||n.ty===S.type)&&(q?(n.t+n.b).toLowerCase().includes(q):!n.old)).sort((a,b)=>!!b.pin-!!a.pin);
- return `${inp('Search notices','q','','type="search" placeholder="Try parking"')}${chips(['All','Miqaat','Social','TNC','General'],'type',S.type,'Show')}${l.length?rows(l.map(n=>row(x(n.t),`${n.pin?'Pinned. ':''}${n.ty}, ${n.when}`,'',`data-act="notice:${n.id}"`))):`<p>No notices match. Try another word or choose All.</p>`}`}},
+ return `${inp('Search notices','q','','type="search" placeholder="Try parking"')}${chips(['All','Miqaat','Social','TNC','General'],'type',S.type,'Show')}${q?'':'<p class="caption">Showing recent notices. Search to find older ones.</p>'}${l.length?rows(l.map(n=>row(x(n.t),`${n.pin?'Pinned. ':''}${n.ty}, ${n.when}`,'',`data-act="notice:${n.id}"`))):`<p>No notices match. Try another word or choose All.</p>`}`}},
 notice:{t:'Notice',tab:'notices',up:'notices',r:['1.9','1.11'],
  b:()=>{const n=S.notices.find(n=>n.id===S.nid);return `<p class="quiet-text">${n.ty}, ${n.when}</p><h3 class="big">${x(n.t)}</h3>${n.pin?`<p class="quiet-text">${n.pin}</p>`:''}<p>${x(n.b)}</p>${n.id==='relay'?`<div class="img"><span>Parking map</span></div>${go('See it in the calendar','event-i')}`:''}${n.id==='craft'?act('Open the event','open:g'):''}`}},
 
-calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['month','misri'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. A solid date tile means Miqaat, and the word sits beside the time so nobody has to rely on shade.',
+calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['order','month','misri'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. A solid date tile means Miqaat, and the word sits beside the time so nobody has to rely on shade.',
  b:()=>`<div class="sizes" role="group" aria-label="View">${choice('Week','view=week',S.view==='week')}${choice('Month','view=month',S.view==='month')}</div>
  <div class="choices" role="group" aria-label="Show">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
  ${S.view==='month'?monthView():weekView()}`},
-event:{t:'Event',tab:'calendar',up:'calendar',r:['1.13','1.14','1.15'],q:['rsvp','cutoff'],a:'The menu sits above the RSVP button so members see it first.',
- b:()=>{const e=EV[S.ev];return `<h3 class="big">${e.n}</h3><p>${date(e)}, ${e.t}<br><span class="quiet-text">Masjid, main hall</span></p>${S.rsvp[S.ev]?`<div class="notice"><b>${answer(S.ev)}</b><p class="quiet-text">You can change this until the cutoff.</p></div>`:''}${e.rsvp?`<h3 class="heading">Menu</h3>${e.menu?`<ul class="chips" role="list">${e.menu.map(m=>`<li class="chip">${mid(m)}</li>`).join('')}</ul>`:`<p class="quiet-text">The organizer has not added a menu yet.</p>`}`:`<p class="quiet-text">You do not need to RSVP for this event.</p>`}`},
+event:{t:'Event',tab:'calendar',up:'calendar',r:['1.13','1.14','1.15'],q:['menu','rsvp','cutoff'],a:'The menu sits above the RSVP button so members see it first. Meals without a menu say so. Events without food, such as the craft morning, show no menu.',
+ b:()=>{const e=EV[S.ev];return `<h3 class="big">${e.n}</h3><p>${date(e)}, ${e.t}<br><span class="quiet-text">Masjid, main hall</span></p>${S.rsvp[S.ev]?`<div class="notice"><b>${answer(S.ev)}</b><p class="quiet-text">You can change this until the cutoff.</p></div>`:''}${e.menu||e.food?`<h3 class="heading">Menu</h3>${e.menu?list(e.menu,'dishes'):'<p class="quiet-text">The organizer has not added a menu yet.</p>'}`:''}${e.rsvp?'':'<p class="quiet-text">You do not need to RSVP for this event.</p>'}`},
  f:()=>EV[S.ev].rsvp?act(S.rsvp[S.ev]?'Change RSVP':'RSVP','rsvp','go')+'<p class="quiet-text">Answer by: cutoff to be agreed</p>':''},
 rsvp:{t:'RSVP',tab:'calendar',up:'event',r:()=>S.phase===3?['3.4','1.14','1.15']:['1.14','1.15'],q:['rsvp','cutoff'],a:'Drawn as one answer per household with a headcount, up to 12. In phase three, Iftar and Niyaz get their own counts (3.4).',
  b:()=>{const e=EV[S.ev],st=(l,k,n,s)=>`<div class="stepper" role="group" aria-label="${l}"><span class="words">${l}<span class="caption">${s}</span></span><button data-act="${k}:-1" aria-label="One fewer, ${l}">${mid('−')}</button><output>${n}</output><button data-act="${k}:1" aria-label="One more, ${l}">${mid('+')}</button></div>`;
@@ -409,8 +415,9 @@ sched:{t:'Scheduled',bare:1,up:'review',r:['C','1.11'],q:['comms'],
 /* ================= actions ================= */
 const A={
  did(t){S.did=t}, /* says which app opens, for anyone clicking through on a computer */
- sendcode(){if(!/^\d{8}$/.test(S.its))return S.err='Enter all 8 digits of your ITS number.';if(!Object.values(S.via).some(Boolean))return S.err='Choose at least one way to get your code.';S.err='';S.tries=0;nav(S.its==='00000000'?'noaccess':'code')},
- login(){if(!/^\d{6}$/.test(S.code))return S.err='Enter all 6 digits of the code.';if(S.code==='000000'){S.tries++;return S.err=S.tries>2?'Too many wrong codes. Choose “I did not get a code” for help.':`That code is not right. You have ${3-S.tries} ${S.tries===2?'try':'tries'} left.`}S.err='';hist=[];nav('home',1)},
+ sendcode(){if(!/^\d{8}$/.test(S.its))return S.err='Enter all 8 digits of your ITS number.';if(!Object.values(S.via).some(Boolean))return S.err='Choose at least one way to get your code.';if(S.tries>2)return S.err='Too many wrong codes. Wait 15 minutes and try again, or choose “My phone number has changed” for help.';S.err='';S.resent=0;S.code='';nav(S.its==='00000000'?'noaccess':'code')},
+ resend(){S.err='';S.code='';S.resent=1},
+ login(){S.resent=0;if(!/^\d{6}$/.test(S.code))return S.err='Enter all 6 digits of the code.';if(S.code==='111111')return S.err='That code has expired. Choose “Send a new code”.';if(S.code==='000000'){S.tries++;return S.err=S.tries>2?'Too many wrong codes. Wait 15 minutes and try again, or choose “I did not get a code” for help.':`That code is not right. You have ${3-S.tries} ${S.tries===2?'try':'tries'} left.`}S.err='';hist=[];nav('home',1)},
  logout(){const p=S.phase;S=seed();S.phase=p;hist=[];nav('login',1)},
  open(i){S.ev=i;nav('event')}, notice(i){S.nid=i;nav('notice')}, week(w){S.week=+w}, mon(m){S.mon=+m},
  rsvp(){const r=S.rsvp[S.ev];S.n=r&&r.n||3;S.p=r&&r.p?[...r.p]:[3,4];nav('rsvp')},

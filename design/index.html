@@ -7,8 +7,8 @@
 <title>Jamaat app: starter components</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="tokens.css?v=b7a09440">
-<link rel="stylesheet" href="components.css?v=e333532a">
+<link rel="stylesheet" href="tokens.css?v=c09184bb">
+<link rel="stylesheet" href="components.css?v=ad29863e">
 <style>
 /* Styles for this page only. The app's own styles are in the two files above. */
 *{box-sizing:border-box}
@@ -85,6 +85,7 @@ sec('On real screens','The components below, put together. Change a setting and 
 +sec('Button','One main button per screen. Use the quiet one for everything else.',fig('Main',btn('Save RSVP'))+fig('Pressed',btn('Save RSVP','is-pressed'))+fig('Keyboard focus',btn('Save RSVP','is-focus'))+fig('Saving',`<button type="button" class="btn" aria-disabled="true"><span class="spin"></span>${l('Saving')}</button>`)+fig('Not available',btn('Save RSVP','','disabled'))+fig('Quiet',btn('We are not going','quiet'))+fig('Quiet, pressed',btn('We are not going','quiet is-pressed')))
 +sec('Chip and status','Chips list things. Status shows an answer. The outlined one asks for an answer.',fig('Chips',`<ul class="chips">${['Dates and sherbet','Kari chawal','Fruit cream'].map(x=>`<li class="chip">${l(x)}</li>`).join('')}</ul>`)+fig('Status',chip('4 going','status'))+fig('Needs an answer',chip('RSVP','status ask')))
 +sec('Date tile and event row','The solid tile marks Niyaz and miqaat. The pale one marks everything else.',fig('Main event',ev('Wed',10,'Iftar and Niyaz','5:00 PM',1,chip('RSVP','status ask')))+fig('Other event',ev('Thu',11,'Seniors’ social','10:00 AM')))
++sec('Month','For looking further ahead. Dark days have a Miqaat, grey days have other events. The ringed day is open.',fig('Two weeks shown',`<div class="month" role="group" aria-label="Days with events">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<b aria-hidden="true">${w}</b>`).join('')}${[8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(n=>[8,10,11,15,19].includes(n)?`<button type="button" class="main" aria-pressed="${n===10}" aria-label="February ${n}, Miqaat"><span class="label">${n}</span></button>`:[9,13,21].includes(n)?`<button type="button" aria-pressed="false" aria-label="February ${n}"><span class="label">${n}</span></button>`:`<span aria-hidden="true"><span class="label">${n}</span></span>`).join('')}</div>`))
 +sec('Card','For the one thing the member should do next.',fig('Soft, lace',card('lace'))+fig('Soft, plain',card(''))+fig('Strong, lace',card('strong lace')))
 +sec('Notice','For news and problems that affect the whole screen.',fig('News','<div class="notice"><b>Relay on Friday, Feb 19: arrive early</b><span class="caption">Pinned notice</span></div>')+fig('Problem','<div class="notice error"><b>Your RSVP was not saved</b><span class="caption">Check your connection and try again.</span></div>'))
 +sec('Number picker','For small counts. Tap to try it.',fig('One selected',picker()))

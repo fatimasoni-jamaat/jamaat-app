@@ -45,6 +45,7 @@ All names, events, menus, businesses and numbers are invented. Nothing connects 
 - One RSVP per household, with a headcount.
 - Household details are view-only in phase one and editable in phase two. The document's summary and requirement 2.4 disagree on the phase.
 - Key contacts sit under Me from phase one, marked as optional. The team still needs to decide when they come in: the document mentions them only as the minimum if the phase two directory is delayed (2.3), and asks whether to move them up.
+- The calendar opens on the week, as requirement 1.12 describes. A Month option is added as a question for the team, because the document does not mention one.
 - Phases two and three add a single Services tab, so existing tabs never move.
 - Address changes are approved in Rock before they are saved.
 - Tiffin size names, business categories, help contacts, code expiry and attempt limits are placeholders.

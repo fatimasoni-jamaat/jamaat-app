@@ -47,6 +47,14 @@ button.event, button.row { position: relative; }
 button.event:focus-visible::after, button.row:focus-visible::after { content: ""; position: absolute; inset: 0 calc(var(--space-1) * -1); border-radius: var(--corner-small); outline: var(--line-focus) solid var(--color-action); pointer-events: none; }
 button.event:active, button.row:active { background: var(--color-soft); box-shadow: calc(var(--space-1) * -1) 0 var(--color-soft), var(--space-1) 0 var(--color-soft); }
 
+/* Month: seven days across. Only days with events are buttons */
+.month { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--line-strong); text-align: center; }
+.month b { font-size: var(--text-tab); font-weight: var(--weight-regular); color: var(--color-text-quiet); }
+.month button, .month span:not(.label) { display: grid; place-items: center; min-height: var(--height-control); padding: 0; border: 0; border-radius: var(--corner-small); background: none; font-size: var(--text-day); }
+.month button { background: var(--color-tint); font-weight: var(--weight-bold); }
+.month .main { background: var(--color-action); color: var(--color-on-action); }
+.month [aria-pressed=true] { box-shadow: inset 0 0 0 var(--line-focus) var(--color-action), inset 0 0 0 calc(var(--line-focus) * 2) var(--color-page); }
+
 /* Long words wrap instead of running out of their row */
 .words { overflow-wrap: anywhere; }
 

@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
-<link rel="stylesheet" href="../design/tokens.css?v=b7a09440">
-<link rel="stylesheet" href="../design/components.css?v=e333532a">
+<link rel="stylesheet" href="../design/tokens.css?v=c09184bb">
+<link rel="stylesheet" href="../design/components.css?v=ad29863e">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -65,7 +65,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .phone .status i{width:84px;height:8px;border-radius:4px;background:var(--color-text);opacity:.25}
 .phone .scr{flex:1;overflow:auto;outline:0}
 .phone .back{margin-left:-16px}
-.phone .week{display:flex;align-items:center;justify-content:space-between}
+.phone .week{display:flex;align-items:center;justify-content:space-between}.week b{flex:1;min-width:0;text-align:center}
 .phone .img{height:112px;border-radius:var(--corner-small);background:var(--color-soft);display:grid;place-items:center;font-size:var(--text-caption);color:var(--color-text-quiet)}
 .phone .logo{width:88px;height:88px}
 .phone .site{padding:8px 16px;border-radius:var(--corner-small);background:var(--color-text);color:var(--color-page);font-size:var(--text-caption)}
@@ -173,6 +173,7 @@ const Q={
  hh:'Which household changes save directly, and which need approval?',
  biz:'Who curates business listings if they arrive automatically?',
  req:'Does the request portal connect to the Umoor apps?',
+ month:'Should the calendar also have a month view, and in which phase? The document only describes a week.',
  priv:'Which directory fields are visible, how do members opt out, and what are the rules for children?'
 };
 
@@ -193,7 +194,7 @@ const PEOPLE=[1,2,3,4,5,6,7].map(n=>['Member '+n,'Member']);
 const CONTACTS=[['Book an event or hall','Events coordinator'],['Lost and found','Front office'],['FMB meals','FMB team'],['Madresa','Madresa office'],['Update my ITS phone number','Jamaat office']];
 const BIZ=[['Sample Family Dental','Health','Dentist'],['Example Pediatrics','Health','Children’s doctor'],['Placeholder Plumbing','Home','Plumber'],['Sample Electric','Home','Electrician'],['Example Tax and Books','Money','Accountant'],['Placeholder Insurance','Money','Insurance agent'],['Sample Kitchen','Food','Caterer'],['Example Bakes','Food','Cakes and desserts']];
 const FMB={Mon:['Chicken curry','Dal','Rice'],Tue:['Kheema','Vegetable','Roti'],Wed:['Kari','Rice','Salad'],Thu:['Baked pasta','Soup','Bread']};
-const base=()=>({phase:1,its:'00000001',code:'123456',via:{wa:true,sms:true,em:true},err:'',tries:0,rsvp:{a:{n:4}},ev:'c',n:3,p:[3,4],week:0,mine:0,type:'All',q:'',nid:'relay',
+const base=()=>({phase:1,its:'00000001',code:'123456',via:{wa:true,sms:true,em:true},err:'',tries:0,rsvp:{a:{n:4}},ev:'c',n:3,p:[3,4],week:0,mine:0,view:'week',mon:0,day:8,type:'All',q:'',nid:'relay',
  notices:[
   {id:'relay',t:'Relay on Friday, Feb 19: arrive early',ty:'Miqaat',when:'Today',pin:'Pinned until Fri, Feb 19',b:'The relay starts at 7:00 PM. Doors open one hour before. Parking details are below.'},
   {id:'park',t:'Parking for Niyaz this week',ty:'Miqaat',when:'Today',b:'Use the north lot first. Volunteers will direct you to overflow parking.'},
@@ -240,6 +241,22 @@ function answer(id){const r=S.rsvp[id];if(!r)return'';if(r.p)return r.p[0]+r.p[1
 const sentTo=()=>{const p=[S.via.wa&&'WhatsApp',S.via.sms&&'text'].filter(Boolean).join(' and '),a=[p&&`by ${p} to the number ending in 42`,S.via.em&&'by email to m•••@•••.com'].filter(Boolean);return `Sent ${a.join(', and ')}.`};
 const date=e=>`${e.w}, Feb ${e.d}`;
 const tag_=id=>{const r=S.rsvp[id];if(!r)return EV[id].rsvp?['RSVP','ask']:'';if(r.p)return[r.p[0]+r.p[1]?'Going':'Not going',''];return[r.n?`${r.n} going`:'Not going','']};
+/* calendar: which events show, and the rows for one day (Miqaats first) */
+const shown_=()=>Object.keys(EV).filter(i=>!+S.mine||S.rsvp[i]);
+const dayIds=d=>shown_().filter(i=>EV[i].d===d).sort((a,b)=>(EV[b].miq||0)-(EV[a].miq||0));
+const hosted=d=>d===20&&S.pe.ok==='yes';
+const dayRows=d=>[...(hosted(d)?[evBtn('data-go="invite"','Sat',20,0,x(S.pe.n),'6:00 PM, private event',['Going',''])]:[]),...dayIds(d).map(evRow)];
+const arrows=(k,title,on,prev,next)=>`<div class="week"><button class="icon-btn" data-act="${k}:0" aria-label="${prev}" title="${prev}" ${on?'':'disabled'}>${ic('l')}</button><b>${title}</b><button class="icon-btn" data-act="${k}:1" aria-label="${next}" title="${next}" ${on?'disabled':''}>${ic('r')}</button></div>`;
+function weekView(){const lo=S.week?15:8,a=[...Array(7)].flatMap((_,i)=>dayRows(lo+i));
+ return arrows('week',`Feb ${lo} to ${lo+6}`,S.week,'Previous week','Next week')+(a.length?evs(a):'<p>You have not answered any events this week. Choose All events to find one.</p>')}
+/* February and March 2027 both start on a Monday, so neither needs blank days first */
+const WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+function monthView(){const name=S.mon?'March':'February',sel=+S.day,cell=d=>{const l=S.mon?[]:dayIds(d),n=l.length+(!S.mon&&hosted(d)?1:0),m=l.some(i=>EV[i].miq);
+  return n?`<button class="${m?'main':''}" data-set="day=${d}" aria-pressed="${sel===d}" aria-label="${WD[(d-1)%7]}, ${name} ${d}, ${n===1?'1 event':n+' events'}${m?', Miqaat':''}">${mid(d)}</button>`:`<span aria-hidden="true">${mid(d)}</span>`};
+ const a=S.mon?[]:dayRows(sel);
+ return arrows('mon',name+' 2027',S.mon,'Previous month','Next month')+`<div class="month" role="group" aria-label="Days with events, ${name}">${WD.map(w=>`<b aria-hidden="true">${w.slice(0,3)}</b>`).join('')}${[...Array(S.mon?31:28)].map((_,i)=>cell(i+1)).join('')}</div>`
+ +(S.mon?'<p>No events have been added for March yet.</p>':`<h3 class="heading day-head">${WD[(sel-1)%7]}, Feb ${sel}</h3>${a.length?evs(a):`<p>${+S.mine?'You have not answered any events on this day.':'No events on this day.'} Tap a shaded day.</p>`}<p class="caption">Dark days have a Miqaat. Grey days have other events.</p>`)
+ +'<p class="team-note">Month view is not in the requirements. Ask the team if members need it, and in which phase.</p>'}
 /* blue, because it is a note for the team and not part of the app */
 const optional=()=>S.phase===1?'<p class="team-note">Key contacts: optional in phase one. Ask the team when this should come in.</p>':'';
 const evBtn=(at,w,d,m,n,s,g)=>`<button class="event" ${at}><span class="date ${m?'main':''}">${mid(w)}<b class="label">${d}</b></span><span class="words"><b>${n}</b><span class="caption">${s}</span></span>${g?`<span class="chip status ${g[1]}">${mid(g[0])}${g[1]==='ask'?'<span class="sr-only">, not answered yet</span>':''}</span>`:''}</button>`;
@@ -276,12 +293,10 @@ notices:{t:'Notices',tab:'notices',r:['1.8','1.9','1.10'],a:'Older notices stay 
 notice:{t:'Notice',tab:'notices',up:'notices',r:['1.9','1.11'],
  b:()=>{const n=S.notices.find(n=>n.id===S.nid);return `<p class="quiet-text">${n.ty}, ${n.when}</p><h3 class="big">${x(n.t)}</h3>${n.pin?`<p class="quiet-text">${n.pin}</p>`:''}<p>${x(n.b)}</p>${n.id==='relay'?`<div class="img"><span>Parking map</span></div>${go('See it in the calendar','event-i')}`:''}${n.id==='craft'?act('Open the event','open:g'):''}`}},
 
-calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. A solid date tile means Miqaat, and the word sits beside the time so nobody has to rely on shade.',
- b:()=>{const lo=S.week?15:8,ids=Object.keys(EV).filter(i=>EV[i].d>=lo&&EV[i].d<lo+7&&(!+S.mine||S.rsvp[i]));
- const days=[...new Set(ids.map(i=>EV[i].d))];if(S.pe.ok==='yes'&&S.week)days.push(20);days.sort((a,b)=>a-b);
- return `<div class="choices" role="group" aria-label="Show">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
- <div class="week"><button class="icon-btn" data-act="week:0" aria-label="Previous week" title="Previous week" ${S.week?'':'disabled'}>${ic('l')}</button><b>Feb ${lo} to ${lo+6}</b><button class="icon-btn" data-act="week:1" aria-label="Next week" title="Next week" ${S.week?'disabled':''}>${ic('r')}</button></div>
- ${days.length?evs(days.flatMap(d=>d===20?[evBtn('data-go="invite"','Sat',20,0,x(S.pe.n),'6:00 PM, private event',['Going',''])]:ids.filter(i=>EV[i].d===d).sort((a,b)=>(EV[b].miq||0)-(EV[a].miq||0)).map(evRow))):`<p>You have not answered any events this week. Choose All events to find one.</p>`}`}},
+calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['month'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. A solid date tile means Miqaat, and the word sits beside the time so nobody has to rely on shade.',
+ b:()=>`<div class="sizes" role="group" aria-label="View">${choice('Week','view=week',S.view==='week')}${choice('Month','view=month',S.view==='month')}</div>
+ <div class="choices" role="group" aria-label="Show">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
+ ${S.view==='month'?monthView():weekView()}`},
 event:{t:'Event',tab:'calendar',up:'calendar',r:['1.13','1.14','1.15'],q:['rsvp','cutoff'],a:'The menu sits above the RSVP button so members see it first.',
  b:()=>{const e=EV[S.ev];return `<h3 class="big">${e.n}</h3><p>${date(e)}, ${e.t}<br><span class="quiet-text">Masjid, main hall</span></p>${S.rsvp[S.ev]?`<div class="notice"><b>${answer(S.ev)}</b><p class="quiet-text">You can change this until the cutoff.</p></div>`:''}${e.rsvp?`<h3 class="heading">Menu</h3>${e.menu?`<ul class="chips" role="list">${e.menu.map(m=>`<li class="chip">${mid(m)}</li>`).join('')}</ul>`:`<p class="quiet-text">The organizer has not added a menu yet.</p>`}`:`<p class="quiet-text">You do not need to RSVP for this event.</p>`}`},
  f:()=>EV[S.ev].rsvp?act(S.rsvp[S.ev]?'Change RSVP':'RSVP','rsvp','go')+'<p class="quiet-text">Answer by: cutoff to be agreed</p>':''},
@@ -371,7 +386,7 @@ const A={
  sendcode(){if(!/^\d{8}$/.test(S.its))return S.err='Enter all 8 digits of your ITS number.';if(!Object.values(S.via).some(Boolean))return S.err='Choose at least one way to get your code.';S.err='';S.tries=0;nav(S.its==='00000000'?'noaccess':'code')},
  login(){if(!/^\d{6}$/.test(S.code))return S.err='Enter all 6 digits of the code.';if(S.code==='000000'){S.tries++;return S.err=S.tries>2?'Too many wrong codes. Choose “I did not get a code” for help.':`That code is not right. You have ${3-S.tries} ${S.tries===2?'try':'tries'} left.`}S.err='';hist=[];nav('home',1)},
  logout(){const p=S.phase;S=seed();S.phase=p;hist=[];nav('login',1)},
- open(i){S.ev=i;nav('event')}, notice(i){S.nid=i;nav('notice')}, week(w){S.week=+w},
+ open(i){S.ev=i;nav('event')}, notice(i){S.nid=i;nav('notice')}, week(w){S.week=+w}, mon(m){S.mon=+m},
  rsvp(){const r=S.rsvp[S.ev];S.n=r&&r.n||3;S.p=r&&r.p?[...r.p]:[3,4];nav('rsvp')},
  people(v){S.n=+v}, p0(d){S.p[0]=Math.max(0,Math.min(12,S.p[0]+ +d))}, p1(d){S.p[1]=Math.max(0,Math.min(12,S.p[1]+ +d))},
  saversvp(){S.rsvp[S.ev]=parts(EV[S.ev])?{p:[...S.p]}:{n:S.n};nav('saved')}, norsvp(){S.rsvp[S.ev]={n:0};nav('saved')},
@@ -406,6 +421,8 @@ const F=[
  {s:'home',h:'.tabbar '+go_('calendar'),say:'Tap Calendar'},{s:'calendar',h:act_('open:c'),say:'Tap Wednesday’s Niyaz'},{s:'event',h:act_('rsvp'),say:'Tap RSVP'},{s:'rsvp',h:act_('saversvp'),say:'Set the number, then save'},{s:'saved',d:s=>s.rsvp.c={n:3},h:go_('myrsvps'),say:'Tap “See my RSVPs”'},{s:'myrsvps'}]},
 {id:'change',ph:1,pilot:1,n:'Change an RSVP',w:'Plans change. The new answer replaces the old one.',st:[
  {s:'home',h:act_('open:a'),say:'Tap an answered event'},{s:'event',d:s=>s.ev='a',h:act_('rsvp'),say:'Tap “Change RSVP”'},{s:'rsvp',d:s=>s.n=4,h:act_('people:2'),say:'Tap 2, then save'},{s:'saved',d:s=>s.rsvp.a={n:2}}]},
+{id:'month',ph:1,n:'Look further ahead by month',w:'A second way to see the calendar. Not in the requirements, so the team needs to decide.',st:[
+ {s:'home',h:'.tabbar '+go_('calendar'),say:'Tap Calendar'},{s:'calendar',h:'[data-set="view=month"]',say:'Tap Month'},{s:'calendar',c:'Month view',d:s=>s.view='month',h:'[data-set="day=19"]',say:'Tap Friday the 19th'},{s:'calendar',c:'A day selected',d:s=>s.day=19,h:act_('open:i'),say:'Tap Relay'},{s:'event',d:s=>s.ev='i'}]},
 {id:'read',ph:1,n:'Read and find a notice',w:'Pinned first, filter by type, search older ones.',st:[
  {s:'home',h:act_('notice:relay'),say:'Tap the pinned notice'},{s:'notice',h:'.tabbar '+go_('notices'),say:'Tap Notices'},{s:'notices',h:'[data-bind=q]',say:'Search for “parking”'},{s:'notices',c:'Search results include old notices',d:s=>s.q='parking',h:act_('notice:park2'),say:'Tap the older notice'},{s:'notice',d:s=>s.nid='park2'}]},
 {id:'organize',ph:1,n:'Check the RSVP count',w:'For an organizer. Proposed, not yet agreed.',st:[
@@ -479,7 +496,7 @@ function news(sc,before,b){
  if(b.includes('"did:'))return `In the real app, this ${S.did}`;
  const n=texts(sc,'.notice:not(.error)').filter(t=>!before.includes(t));if(n.length)return n.join('. ');
  if(/"(n|p0|p1):/.test(b)){const s=sc.querySelector(b).closest('.stepper');return `${s.getAttribute('aria-label')}: ${s.querySelector('output').textContent}`}
- if(/"(q|dq|bq|type=|mine=|bcat=|week:)/.test(b)){const c=[...sc.querySelectorAll('li')].filter(l=>!l.querySelector('[data-go=contacts]')).length,w=sc.querySelector('.week b');return `${w?w.textContent+', ':''}${c===1?'1 item':c+' items'}`}
+ if(/"(q|dq|bq|type=|mine=|bcat=|week:|mon:|view=|day=)/.test(b)){const c=[...sc.querySelectorAll('li')].filter(l=>!l.querySelector('[data-go=contacts]')).length,w=sc.querySelector('.day-head')||sc.querySelector('.week b');return `${w?w.textContent+', ':''}${c===1?'1 item':c+' items'}`}
  return ''}
 function side(change=''){
  const a=document.activeElement,k=a&&(a.dataset.flow?`[data-flow="${a.dataset.flow}"]`:a.dataset.step?`[data-step="${a.dataset.step}"]`:'');
@@ -502,7 +519,7 @@ function nav(id,replace){
 function sync(){if(!flow)return;const n=flow.st[step+1];if(n&&n.s===cur){step++;return}if(flow.st[step].s===cur)return;const i=flow.st.findIndex(t=>t.s===cur);if(i>=0)step=i}
 /* same-screen steps (for example "waiting" then "approved") advance when the state matches */
 function same(){if(!flow)return;const n=flow.st[step+1];if(!n||n.s!==cur)return;const id=flow.id;
- if((id==='host'&&((step===0&&S.pe.st==='wait')||(step===1&&S.pe.st==='ok')))||(id==='ask'&&step===3&&S.reqs[S.rq].an)||(id==='read'&&step===2&&S.q.toLowerCase().includes('park'))||(id==='biz'&&step===1&&S.bcat)||(id==='group'&&step===1&&S.play))step++}
+ if((id==='host'&&((step===0&&S.pe.st==='wait')||(step===1&&S.pe.st==='ok')))||(id==='ask'&&step===3&&S.reqs[S.rq].an)||(id==='read'&&step===2&&S.q.toLowerCase().includes('park'))||(id==='biz'&&step===1&&S.bcat)||(id==='group'&&step===1&&S.play)||(id==='month'&&((step===1&&S.view==='month')||(step===2&&+S.day===19))))step++}
 function start(f,i=0,focus){flow=f;step=i;S=stateAt(f,i);cur=f.st[i].s;hist=[];shown='';view('click');draw(focus)}
 function free(p){flow=null;S=seed();S.phase=p;cur='home';hist=[];shown='';draw()}
 

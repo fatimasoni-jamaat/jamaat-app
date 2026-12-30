@@ -1,0 +1,88 @@
+/* Jamaat app design tokens.
+   1. MASTER SETTINGS: change these to change the whole app.
+   2. SCALES: worked out from the settings. Do not edit by hand.
+   3. ROLES: the names components use. Components never use a raw number or colour.
+   Put class="tokens" on an element to give that part of a page its own settings. */
+
+:root, .tokens {
+  /* ---------- 1. Master settings ---------- */
+  --set-space: 8px;          /* spacing step */
+  --set-text: 1.0625rem;     /* body text, 17px at the default phone setting */
+  --set-ratio: 1.2;          /* how much bigger each text size is than the last */
+  --set-round: 1;            /* corners: 0 square, 0.5 soft, 1 round */
+  --set-font: "Baloo Bhaijaan 2", "Trebuchet MS", sans-serif;
+
+  --set-font-shift: .163em;    /* goes with the typeface: moves text down inside fields so it looks centred */
+
+  /* ---------- 2. Scales ---------- */
+  --space-half: calc(var(--set-space) * .5);
+  --space-1: var(--set-space);
+  --space-2: calc(var(--set-space) * 2);
+  --space-3: calc(var(--set-space) * 3);
+  --space-4: calc(var(--set-space) * 4);
+
+  --size-small: max(.875rem, calc(var(--set-text) / var(--set-ratio)));  /* never below 14px */
+  --size-body: var(--set-text);
+  --size-1: calc(var(--size-body) * var(--set-ratio));
+  --size-2: calc(var(--size-1) * var(--set-ratio));
+  --size-3: calc(var(--size-2) * var(--set-ratio));
+
+  /* ---------- 3. Roles ---------- */
+  /* Text */
+  --text-caption: var(--size-small);
+  --text-body: var(--size-body);
+  --text-heading: var(--size-1);
+  --text-card-title: var(--size-2);
+  --text-title: var(--size-3);
+  --weight-regular: 400;
+  --weight-medium: 600;
+  --weight-bold: 700;
+  --leading-tight: 1.15;
+  --leading-body: 1.35;
+
+  /* Sizes. Anything you tap has a 44px floor, whatever the settings. */
+  --height-control: max(44px, calc(var(--set-space) * 6), calc(var(--set-text) * 2.4));
+  --height-chip: max(calc(var(--set-space) * 4), calc(var(--size-small) * 2));
+  --size-date: max(calc(var(--set-space) * 6.5), calc(var(--size-small) + var(--size-1) + var(--space-3)));
+  --size-icon: calc(var(--set-text) * 1.4);
+  --line: 1px;
+  --line-strong: 2px;
+  --line-focus: 3px;
+
+  /* Corners */
+  --corner-small: calc(16px * var(--set-round));
+  --corner-large: calc(24px * var(--set-round));
+  --corner-control: calc(var(--height-control) / 2 * var(--set-round));
+  --corner-chip: calc(var(--height-chip) / 2 * var(--set-round));
+
+  /* Lace edge */
+  --lace-width: 20px;
+  --lace-height: 13px;
+  --lace-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 13'%3E%3Cpath fill-rule='evenodd' d='M0 0h20a10 12 0 01-20 0zM12.3 5.5a2.3 2.3 0 10-4.6 0 2.3 2.3 0 004.6 0z'/%3E%3C/svg%3E");
+
+  /* Colour roles, fed by the palette below */
+  --color-action: var(--main);
+  --color-action-pressed: color-mix(in srgb, var(--main) 80%, black);
+  --color-on-action: #ffffff;
+  --color-page: var(--page);
+  --color-bar: #ffffff;
+  --color-tint: var(--tint);
+  --color-soft: var(--soft);
+  --color-soft-pressed: var(--tint);
+  --color-text: var(--ink);
+  --color-text-quiet: var(--quiet);
+  --color-border: var(--quiet);
+  --color-trim: var(--trim, var(--tint));
+  --color-error: #a3262a;
+  --color-error-soft: #fdecec;
+  --color-disabled: #e3e5e7;
+  --color-on-disabled: #5a6167;
+}
+
+/* ---------- Palettes: pick one with data-palette ---------- */
+:root, [data-palette=navy] { --main:#1f3b73; --tint:#d9e4f5; --soft:#edf2fa; --page:#fbfcff; --ink:#14213d; --quiet:#4c5b78; }
+[data-palette=emerald]     { --main:#1b5e3b; --tint:#d8eadd; --soft:#ecf5ee; --page:#fbfdfb; --ink:#12291c; --quiet:#466052; }
+[data-palette=topi]        { --main:#35322c; --tint:#f4f3f0; --soft:#f6f5f2; --page:#ffffff; --ink:#24221e; --quiet:#625e55; --trim:#c79c37; }
+[data-palette=indigo]      { --main:#453a94; --tint:#e2dff6; --soft:#f1effb; --page:#fdfcff; --ink:#211b45; --quiet:#595479; }
+[data-palette=brick]       { --main:#963d29; --tint:#f5dfd7; --soft:#fbf0ec; --page:#fffdfc; --ink:#3a1a12; --quiet:#73524a; }
+[data-palette=slate]       { --main:#3c4b59; --tint:#e1e7ec; --soft:#f0f3f5; --page:#ffffff; --ink:#1e2831; --quiet:#54626e; }

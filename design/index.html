@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jamaat app: starter components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+/* Styles for this page only. The app's own styles are in the two files above. */
+*{box-sizing:border-box}
+body{margin:0;background:#e9ebed;color:#1c2329;font:16px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+.skip{position:absolute;left:16px;top:-80px;background:#1c2329;color:#fff;padding:16px;z-index:9}.skip:focus{top:8px}
+.wrap{display:grid;grid-template-columns:272px minmax(0,1fr);align-items:start}
+.panel{position:sticky;top:0;max-height:100vh;overflow:auto;background:#fff;border-right:1px solid #aab3ba;padding:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.panel h1{font-size:20px;line-height:1.3;margin:0}
+.panel label{display:grid;gap:4px;font-weight:600}
+.panel select,.panel button{font:inherit;font-weight:400;min-height:44px;border:1px solid #1c2329;border-radius:8px;background:#fff;color:inherit;padding:0 8px;width:100%;cursor:pointer}
+.panel :focus-visible,.skip:focus-visible,pre:focus-visible{outline:3px solid #0a58b0;outline-offset:2px}
+.panel pre{margin:0;font-size:13px;line-height:1.6;background:#f2f4f5;border-radius:8px;padding:8px;overflow:auto}
+main{padding:24px 32px 64px;max-width:1120px}
+main>section+section{margin-top:48px}
+main h2.t{font-size:24px;font-weight:600;margin:0 0 4px}
+main p.d{margin:0 0 16px;max-width:70ch}
+.demo{border-radius:16px;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:24px;align-items:start}
+.demo figure{margin:0;min-width:0}.demo figcaption{font:14px/1.4 "Avenir Next","Segoe UI",system-ui,sans-serif;color:#4a545c;margin-bottom:8px}
+.sw{height:64px;border:1px solid #0002;border-radius:8px}
+.bar{height:16px;background:var(--color-action)}
+.sq{width:96px;height:64px;background:var(--color-tint)}
+.phones{display:flex;flex-wrap:wrap;gap:24px}
+.phone{width:340px;border:2px solid #1c2329;border-radius:32px;overflow:hidden;display:flex;flex-direction:column}
+.phone .screen{flex:1}
+@media(max-width:800px){.wrap{display:block}.panel{position:static;max-height:none;border:0;border-bottom:1px solid #aab3ba}main{padding:24px 16px 48px}.demo{padding:16px}.phone{width:100%;max-width:340px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the components</a>
+<div class="wrap">
+<form class="panel" id="panel"><h1>Jamaat app starter components</h1></form>
+<main id="main" tabindex="-1"></main>
+</div>
+<script>
+/* Phosphor icons, MIT licence */
+const I={"bell": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z", "bellF": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z", "cal": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z", "calF": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z", "em": "M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z", "home": "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z", "homeF": "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z", "me": "M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z", "sms": "M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z", "wa": "M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"};
+const FONTS={baloo:'"Baloo Bhaijaan 2", "Trebuchet MS", sans-serif',atkinson:'"Atkinson Hyperlegible Next", Verdana, sans-serif',system:'system-ui, sans-serif'};
+/* key, label, token, choices [value, name]. The last item is the default. */
+const SET=[
+['palette','Colour','data-palette',[['navy','Navy'],['emerald','Emerald'],['topi','White and gold'],['indigo','Indigo'],['brick','Chicago brick'],['slate','Slate']],'navy'],
+['space','Spacing step','--set-space',[['6px','Compact, 6px'],['8px','Standard, 8px'],['10px','Roomy, 10px']],'8px'],
+['text','Body text','--set-text',[['1rem','Small, 16px'],['1.0625rem','Standard, 17px'],['1.1875rem','Large, 19px']],'1.0625rem'],
+['ratio','Text scale','--set-ratio',[['1.125','Gentle, 1.125'],['1.2','Standard, 1.2'],['1.25','Bold, 1.25']],'1.2'],
+['round','Corners','--set-round',[['0','Square'],['0.5','Soft'],['1','Round']],'1'],
+['font','Typeface','--set-font',[['baloo','Baloo Bhaijaan 2'],['atkinson','Atkinson Hyperlegible'],['system','The phone’s own']],'baloo']];
+const SHIFT={baloo:'.163em',atkinson:'.008em',system:'-.055em'};
+const S={};const q=new URLSearchParams(location.hash.slice(1));
+SET.forEach(([k,,,c,d])=>S[k]=c.some(x=>x[0]===q.get(k))?q.get(k):d);
+const ic=k=>`<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const l=x=>`<span class="label">${x}</span>`;
+const fig=(c,h)=>`<figure><figcaption>${c}</figcaption>${h}</figure>`;
+const btn=(t,c='',a='')=>`<button type="button" class="btn ${c}" ${a}>${l(t)}</button>`;
+const chip=(t,c='')=>`<span class="chip ${c}">${l(t)}</span>`;
+const date=(w,d,m)=>`<div class="date ${m?'main':''}">${l(w)}<b class="label">${d}</b></div>`;
+const ev=(w,d,t,s,m,st='')=>`<div class="event">${date(w,d,m)}<div class="words"><b>${t}</b><span class="caption">${s}</span></div>${st}</div>`;
+const card=c=>`<div class="card ${c}"><p class="caption">Waiting for your answer</p><h3>Iftar and Niyaz</h3><p>Wed, Feb 10, 5:00 PM</p>${btn('See menu and RSVP')}</div>`;
+let num=3,uid=0;
+const picker=()=>`<div class="picker" role="group" aria-label="How many are coming">${[1,2,3,4,5,6,7,8].map(i=>`<button type="button" data-n="${i}" aria-pressed="${i===num}">${l(i)}</button>`).join('')}</div>`;
+const field=(t,v,{c='',p='',a=''}={})=>{const i='f'+ ++uid;return`<div class="field ${c}"><label for="${i}">${t}</label><input id="${i}" inputmode="numeric" autocomplete="off" value="${v}" ${a} ${p?`aria-invalid="true" aria-describedby="${i}e"`:''}>${p?`<p class="problem" id="${i}e">${p}</p>`:''}</div>`};
+const tile=(k,t,on,a='')=>`<label class="tile"><input type="checkbox" ${on?'checked':''} ${a}>${ic(k)}${l(t)}<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5"/></svg></span></label>`;
+const top_=(t,s)=>`<div class="top lace"><h2>${t}</h2><p class="caption">${s}</p></div>`;
+const nav=a=>`<div class="nav">${[['home','Home'],['cal','Calendar'],['bell','Notices'],['me','Me']].map(([k,t])=>`<button type="button" ${a===k?'aria-current="page"':''}>${ic(a===k&&I[k+'F']?k+'F':k)}${l(t)}</button>`).join('')}</div>`;
+const sec=(t,d,h,raw)=>`<section><h2 class="t">${t}</h2><p class="d">${d}</p>${raw?h:`<div class="demo app">${h}</div>`}</section>`;
+const COL=[['action','Buttons, selected items'],['tint','Header, cards'],['soft','Chips, quiet buttons'],['page','Page background'],['text','Main text'],['text-quiet','Smaller text, borders'],['trim','Lace trim'],['error','Problems']];
+const TXT=['title','card-title','heading','body','caption'];
+const main=document.getElementById('main'),panel=document.getElementById('panel'),root=document.documentElement;
+function build(){uid=0;main.innerHTML=
+sec('On real screens','The components below, put together. Change a setting and everything follows.',`<div class="phones"><div class="phone app">${top_('Salaam, Member','Monday, February 8')}<div class="screen stack"><div class="notice"><b>Relay on Friday, Feb 19: arrive early</b><span class="caption">Pinned notice</span></div>${card('lace')}<h3 class="heading">Next two weeks</h3><div>${ev('Mon',8,'Iftar and Niyaz','5:00 PM',1,chip('4 going','status'))}${ev('Tue',9,'Madresa parents’ evening','8:30 PM')}</div></div>${nav('home')}</div>
+<div class="phone app">${top_('Log in','Sample screen. Do not enter a real number.')}<div class="screen stack">${field('ITS number','12345678')}<fieldset><legend class="heading">Send my code by</legend><div class="tiles">${tile('wa','WhatsApp',1)}${tile('sms','Text',0)}${tile('em','Email',0)}</div></fieldset>${btn('Send code')}${btn('I need help','quiet')}</div></div></div>`,1)
++sec('Colours','Named by the job they do. Each palette fills the same names.',COL.map(([k,d])=>fig(`${k}<br>${d}`,`<div class="sw" style="background:var(--color-${k})"></div>`)).join(''))
++sec('Text sizes','Body text and the text scale set all five. The smallest never drops below 14px.',TXT.map(k=>fig(`${k}, <span data-size="${k}"></span>`,`<div style="font-size:var(--text-${k});line-height:1.2;font-weight:${k==='body'||k==='caption'?400:700}">Iftar and Niyaz</div>`)).join(''))
++sec('Spacing','Every gap is a multiple of the spacing step.',['half','1','2','3','4'].map(k=>fig(`space-${k}, <span data-w="${k}"></span>`,`<div class="bar" style="width:var(--space-${k})"></div>`)).join(''))
++sec('Corners','One setting moves all of them together.',['small','large','control','chip'].map(k=>fig(`corner-${k}`,`<div class="sq" style="border-radius:var(--corner-${k});${k==='control'?'height:var(--height-control)':k==='chip'?'height:var(--height-chip)':''}"></div>`)).join(''))
++sec('Button','One main button per screen. Use the quiet one for everything else.',fig('Main',btn('Save RSVP'))+fig('Pressed',btn('Save RSVP','is-pressed'))+fig('Keyboard focus',btn('Save RSVP','is-focus'))+fig('Saving',`<button type="button" class="btn" aria-disabled="true"><span class="spin"></span>${l('Saving')}</button>`)+fig('Not available',btn('Save RSVP','','disabled'))+fig('Quiet',btn('We are not going','quiet'))+fig('Quiet, pressed',btn('We are not going','quiet is-pressed')))
++sec('Chip and status','Chips list things. Status shows an answer. The outlined one asks for an answer.',fig('Chips',`<ul class="chips">${['Dates and sherbet','Kari chawal','Fruit cream'].map(x=>`<li class="chip">${l(x)}</li>`).join('')}</ul>`)+fig('Status',chip('4 going','status'))+fig('Needs an answer',chip('RSVP','status ask')))
++sec('Date tile and event row','The solid tile marks Niyaz and miqaat. The pale one marks everything else.',fig('Main event',ev('Wed',10,'Iftar and Niyaz','5:00 PM',1,chip('RSVP','status ask')))+fig('Other event',ev('Thu',11,'Seniors’ social','10:00 AM')))
++sec('Card','For the one thing the member should do next.',fig('Soft, lace',card('lace'))+fig('Soft, plain',card(''))+fig('Strong, lace',card('strong lace')))
++sec('Notice','For news and problems that affect the whole screen.',fig('News','<div class="notice"><b>Relay on Friday, Feb 19: arrive early</b><span class="caption">Pinned notice</span></div>')+fig('Problem','<div class="notice error"><b>Your RSVP was not saved</b><span class="caption">Check your connection and try again.</span></div>'))
++sec('Number picker','For small counts. Tap to try it.',fig('One selected',picker()))
++sec('Text field and code entry','The label always stays visible. A problem says what to do next.',fig('Filled in',field('ITS number','12345678'))+fig('Problem',field('ITS number','1234',{c:'error',p:'Enter all 8 digits of your ITS number.'}))+fig('Not available',field('ITS number','12345678',{a:'disabled'}))+fig('Code',field('6-digit code','123456',{c:'code'})))
++sec('Checkbox tile','For choosing one or more. The whole tile can be tapped.',fig('One selected',`<div class="tiles">${tile('wa','WhatsApp',1)}${tile('sms','Text',0)}${tile('em','Email',0)}</div>`)+fig('Not available',`<div class="tiles">${tile('wa','WhatsApp',0,'disabled')}</div>`))
++sec('Header and bottom navigation','The open tab is filled in and bold, not only coloured.',fig('Header',top_('Calendar','February 8 to 14'))+fig('Navigation',nav('cal')));}
+panel.innerHTML+=SET.map(([k,n,,c])=>`<label>${n}<select name="${k}">${c.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`).join('')+'<button type="button" id="reset">Reset</button><div><b>Your settings</b><pre id="out" tabindex="0"></pre></div><button type="button" id="copy">Copy settings</button><span id="said" role="status"></span>';
+function apply(){SET.forEach(([k,,t])=>{panel.elements[k].value=S[k];k==='palette'?root.dataset.palette=S[k]:root.style.setProperty(t,k==='font'?FONTS[S[k]]:S[k])});root.style.setProperty('--set-font-shift',SHIFT[S.font]);
+ out.textContent=`palette: ${S.palette}\n`+SET.slice(1).map(([k,,t])=>`${t}: ${k==='font'?FONTS[S[k]]:S[k]};`).join('\n')+`\n--set-font-shift: ${SHIFT[S.font]};`;
+ document.querySelectorAll('[data-size]').forEach(e=>e.textContent=Math.round(parseFloat(getComputedStyle(e.closest('figure').lastElementChild).fontSize)*10)/10+'px');
+ document.querySelectorAll('[data-w]').forEach(e=>e.textContent=getComputedStyle(e.closest('figure').lastElementChild).width);
+ try{history.replaceState(null,'','#'+new URLSearchParams(S))}catch(e){}}
+panel.addEventListener('change',e=>{S[e.target.name]=e.target.value;said.textContent='';apply()});
+panel.addEventListener('submit',e=>e.preventDefault());
+reset.onclick=()=>{SET.forEach(([k,,,,d])=>S[k]=d);said.textContent='';apply()};
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);said.textContent='Copied'}catch(e){said.textContent='Select the text above and copy it'}};
+main.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){num=+b.dataset.n;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+build();apply();
+</script>
+</body>
+</html>

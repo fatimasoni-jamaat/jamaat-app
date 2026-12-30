@@ -20,6 +20,17 @@ Icons are from [Phosphor](https://phosphoricons.com) (MIT licence), built into t
 
 `prototype/directions.html` shows three looks (Familiar, Festive, Clear) on the same Home, Calendar and RSVP screens, for the team to react to. The rounded shapes and placement of Festive are the preferred base, and its colours were rejected. `prototype/colours.html` tries six new palettes on that base. It loads typefaces from Google Fonts, so open it online to see the intended type.
 
+## Tokens and starter components
+
+`design/index.html` ([live](https://fatimasoni-jamaat.github.io/jamaat-app/design/)) shows the starter components with controls for trying other scales, colours and typefaces. Navy is a working choice, not a final one.
+
+- `design/tokens.css`: master settings at the top (spacing step, body text, text scale, corners, typeface), then the scales worked out from them, then role names such as `--color-action`. Palettes are at the bottom.
+- `design/components.css`: the components. They use token names only, never a raw size or colour.
+
+To change the whole system, pick settings on the page, press **Copy settings** and paste the `--set-` lines over the ones in `tokens.css`. Set the palette with `data-palette` on the page's `<html>` element. `--set-font-shift` belongs to the typeface, so change the two together.
+
+The older prototype pages do not use these files yet.
+
 ## Source
 
 "Anjuman-E-Saifee Chicago Mobile Application: Phased requirements", 22 December 2026. Requirement IDs in the prototype match that document.

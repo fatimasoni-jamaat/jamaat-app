@@ -1,0 +1,97 @@
+/* Jamaat app starter components. Every size and colour comes from tokens.css.
+   .is-pressed and .is-focus only exist to show those states on the component page. */
+
+.app { background: var(--color-page); color: var(--color-text); font: var(--weight-regular) var(--text-body)/var(--leading-body) var(--set-font); }
+.app :where(h1, h2, h3, h4, p, ul, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.app :where(button, input) { font: inherit; color: inherit; }
+.app :where(button:not(:disabled), label) { cursor: pointer; }
+.app :where(button, input):focus-visible, .app .is-focus { outline: var(--line-focus) solid var(--color-action); outline-offset: var(--line-strong); }
+.app .icon { width: var(--size-icon); height: var(--size-icon); fill: currentColor; flex: none; }
+
+/* Label: the box is exactly as tall as a capital letter, so text centres in any typeface */
+.label { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+.caption { font-size: var(--text-caption); color: var(--color-text-quiet); }
+.heading { font-size: var(--text-heading); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
+
+/* Button */
+.btn { display: flex; align-items: center; justify-content: center; gap: var(--space-1); width: 100%; min-height: var(--height-control); padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--corner-control); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-bold); }
+.app .btn { color: var(--color-on-action); font-weight: var(--weight-bold); }
+.btn:active, .btn.is-pressed { background: var(--color-action-pressed); }
+.app .btn.quiet { background: var(--color-soft); color: var(--color-action); }
+.app .btn.quiet:active, .app .btn.quiet.is-pressed { background: var(--color-soft-pressed); }
+.app .btn:disabled { background: var(--color-disabled); color: var(--color-on-disabled); }
+.btn .spin { width: var(--size-icon); height: var(--size-icon); border: var(--line-focus) solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .btn .spin { animation: none; } }
+
+/* Chip and status */
+.chip { display: inline-grid; place-items: center; flex: none; min-height: var(--height-chip); padding: 0 var(--space-2); border-radius: var(--corner-chip); background: var(--color-soft); }
+.chip.status { background: var(--color-tint); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.chip.ask { background: var(--color-page); color: var(--color-action); box-shadow: inset 0 0 0 var(--line-strong) currentColor; }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-1); list-style: none; }
+
+/* Date tile */
+.date { display: grid; align-content: center; justify-items: center; gap: var(--space-1); flex: none; width: var(--size-date); height: var(--size-date); border-radius: var(--corner-small); background: var(--color-tint); font-size: var(--text-caption); }
+.date b { font-size: var(--text-heading); }
+.date.main { background: var(--color-action); color: var(--color-on-action); }
+
+/* Event row */
+.event { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
+.event > .words { flex: 1; min-width: 0; }
+.event b { display: block; line-height: var(--leading-tight); }
+
+/* Card */
+.card { position: relative; padding: var(--space-2); border-radius: var(--corner-large); background: var(--color-tint); }
+.card h3 { font-size: var(--text-card-title); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
+.card .btn { margin-top: var(--space-2); }
+.card.strong, .card.strong .caption { background: var(--color-action); color: var(--color-on-action); }
+.app .card.strong .btn { background: var(--color-page); color: var(--color-action); }
+.app .card.strong .btn:active { background: var(--color-tint); }
+.lace { position: relative; margin-bottom: var(--lace-height); }
+.lace::after { content: ""; position: absolute; inset: 100% 0 auto; height: var(--lace-height); background: var(--lace-color, var(--color-tint)); -webkit-mask: var(--lace-shape) center top / var(--lace-width) var(--lace-height) repeat-x; mask: var(--lace-shape) center top / var(--lace-width) var(--lace-height) repeat-x; }
+.card.lace { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.card.strong.lace { --lace-color: var(--color-action); }
+
+/* Notice */
+.notice { padding: var(--space-2); border-radius: var(--corner-small); background: var(--color-soft); }
+.notice b { display: block; line-height: var(--leading-tight); }
+.notice.error { background: var(--color-error-soft); color: var(--color-error); }
+.notice.error .caption { color: inherit; }
+
+/* Number picker */
+.picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); }
+.picker button { display: grid; place-items: center; min-height: var(--height-control); padding: 0; border: 0; border-radius: var(--corner-small); background: var(--color-soft); font-size: var(--text-heading); font-weight: var(--weight-medium); }
+.picker button:active { background: var(--color-soft-pressed); }
+.picker [aria-pressed=true] { background: var(--color-action); color: var(--color-on-action); }
+
+/* Text field and code entry */
+.field { display: grid; gap: var(--space-1); }
+.field > label { font-weight: var(--weight-medium); }
+.field input { width: 100%; min-height: var(--height-control); padding: max(0em, var(--set-font-shift)) var(--space-2) max(0em, -1 * var(--set-font-shift)); border: var(--line) solid var(--color-border); border-radius: min(var(--corner-small), var(--corner-control)); background: var(--color-bar); }
+.field.code input { text-align: center; font-size: var(--text-card-title); font-weight: var(--weight-medium); letter-spacing: var(--space-1); }
+.field.error input { border: var(--line-strong) solid var(--color-error); }
+.field .problem { color: var(--color-error); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.field input:disabled { background: var(--color-disabled); color: var(--color-on-disabled); }
+
+/* Checkbox tile */
+.app legend { padding: 0; margin-bottom: var(--space-2); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--text-caption) * 5.5), 1fr)); gap: var(--space-1); }
+.tile { position: relative; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: calc(var(--height-control) * 2); padding: var(--space-2) var(--space-half); border: var(--line) solid var(--color-border); border-radius: var(--corner-small); background: var(--color-bar); font-size: var(--text-caption); font-weight: var(--weight-medium); }
+.tile input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.tile .tick { position: absolute; top: var(--space-1); right: var(--space-1); display: grid; place-items: center; width: calc(var(--size-icon) * .8); height: calc(var(--size-icon) * .8); border-radius: 50%; background: var(--color-action); color: var(--color-on-action); visibility: hidden; }
+.tile .tick svg { width: 70%; height: 70%; fill: none; stroke: currentColor; stroke-width: 3; }
+.tile:has(:checked) { border-color: var(--color-action); background: var(--color-soft); box-shadow: inset 0 0 0 var(--line) var(--color-action); }
+.tile:has(:checked) .tick { visibility: visible; }
+.tile:has(:focus-visible) { outline: var(--line-focus) solid var(--color-action); outline-offset: var(--line-strong); }
+.tile:has(:disabled) { background: var(--color-disabled); color: var(--color-on-disabled); cursor: default; }
+
+/* Top header and bottom navigation */
+.top { padding: var(--space-3) var(--space-2) var(--space-2); background: var(--color-tint); --lace-color: var(--color-trim); }
+.top h2 { font-size: var(--text-title); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
+.nav { display: flex; background: var(--color-bar); padding: var(--space-half) 0; }
+.nav button { flex: 1; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: var(--height-control); padding: var(--space-half) 0; border: 0; background: none; font-size: var(--text-caption); color: var(--color-text-quiet); }
+.nav [aria-current=page] { color: var(--color-action); font-weight: var(--weight-bold); }
+
+/* Spacing between parts of a screen */
+.stack { display: flex; flex-direction: column; gap: var(--space-2); }
+.screen { padding: var(--space-2); }

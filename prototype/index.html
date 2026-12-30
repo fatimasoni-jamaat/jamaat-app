@@ -4,16 +4,20 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jamaat app: low-fi prototype</title>
+<title>Jamaat app: clickable prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../design/tokens.css">
+<link rel="stylesheet" href="../design/components.css">
 <style>
-/* Two layers: grey = the app wireframe. Blue = our notes about it, never part of the app. */
+/* The workbench around the phone. Pink = our notes about the design, never part of the app. */
 :root{
-  --desk:#dde2e6; --paper:#fff; --ink:#1c2329; --soft:#59636b; --line:#aab3ba; --fill:#edf0f2;
-  --pen:#0a58b0; --pen-fill:#e6f0fb;
-  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --w-desk:#dde2e6; --w-paper:#fff; --w-ink:#1c2329; --w-soft:#59636b; --w-line:#aab3ba; --w-fill:#edf0f2;
+  --pen:#b3126f; --pen-fill:#fdeaf4;
+  --w-font:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.45 var(--font)}
+body{margin:0;background:var(--w-desk);color:var(--w-ink);font:16px/1.45 var(--w-font)}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
 h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
@@ -21,23 +25,23 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 [hidden]{display:none!important}
 
 /* ---------- workbench ---------- */
-.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:16px;z-index:9}
+.skip{position:absolute;left:16px;top:-80px;background:var(--w-ink);color:#fff;padding:16px;z-index:9}
 .skip:focus{top:8px}
-.head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:12px 24px;background:var(--w-paper);border-bottom:1px solid var(--w-line)}
 .head h1{font-size:18px;font-weight:600;margin-right:auto}
-.seg{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.seg{display:inline-flex;border:1px solid var(--w-ink);border-radius:6px;overflow:hidden}
 .seg button{border:0;background:none;padding:8px 14px;min-height:44px}
-.seg button+button{border-left:1px solid var(--ink)}
-.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.plain{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 14px;min-height:44px}
+.seg button+button{border-left:1px solid var(--w-ink)}
+.seg button[aria-pressed=true]{background:var(--w-ink);color:#fff}
+.plain{border:1px solid var(--w-line);background:var(--w-paper);border-radius:6px;padding:8px 14px;min-height:44px}
 .plain:disabled{opacity:.45;cursor:default}
 .bench{display:grid;grid-template-columns:280px minmax(375px,1fr) 340px;gap:32px;max-width:1240px;margin:0 auto;padding:24px;align-items:start}
 .journeys h2{font-size:15px;margin:20px 0 6px}
 .journeys h2:first-child{margin-top:0}
-.journeys p{font-size:14px;color:var(--soft);margin-bottom:6px}
-.journeys button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-left:3px solid var(--line);min-height:44px}
+.journeys p{font-size:14px;color:var(--w-soft);margin-bottom:6px}
+.journeys button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-left:3px solid var(--w-line);min-height:44px}
 .journeys button:hover{background:#ffffff80}
-.journeys button[aria-current=true]{border-left-color:var(--pen);background:var(--paper);font-weight:600}
+.journeys button[aria-current=true]{border-left-color:var(--pen);background:var(--w-paper);font-weight:600}
 .pick{display:none}
 .stage{display:flex;flex-direction:column;align-items:center;gap:14px}
 .guide{width:375px;max-width:100%;color:var(--pen);display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;min-height:52px}
@@ -49,107 +53,32 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .notes h3{font-size:15px;color:var(--pen);margin:22px 0 8px}
 .notes li{margin-bottom:12px}
 .notes ul{list-style:none;padding:0}
-.notes .done{color:var(--soft);display:block;font-size:14px;margin-top:2px}
-.tag{display:inline-block;font-size:13px;padding:0 7px;border:1px solid var(--pen);color:var(--pen);border-radius:4px;margin-left:4px;background:var(--paper)}
+.notes .done{color:var(--w-soft);display:block;font-size:14px;margin-top:2px}
+.tag{display:inline-block;font-size:13px;padding:0 7px;border:1px solid var(--pen);color:var(--pen);border-radius:4px;margin-left:4px;background:var(--w-paper)}
 .tag.prop{border-style:dashed}
 .tag.dec{background:var(--pen);color:#fff}
 
-/* ---------- phone ---------- */
-.phone{width:375px;height:740px;background:var(--paper);border:2px solid var(--ink);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative;max-width:100%;font-size:16px}
-.status{height:26px;flex:none;display:flex;justify-content:center;align-items:end}
-.status i{width:84px;height:8px;border-radius:4px;background:var(--line)}
-.bar{flex:none;display:flex;align-items:center;gap:4px;min-height:56px;padding:0 16px;border-bottom:1px solid var(--line)}
-.bar h2{font-size:19px;font-weight:600;flex:1;line-height:1.2}
-.icon{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;flex:none;padding:0}
-.bar .back{margin-left:-16px}
-.icon svg,.tabbar svg{width:24px;height:24px;fill:currentColor}
-.icon.named{display:flex;align-items:center;gap:4px;width:auto;padding:0 8px;margin-right:-8px;font-size:15px}
-.scr{flex:1;overflow:auto;padding:16px;outline:0}
-.scr>*+*{margin-top:16px}
-.foot{flex:none;padding:16px;border-top:1px solid var(--line);display:grid;gap:8px}
-.tabbar{flex:none;display:flex;border-top:1px solid var(--ink);padding-bottom:8px}
-.tabbar button{flex:1;border:0;background:none;min-height:56px;font-size:13px;color:var(--soft);display:grid;justify-items:center;align-content:center;gap:2px}
-.tabbar button[aria-current]{color:var(--ink);font-weight:700}
-.btn{display:block;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);font-weight:600;text-align:center}
-.btn.go{background:var(--ink);color:#fff}
-.btn:disabled{background:var(--fill);color:var(--soft);border-color:var(--line);cursor:default}
-.link{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:3px;text-align:left}
-.demo{display:block;width:100%;min-height:44px;border:1.5px dashed var(--pen);background:var(--pen-fill);color:var(--pen);border-radius:8px;padding:8px 12px}
-.phone .field{display:block;font-weight:600;font-size:15px}
-.phone .field small{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.phone input:not([type=checkbox]),.phone textarea,.phone select{display:block;width:100%;margin-top:8px;min-height:48px;padding:8px 16px;border:1.5px solid var(--soft);border-radius:8px;background:var(--paper);font-weight:400;font-size:16px}
-.phone textarea{min-height:104px;resize:none}
-.phone .code{font-size:24px;letter-spacing:.35em}
-.check{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
-.phone [type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;border:2px solid var(--soft);border-radius:6px;background:var(--paper);cursor:pointer}
-.phone [type=checkbox]:checked{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E") center/20px}
-.phone .opt [type=checkbox]{width:20px;height:20px}
-.phone .opt [type=checkbox]:checked{background-size:16px}
-.check small{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.via{border:0;padding:0;margin-inline:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.via legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
-.opt{position:relative;display:grid;justify-items:center;align-content:end;gap:4px;min-height:96px;padding:16px 8px;border:1.5px solid var(--soft);border-radius:8px;font-size:15px;cursor:pointer}
-.opt svg{width:32px;height:32px;fill:currentColor}
-.opt input{position:absolute;top:8px;right:8px}
-.opt:has(:checked){background:var(--fill);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
-.opt:has(:focus-visible){outline:3px solid var(--pen);outline-offset:2px}
-.phone .opt input:focus-visible{outline:0}
-.err{border-left:4px solid var(--ink);padding:4px 0 4px 12px;font-weight:600}
-.mute{color:var(--soft);font-size:15px}
-.big{font-size:24px;font-weight:600;line-height:1.2}
-.phone h3{font-size:16px;font-weight:700}
-.scr h3{margin-top:24px}
-.scr h3+*{margin-top:6px}
-.box{border:1.5px solid var(--ink);border-radius:8px;padding:16px;display:block;width:100%;text-align:left;background:var(--paper)}
-.box>*+*{margin-top:8px}
-.box.pin{background:var(--fill);border-left-width:6px}
-.box .btn{margin-top:16px}
-.rows{border-top:1px solid var(--line)}
-.row{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:8px 0;min-height:56px}
-.row>span:first-child{flex:1;min-width:0}
-.row b{font-weight:600;display:block;line-height:1.3}
-.row small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
-.row .r{flex:none;font-size:14px;text-align:right;max-width:44%}
-.day{display:grid;grid-template-columns:46px 1fr;border-top:1px solid var(--line);padding:8px 0}
-.day>div:first-child{padding-top:8px;line-height:1.15;font-size:14px;color:var(--soft)}
-.day>div:first-child b{display:block;font-size:20px;color:var(--ink)}
-.ev{display:block;width:100%;border:0;background:none;text-align:left;padding:8px;min-height:48px;border-left:2px solid var(--line);line-height:1.3}
-.ev.miq{border-left:6px solid var(--ink);background:var(--fill);font-weight:600}
-.ev+.ev{margin-top:8px}
-.ev small{display:block;font-size:14px;color:var(--soft);font-weight:400}
-.week{display:flex;align-items:center;justify-content:space-between}
-.week b{font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1.5px solid var(--soft);background:var(--paper);border-radius:22px;min-height:44px;padding:8px 16px}
-.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.chips button:disabled{color:var(--soft);border-style:dashed}
-.step{display:flex;align-items:center;gap:8px}
-.step>span{flex:1;font-weight:600}
-.step>span small{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.step button{width:48px;height:48px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);font-size:22px}
-.step output{width:34px;text-align:center;font-size:22px;font-weight:600}
-.sizes{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--soft);border-radius:8px;overflow:hidden}
-.sizes button{border:0;background:none;min-height:46px;padding:4px;font-size:15px}
-.sizes button+button{border-left:1px solid var(--line)}
-.sizes button[aria-pressed=true]{background:var(--ink);color:#fff}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.tiles button{border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);text-align:left;padding:16px;min-height:96px;font-weight:600;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between}
-.tiles small{font-weight:400;color:var(--soft);font-size:14px;margin-top:6px}
-.img{height:110px;border:1px solid var(--line);background:linear-gradient(to top right,transparent calc(50% - .6px),var(--line) 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),var(--line) 50%,transparent calc(50% + .6px)),var(--fill);display:grid;place-items:center;color:var(--soft);font-size:14px}
-.img span{background:var(--fill);padding:0 8px}
-.logo{width:84px;height:84px}
-.meter{height:12px;background:var(--fill);border:1px solid var(--line);margin-top:4px}
-.meter i{display:block;height:100%;background:var(--soft)}
-.site{border:1.5px solid var(--ink);border-radius:6px;padding:8px 12px;font-size:14px;background:var(--fill)}
-.hint{outline:3px solid var(--pen);outline-offset:3px;border-radius:6px}
-.tabbar .hint,.row.hint,.ev.hint{outline-offset:-3px}
+/* ---------- phone: only the frame and stand-ins. The app's own look is in ../design ---------- */
+.phone{width:375px;height:740px;border:2px solid var(--w-ink);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;position:relative;max-width:100%}
+.phone .status{height:24px;display:flex;justify-content:center;align-items:center}
+.phone .status i{width:84px;height:8px;border-radius:4px;background:var(--color-text);opacity:.25}
+.phone .scr{flex:1;overflow:auto;outline:0}
+.phone .back{margin-left:-16px}
+.phone .week{display:flex;align-items:center;justify-content:space-between}
+.phone .img{height:112px;border-radius:var(--corner-small);background:var(--color-soft);display:grid;place-items:center;font-size:var(--text-caption);color:var(--color-text-quiet)}
+.phone .logo{width:88px;height:88px}
+.phone .site{padding:8px 16px;border-radius:var(--corner-small);background:var(--color-text);color:var(--color-page);font-size:var(--text-caption)}
+.demo{display:block;width:100%;min-height:48px;border:2px dashed var(--pen);background:var(--pen-fill);color:var(--pen);border-radius:8px;padding:8px 16px}
+.app .demo{color:var(--pen)}
+.app .hint{outline:3px solid var(--pen);outline-offset:3px}
+.app .tabbar .hint,.app .row.hint,.app .event.hint{outline-offset:-3px}
 
 /* ---------- flow map ---------- */
 .map{max-width:1500px;margin:0 auto;padding:24px}
 .map>p{max-width:68ch}
-.map section>h2{font-size:26px;font-weight:600;margin:40px 0 2px;padding-top:14px;border-top:2px solid var(--ink)}
-.map h3{font-size:18px;margin:28px 0 2px}
-.map .lead{color:var(--soft);max-width:70ch}
+.map section>h2{font-size:26px;font-weight:600;margin:40px 0 2px;padding-top:14px;border-top:2px solid var(--w-ink)}
+.map section>h3{font-size:18px;margin:28px 0 2px}
+.map .lead{color:var(--w-soft);max-width:70ch}
 .flow{display:flex;flex-wrap:wrap;gap:22px 0;margin-top:12px;padding:0;list-style:none}
 .flow li{display:flex}
 .thumb{position:relative;width:180px}
@@ -163,7 +92,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .arrow{width:104px;padding:142px 10px 0;color:var(--pen);font-size:14px;line-height:1.25;text-align:center}
 .arrow svg{display:block;width:84px;height:12px;margin-bottom:5px;stroke:var(--pen);fill:none;stroke-width:1.6}
 
-@media(max-width:1120px){.bench{grid-template-columns:minmax(375px,1fr) 320px}.journeys{display:none}.pick{display:block;grid-column:1/-1}.pick select{width:100%;min-height:44px;margin-top:4px;border:1px solid var(--ink);border-radius:6px;background:var(--paper);padding:6px}}
+@media(max-width:1120px){.bench{grid-template-columns:minmax(375px,1fr) 320px}.journeys{display:none}.pick{display:block;grid-column:1/-1}.pick select{width:100%;min-height:44px;margin-top:4px;border:1px solid var(--w-ink);border-radius:6px;background:var(--w-paper);padding:6px}}
 @media(max-width:780px){.head{padding:12px 16px}.bench{display:block;padding:16px}.stage{margin-top:16px}.notes{margin-top:28px}.map{padding:16px}}
 @media print{.head{display:none}.flow li{break-inside:avoid}}
 </style>
@@ -171,7 +100,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 <body>
 <a class="skip" href="#phone">Skip to the prototype</a>
 <header class="head">
-  <h1>Jamaat app: low-fi prototype</h1>
+  <h1>Jamaat app: clickable prototype</h1>
   <div class="seg" role="group" aria-label="View"><button data-view="click">Click through</button><button data-view="map">Flow map</button></div>
   <div class="seg" id="phases" role="group" aria-label="Show the app as of"><button data-phase="1">Phase one</button><button data-phase="2">Phase two</button><button data-phase="3">Phase three</button></div>
   <button class="plain" id="restart">Restart</button>
@@ -179,7 +108,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 <main id="click" class="bench">
   <label class="pick">Journey<select id="pick"></select></label>
   <nav class="journeys" id="journeys" aria-label="Journeys"></nav>
-  <div class="stage"><div class="guide" id="guide" aria-live="polite"></div><div class="phone" id="phone" tabindex="-1"></div></div>
+  <div class="stage"><div class="guide" id="guide" aria-live="polite"></div><div class="phone app" id="phone" tabindex="-1"></div></div>
   <aside class="notes" id="notes" aria-label="Requirements behind this screen"></aside>
 </main>
 <main id="map" class="map" hidden></main>
@@ -270,138 +199,144 @@ let S=base(), cur='login', hist=[], flow=null, step=0;
 const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* Icons: Phosphor, MIT licence, phosphoricons.com. Names ending in F are the filled versions. */
 const I={"bell": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z", "bellF": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z", "cal": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z", "calF": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z", "em": "M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z", "grid": "M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z", "gridF": "M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z", "home": "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z", "homeF": "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z", "l": "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z", "me": "M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z", "r": "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z", "sms": "M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z", "wa": "M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"};
-const ic=k=>`<svg viewBox="0 0 256 256" aria-hidden="true"><path d="${I[k]}"/></svg>`;
-const go=(l,s,c='')=>`<button class="btn ${c}" data-go="${s}">${l}</button>`;
-const act=(l,a,c='',d='')=>`<button class="btn ${c}" data-act="${a}" ${d}>${l}</button>`;
+const ic=k=>`<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+const mid=t=>`<span class="label">${t}</span>`; // centres text on its letters
+const kind=c=>c.includes('go')?c:'quiet '+c;
+const go=(l,s,c='')=>`<button class="btn ${kind(c)}" data-go="${s}">${mid(l)}</button>`;
+const act=(l,a,c='',d='')=>`<button class="btn ${kind(c)}" data-act="${a}" ${d}>${mid(l)}</button>`;
 const demo=(l,a)=>`<button class="demo" data-act="${a}">Demo control: ${l}</button>`;
-const row=(t,s,r,at='')=>`<${at?'button':'div'} class="row" ${at}><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span>${r?`<span class="r">${r}</span>`:''}</${at?'button':'div'}>`;
+const row=(t,s,r,at='')=>`<${at?'button':'div'} class="row" ${at}><span class="words"><b>${t}</b>${s?`<span class="caption">${s}</span>`:''}</span>${r?`<span class="end">${r}</span>`:''}${at?ic('r'):''}</${at?'button':'div'}>`;
 const rows=a=>`<div class="rows">${a.join('')}</div>`;
-const inp=(l,b,h='',at='')=>`<label class="field">${l}${h?`<small>${h}</small>`:''}<input data-bind="${b}" value="${x(get(b))}" autocomplete="off" ${at}></label>`;
-const area=(l,b)=>`<label class="field">${l}<textarea data-bind="${b}">${x(get(b))}</textarea></label>`;
-const chips=(l,key,on)=>`<div class="chips">${l.map(v=>`<button data-set="${key}=${v}" aria-pressed="${v===on}">${v}</button>`).join('')}</div>`;
+const inp=(l,b,h='',at='',c='')=>`<label class="field ${c}"><span>${l}${h?` <span class="caption">${h}</span>`:''}</span><input data-bind="${b}" value="${x(get(b))}" autocomplete="off" ${at}></label>`;
+const area=(l,b)=>`<label class="field"><span>${l}</span><textarea data-bind="${b}">${x(get(b))}</textarea></label>`;
+const choice=(l,set,on,at='')=>`<button ${set?`data-set="${set}"`:''} aria-pressed="${!!on}" ${at}>${mid(l)}</button>`;
+const chips=(l,key,on)=>`<div class="choices">${l.map(v=>choice(v,`${key}=${v}`,v===on)).join('')}</div>`;
 const get=p=>p.split('.').reduce((o,k)=>o[k],S);
 const put=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,i)=>o[i],S)[l]=v};
-const err=()=>S.err?`<p class="err" role="alert">${S.err}</p>`:'';
+const err=()=>S.err?`<div class="notice error" role="alert"><b>${S.err}</b></div>`:'';
 const ppl=n=>n===1?'1 person':n+' people';
 const parts=e=>S.phase===3&&e.menu;
 function answer(id){const r=S.rsvp[id];if(!r)return'';if(r.p)return r.p[0]+r.p[1]?`Iftar ${r.p[0]}, Niyaz ${r.p[1]}`:'Not going';return r.n?`Going, ${ppl(r.n)}`:'Not going'}
 const sentTo=()=>{const p=[S.via.wa&&'WhatsApp',S.via.sms&&'text'].filter(Boolean).join(' and '),a=[p&&`by ${p} to the number ending in 42`,S.via.em&&'by email to z•••@•••.com'].filter(Boolean);return `Sent ${a.join(', and ')}.`};
 const date=e=>`${e.w}, Feb ${e.d}`;
-const evRow=id=>{const e=EV[id];return row(e.n,`${date(e)}, ${e.t}`,answer(id)||(e.rsvp?'RSVP open':''),`data-act="open:${id}"`)};
+const tag_=id=>{const r=S.rsvp[id];if(!r)return EV[id].rsvp?['RSVP','ask']:'';if(r.p)return[r.p[0]+r.p[1]?'Going':'Not going',''];return[r.n?`${r.n} going`:'Not going','']};
+const evBtn=(at,w,d,m,n,s,g)=>`<button class="event" ${at}><span class="date ${m?'main':''}">${mid(w)}<b class="label">${d}</b></span><span class="words"><b>${n}</b><span class="caption">${s}</span></span>${g?`<span class="chip status ${g[1]}">${mid(g[0])}</span>`:''}</button>`;
+const evRow=id=>{const e=EV[id];return evBtn(`data-act="open:${id}"`,e.w,e.d,e.miq,e.n,S.rsvp[id]&&S.rsvp[id].p?`${e.t}. ${answer(id)}`:e.t,tag_(id))};
+const evs=a=>`<div>${a.join('')}</div>`;
 
 /* ================= screens =================
    t title, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
 const SC={
 login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here. Try 00000000 to see someone without access. WhatsApp, text and email match what the ITS site offers today, and all three start ticked so nobody has to choose. Requirement 1.1 mentions only the phone number, so email needs the team’s agreement. The logo is a placeholder.',
- b:()=>`<div class="img logo"><span>Logo</span></div><p class="big">Log in with your ITS number</p><p class="mute">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset class="via"><legend>Send the code by</legend>${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="opt"><input type="checkbox" data-tick="via.${k}" ${S.via[k]?'checked':''}>${ic(k)}${l}</label>`).join('')}</fieldset>`,
+ b:()=>`<div class="img logo"><span>Logo</span></div><p class="big">Log in with your ITS number</p><p class="quiet-text">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset><legend class="strong-text">Send the code by</legend><div class="tiles">${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="tile"><input type="checkbox" data-tick="via.${k}" ${S.via[k]?'checked':''}>${ic(k)}${mid(l)}<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5"/></svg></span></label>`).join('')}</div></fieldset>`,
  f:()=>act('Send my code','sendcode','go')+`<button class="link" data-go="help">My phone number has changed</button>`},
 code:{t:'Enter your code',bare:1,up:'login',r:['1.1','1.4','1.5'],a:'Any 6 digits work except 000000, which shows the wrong-code message. Three attempts and a 10-minute expiry are our suggestion.',
- b:()=>`<p class="big">Enter the code we sent you</p><p class="mute">${sentTo()} The code works for 10 minutes.</p>${err()}${inp('6-digit code','code','','class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}<p class="mute">You will stay logged in on this phone until you log out.</p>`,
+ b:()=>`<p class="big">Enter the code we sent you</p><p class="quiet-text">${sentTo()} The code works for 10 minutes.</p>${err()}${inp('6-digit code','code','','inputmode="numeric" maxlength="6" autocomplete="one-time-code"','code')}<p class="quiet-text">You will stay logged in on this phone until you log out.</p>`,
  f:()=>act('Log in','login','go',S.tries>2?'disabled':'')+`<button class="link" data-go="help">I did not get a code</button>`},
 help:{t:'Login help',bare:1,up:'login',r:['1.2','1.6'],q:['contacts'],a:'The contact is a placeholder. The team needs to name who handles this.',
- b:()=>`<p class="big">Get back in</p><h3>Your phone number has changed</h3><p>WhatsApp and text codes go to the number in ITS. Update it there, then come back and log in. If ITS has your email, you can get the code by email instead.</p><h3>You share a phone with family</h3><p>Ask whoever has the phone to read you the code.</p><h3>Still stuck?</h3>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
+ b:()=>`<p class="big">Get back in</p><h3 class="heading">Your phone number has changed</h3><p>WhatsApp and text codes go to the number in ITS. Update it there, then come back and log in. If ITS has your email, you can get the code by email instead.</p><h3 class="heading">You share a phone with family</h3><p>Ask whoever has the phone to read you the code.</p><h3 class="heading">Still stuck?</h3>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
  f:()=>go('Back to log in','login')},
 noaccess:{t:'No access yet',bare:1,up:'login',r:['1.3','1.2'],q:['flag'],a:'The screen gives a next step but says nothing about the Jamaat or the member record.',
  b:()=>`<p class="big">This ITS number does not have access yet</p><p>If you are visiting or have just moved to Chicago, the Jamaat office can turn on access for you.</p>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
  f:()=>go('Try another ITS number','login')},
 
-home:{t:'Salaam, Member',tab:'home',r:['1.7','1.9'],a:'Order is one pinned notice, the next thing that needs an answer, then the two weeks ahead. Later phases add to this screen without rearranging it.',
+home:{t:'Salaam, Member',sub:'Monday, February 8',tab:'home',r:['1.7','1.9'],a:'Order is one pinned notice, the next thing that needs an answer, then the two weeks ahead. Later phases add to this screen without rearranging it.',
  b:()=>{const need=['c','g','h'].find(i=>!S.rsvp[i]),e=need&&EV[need],pin=S.notices.find(n=>n.pin);
- return `${pin?`<button class="box pin" data-act="notice:${pin.id}"><b>${x(pin.t)}</b><p class="mute">${pin.pin}</p></button>`:''}
- ${e?`<div class="box"><p class="mute">Waiting for your answer</p><p class="big">${e.n}</p><p>${date(e)}, ${e.t}</p><button class="btn go" data-act="open:${need}">See menu and RSVP</button></div>`:''}
+ return `${pin?`<button class="notice" data-act="notice:${pin.id}"><b>${x(pin.t)}</b><span class="caption">${pin.pin}</span></button>`:''}
+ ${e?`<div class="card lace"><p class="caption">Waiting for your answer</p><h3>${e.n}</h3><p>${date(e)}, ${e.t}</p>${act('See menu and RSVP','open:'+need,'go')}</div>`:''}
  ${S.phase>1?rows([row('Tonight’s FMB meal',S.fmb.Mon==='off'?'Cancelled':FMB.Mon.join(', '),'Change','data-go="fmb"')]):''}
  ${S.phase>2&&!S.sv?rows([row('Survey: children’s activities','Two questions, for families with children aged 5 to 12','Answer','data-go="survey"')]):''}
- <h3>Your RSVPs</h3>${rows(Object.keys(S.rsvp).map(evRow))}
- <h3>Next two weeks</h3>${rows(['b','f','i'].map(evRow))}<button class="link" data-go="calendar">Open calendar</button>`}},
+ <h3 class="heading">Your RSVPs</h3>${evs(Object.keys(S.rsvp).map(evRow))}
+ <h3 class="heading">Next two weeks</h3>${evs(['b','f','i'].map(evRow))}<button class="link" data-go="calendar">Open calendar</button>`}},
 notices:{t:'Notices',tab:'notices',r:['1.8','1.9','1.10'],a:'Older notices stay out of the list and turn up in search. “General” is a type we added.',
  b:()=>{const q=S.q.trim().toLowerCase(),l=S.notices.filter(n=>(S.type==='All'||n.ty===S.type)&&(q?(n.t+n.b).toLowerCase().includes(q):!n.old)).sort((a,b)=>!!b.pin-!!a.pin);
  return `${inp('Search notices','q','','type="search" placeholder="Try parking"')}${chips(['All','Miqaat','Social','TNC','General'],'type',S.type)}${l.length?rows(l.map(n=>row(x(n.t),`${n.pin?'Pinned. ':''}${n.ty}, ${n.when}`,'',`data-act="notice:${n.id}"`))):`<p>No notices match. Try another word or choose All.</p>`}`}},
 notice:{t:'Notice',tab:'notices',up:'notices',r:['1.9','1.11'],
- b:()=>{const n=S.notices.find(n=>n.id===S.nid);return `<p class="mute">${n.ty}, ${n.when}</p><p class="big">${x(n.t)}</p>${n.pin?`<p class="mute">${n.pin}</p>`:''}<p>${x(n.b)}</p>${n.id==='relay'?`<div class="img"><span>Parking map</span></div>${go('See it in the calendar','event-i')}`:''}${n.id==='craft'?act('Open the event','open:g'):''}`}},
+ b:()=>{const n=S.notices.find(n=>n.id===S.nid);return `<p class="quiet-text">${n.ty}, ${n.when}</p><p class="big">${x(n.t)}</p>${n.pin?`<p class="quiet-text">${n.pin}</p>`:''}<p>${x(n.b)}</p>${n.id==='relay'?`<div class="img"><span>Parking map</span></div>${go('See it in the calendar','event-i')}`:''}${n.id==='craft'?act('Open the event','open:g'):''}`}},
 
-calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. Heavy bar means Miqaat.',
+calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. A solid date tile means Miqaat or Niyaz.',
  b:()=>{const lo=S.week?15:8,ids=Object.keys(EV).filter(i=>EV[i].d>=lo&&EV[i].d<lo+7&&(!+S.mine||S.rsvp[i]));
  const days=[...new Set(ids.map(i=>EV[i].d))];if(S.pe.ok==='yes'&&S.week)days.push(20);days.sort((a,b)=>a-b);
- return `<div class="chips"><button data-set="mine=0" aria-pressed="${!+S.mine}">All events</button><button data-set="mine=1" aria-pressed="${!!+S.mine}">My RSVPs</button></div>
- <div class="week"><button class="icon" data-act="week:0" aria-label="Previous week" title="Previous week" ${S.week?'':'disabled style="opacity:.3"'}>${ic('l')}</button><b>Feb ${lo} to ${lo+6}</b><button class="icon" data-act="week:1" aria-label="Next week" title="Next week" ${S.week?'disabled style="opacity:.3"':''}>${ic('r')}</button></div>
- <div>${days.map(d=>{const l=ids.filter(i=>EV[i].d===d).sort((a,b)=>(EV[b].miq||0)-(EV[a].miq||0));return `<div class="day"><div>${d===20?'Sat':EV[l[0]].w}<b>${d}</b></div><div>${d===20?`<button class="ev" data-go="invite">${x(S.pe.n)}<small>6:00 PM, private event, going</small></button>`:l.map(i=>`<button class="ev ${EV[i].miq?'miq':''}" data-act="open:${i}">${EV[i].n}<small>${EV[i].t}${EV[i].rsvp?', '+(answer(i)||'RSVP open'):''}</small></button>`).join('')}</div></div>`}).join('')||`<p>You have not answered any events this week. Choose All events to find one.</p>`}</div>`}},
+ return `<div class="choices">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
+ <div class="week"><button class="icon-btn" data-act="week:0" aria-label="Previous week" title="Previous week" ${S.week?'':'disabled'}>${ic('l')}</button><b>Feb ${lo} to ${lo+6}</b><button class="icon-btn" data-act="week:1" aria-label="Next week" title="Next week" ${S.week?'disabled':''}>${ic('r')}</button></div>
+ <div>${days.map(d=>{const l=ids.filter(i=>EV[i].d===d).sort((a,b)=>(EV[b].miq||0)-(EV[a].miq||0));return d===20?evBtn('data-go="invite"','Sat',20,0,x(S.pe.n),'6:00 PM, private event',['Going','']):l.map(evRow).join('')}).join('')||`<p>You have not answered any events this week. Choose All events to find one.</p>`}</div>`}},
 event:{t:'Event',tab:'calendar',up:'calendar',r:['1.13','1.14','1.15'],q:['rsvp','cutoff'],a:'The menu sits above the RSVP button so members see it first.',
- b:()=>{const e=EV[S.ev];return `<p class="big">${e.n}</p><p>${date(e)}, ${e.t}<br><span class="mute">Masjid, main hall</span></p>${S.rsvp[S.ev]?`<div class="box pin"><b>${answer(S.ev)}</b><p class="mute">You can change this until the cutoff.</p></div>`:''}${e.rsvp?`<h3>Menu</h3>${e.menu?rows(e.menu.map(m=>row(m))):`<p class="mute">The organizer has not added a menu yet.</p>`}`:`<p class="mute">You do not need to RSVP for this event.</p>`}`},
- f:()=>EV[S.ev].rsvp?act(S.rsvp[S.ev]?'Change RSVP':'RSVP','rsvp','go')+'<p class="mute">Answer by: cutoff to be agreed</p>':''},
-rsvp:{t:'RSVP',tab:'calendar',up:'event',r:()=>S.phase===3?['3.4','1.14','1.15']:['1.14','1.15'],q:['rsvp','cutoff'],a:'Drawn as one answer per household with a headcount. In phase three, Iftar and Niyaz get their own counts (3.4).',
- b:()=>{const e=EV[S.ev],st=(l,k,n,s)=>`<div class="step"><span>${l}<small>${s}</small></span><button data-act="${k}:-1" aria-label="One fewer, ${l}">−</button><output>${n}</output><button data-act="${k}:1" aria-label="One more, ${l}">+</button></div>`;
- return `<p class="big">${e.n}</p><p>${date(e)}, ${e.t}</p><h3>How many from your household?</h3>${parts(e)?st('Iftar','p0',S.p[0],'5:00 PM')+st('Niyaz','p1',S.p[1],'After namaz'):st('People coming','n',S.n,'Your household has 4')}`},
+ b:()=>{const e=EV[S.ev];return `<p class="big">${e.n}</p><p>${date(e)}, ${e.t}<br><span class="quiet-text">Masjid, main hall</span></p>${S.rsvp[S.ev]?`<div class="notice"><b>${answer(S.ev)}</b><p class="quiet-text">You can change this until the cutoff.</p></div>`:''}${e.rsvp?`<h3 class="heading">Menu</h3>${e.menu?`<ul class="chips">${e.menu.map(m=>`<li class="chip">${mid(m)}</li>`).join('')}</ul>`:`<p class="quiet-text">The organizer has not added a menu yet.</p>`}`:`<p class="quiet-text">You do not need to RSVP for this event.</p>`}`},
+ f:()=>EV[S.ev].rsvp?act(S.rsvp[S.ev]?'Change RSVP':'RSVP','rsvp','go')+'<p class="quiet-text">Answer by: cutoff to be agreed</p>':''},
+rsvp:{t:'RSVP',tab:'calendar',up:'event',r:()=>S.phase===3?['3.4','1.14','1.15']:['1.14','1.15'],q:['rsvp','cutoff'],a:'Drawn as one answer per household with a headcount, up to 12. In phase three, Iftar and Niyaz get their own counts (3.4).',
+ b:()=>{const e=EV[S.ev],st=(l,k,n,s)=>`<div class="stepper"><span class="words">${l}<span class="caption">${s}</span></span><button data-act="${k}:-1" aria-label="One fewer, ${l}">${mid('−')}</button><output>${n}</output><button data-act="${k}:1" aria-label="One more, ${l}">${mid('+')}</button></div>`;
+ return `<p class="big">${e.n}</p><p>${date(e)}, ${e.t}</p><h3 class="heading">How many from your household?</h3>${parts(e)?st('Iftar','p0',S.p[0],'5:00 PM')+st('Niyaz','p1',S.p[1],'After namaz'):`<div class="picker" role="group" aria-label="People coming">${[...Array(12)].map((_,i)=>`<button data-act="people:${i+1}" aria-pressed="${S.n===i+1}">${mid(i+1)}</button>`).join('')}</div><p class="quiet-text">Your household has 4.</p>`}`},
  f:()=>act('Save RSVP','saversvp','go')+act('We are not going','norsvp')},
 saved:{t:'RSVP saved',tab:'calendar',up:'myrsvps',r:['1.14','1.15'],
- b:()=>{const e=EV[S.ev];return `<p class="big">Your RSVP is saved</p><div class="box pin"><b>${e.n}</b><p>${date(e)}, ${e.t}</p><p>${answer(S.ev)}</p></div><p class="mute">To change it, open the event from your RSVPs.</p>`},
+ b:()=>{const e=EV[S.ev];return `<p class="big">Your RSVP is saved</p><div class="notice"><b>${e.n}</b><p>${date(e)}, ${e.t}</p><p>${answer(S.ev)}</p></div><p class="quiet-text">To change it, open the event from your RSVPs.</p>`},
  f:()=>go('See my RSVPs','myrsvps','go')+go('Back to calendar','calendar')},
 myrsvps:{t:'My RSVPs',tab:'calendar',up:'calendar',r:['1.14','1.15'],
- b:()=>`<p class="mute">Your household’s answers.</p>${rows(Object.keys(S.rsvp).map(evRow))}`},
+ b:()=>`<p class="quiet-text">Your household’s answers.</p>${evs(Object.keys(S.rsvp).map(evRow))}`},
 count:{t:'RSVP count',tab:'home',up:'me',r:['1.16'],q:['rsvp'],a:'Only organizers see this. It shows totals, not names, until the team agrees otherwise.',
- b:()=>{const r=S.rsvp.c,n=r?(r.p?r.p[1]:r.n):0;return `<p class="big">Iftar and Niyaz</p><p>Wed, Feb 10, 5:00 PM</p><div class="box"><p class="mute">People coming</p><p class="big">${212+n}</p></div>${rows([row('Households answered','','58'),row('Not going','','9'),row('Last updated','','Just now')])}`}},
+ b:()=>{const r=S.rsvp.c,n=r?(r.p?r.p[1]:r.n):0;return `<p class="big">Iftar and Niyaz</p><p>Wed, Feb 10, 5:00 PM</p><div class="card"><p class="caption">People coming</p><h3>${212+n}</h3></div>${rows([row('Households answered','','58'),row('Not going','','9'),row('Last updated','','Just now')])}`}},
 me:{t:'Me',tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16']:['2.4','2.5','1.4'],a:'The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
- b:()=>`<p class="big">Your name</p><p class="mute">ITS ending in 0001</p>${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[])])}<h3>Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
+ b:()=>`<p class="big">Your name</p><p class="quiet-text">ITS ending in 0001</p>${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[])])}<h3 class="heading">Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
  f:()=>act('Log out','logout')},
 
 services:{t:'Services',tab:'services',r:()=>S.phase===2?['2.1','2.3','2.6','2.8']:['3.1','3.3','3.6'],a:'One new tab holds everything phases two and three add, so the tabs members already know never move.',
- b:()=>{const t=(n,s,g)=>`<button data-go="${g}">${n}<small>${s}</small></button>`;return `<div class="tiles">${t('FMB meals','Menu, sizes, cancel','fmb')}${t('Member directory','People and key contacts','directory')}${t('Businesses','Find local services','biz')}${t('Resources','Madresa, Relay and more','resources')}${S.phase>2?t('Requests','Ask and get an answer','requests')+t('Private events','Host and invite','pehost')+t('Toloba','Sports schedule','group'):''}</div>${S.phase>2?`<h3>For the app team</h3>${rows([row('What members are using','','View','data-go="insight"')])}`:''}`}},
+ b:()=>{const t=(n,s,g)=>`<button data-go="${g}">${n}<span class="caption">${s}</span></button>`;return `<div class="doors">${t('FMB meals','Menu, sizes, cancel','fmb')}${t('Member directory','People and key contacts','directory')}${t('Businesses','Find local services','biz')}${t('Resources','Madresa, Relay and more','resources')}${S.phase>2?t('Requests','Ask and get an answer','requests')+t('Private events','Host and invite','pehost')+t('Toloba','Sports schedule','group'):''}</div>${S.phase>2?`<h3 class="heading">For the app team</h3>${rows([row('What members are using','','View','data-go="insight"')])}`:''}`}},
 fmb:{t:'FMB meals',tab:'services',up:'services',r:['2.1','2.2'],q:['fmb'],a:'Size names are placeholders until the new Tiffin sizes are known.',
- b:()=>`<p>Meals for your household this week. Anyone in the family can change them.</p>${S.fsaved?`<div class="box pin"><b>${S.fsaved}</b></div>`:''}${rows(Object.keys(FMB).map(d=>row({Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'}[d],FMB[d].join(', '),S.fmb[d]==='off'?'Cancelled':S.fmb[d]?'Changed':'Medium',`data-act="fday:${d}"`)))}`},
+ b:()=>`<p>Meals for your household this week. Anyone in the family can change them.</p>${S.fsaved?`<div class="notice"><b>${S.fsaved}</b></div>`:''}${rows(Object.keys(FMB).map(d=>row({Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'}[d],FMB[d].join(', '),S.fmb[d]==='off'?'Cancelled':S.fmb[d]?'Changed':'Medium',`data-act="fday:${d}"`)))}`},
 fmbday:{t:'Change meal',tab:'services',up:'fmb',r:['2.1'],q:['fmb'],
- b:()=>`<p class="big">${{Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'}[S.fday]}</p>${FMB[S.fday].map((m,i)=>{const v=(Array.isArray(S.fmb[S.fday])?S.fmb[S.fday]:[])[i]||'Medium';return `<div><p style="font-weight:600;margin-bottom:6px">${m}</p><div class="sizes" role="group" aria-label="${m} size">${['None','Small','Medium','Large'].map(z=>`<button data-act="size:${i}:${z}" aria-pressed="${z===v}">${z}</button>`).join('')}</div></div>`}).join('')}`,
+ b:()=>`<p class="big">${{Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'}[S.fday]}</p>${FMB[S.fday].map((m,i)=>{const v=(Array.isArray(S.fmb[S.fday])?S.fmb[S.fday]:[])[i]||'Medium';return `<div class="stack"><p class="strong-text">${m}</p><div class="sizes" role="group" aria-label="${m} size">${['None','Small','Medium','Large'].map(z=>`<button data-act="size:${i}:${z}" aria-pressed="${z===v}">${mid(z)}</button>`).join('')}</div></div>`}).join('')}`,
  f:()=>act('Save meal','savemeal','go')+act('Cancel this day’s meal','cancelmeal')},
 directory:{t:'Directory',tab:'services',up:'services',r:['2.3'],q:['priv','contacts'],a:'Key contacts are their own list, so they can ship first if the full directory is delayed.',
- b:()=>{const q=S.dq.toLowerCase(),l=PEOPLE.map((p,i)=>[p,i]).filter(([p])=>p[0].toLowerCase().includes(q));return `<div class="chips"><button data-set="dtab=people" aria-pressed="${S.dtab==='people'}">People</button><button data-set="dtab=key" aria-pressed="${S.dtab==='key'}">Key contacts</button></div>${S.dtab==='key'?`<p class="mute">Whom to ask about what.</p>${rows(CONTACTS.map(c=>row(c[0],c[1],'Call or message')))}`:inp('Search by name','dq','','type="search"')+(l.length?rows(l.map(([p,i])=>row(p[0],'','',`data-act="person:${i}"`))):'<p>No one matches that name. Check the spelling.</p>')}`}},
+ b:()=>{const q=S.dq.toLowerCase(),l=PEOPLE.map((p,i)=>[p,i]).filter(([p])=>p[0].toLowerCase().includes(q));return `<div class="choices">${choice('People','dtab=people',S.dtab==='people')}${choice('Key contacts','dtab=key',S.dtab==='key')}</div>${S.dtab==='key'?`<p class="quiet-text">Whom to ask about what.</p>${rows(CONTACTS.map(c=>row(c[0],c[1],'Call or message')))}`:inp('Search by name','dq','','type="search"')+(l.length?rows(l.map(([p,i])=>row(p[0],'','',`data-act="person:${i}"`))):'<p>No one matches that name. Check the spelling.</p>')}`}},
 person:{t:'Member',tab:'services',up:'directory',r:['2.3'],q:['priv'],a:'Shows only what the member has chosen to share.',
  b:()=>`<div class="img logo"><span>Photo</span></div><p class="big">${PEOPLE[S.person][0]}</p>${rows([row('Phone','Shared by this member','Call or message'),row('Email','Shared by this member','Email'),row('Address','Not shared')])}`},
 household:{t:'My household',tab:'home',up:'me',r:['2.4'],q:['hh'],
- b:()=>`${S.pend?`<div class="box pin"><b>Address change sent</b><p>${x(S.pend)}</p><p class="mute">The office is checking it. Your old address stays until then.</p></div>`:''}<h3>People</h3>${rows([row('Your name','You'),row('Family member 1','Adult'),row('Family member 2','Child'),row('Family member 3','Child')])}<h3>Home</h3>${rows([row('Address',x(S.addr),S.phase>1?'Change':'',S.phase>1?'data-go="hhedit"':'')])}`,
- f:()=>S.phase===1?'<p class="mute">To correct something, contact the Jamaat office.</p>':''},
+ b:()=>`${S.pend?`<div class="notice"><b>Address change sent</b><p>${x(S.pend)}</p><p class="quiet-text">The office is checking it. Your old address stays until then.</p></div>`:''}<h3 class="heading">People</h3>${rows([row('Your name','You'),row('Family member 1','Adult'),row('Family member 2','Child'),row('Family member 3','Child')])}<h3 class="heading">Home</h3>${rows([row('Address',x(S.addr),S.phase>1?'Change':'',S.phase>1?'data-go="hhedit"':'')])}`,
+ f:()=>S.phase===1?'<p class="quiet-text">To correct something, contact the Jamaat office.</p>':''},
 hhedit:{t:'Change address',tab:'home',up:'household',r:['2.4'],q:['hh'],a:'Drawn as a request that someone approves in Rock. Simpler fields, such as email, could save directly.',
  b:()=>`<p>The office checks address changes before they are saved.</p>${inp('New address','newaddr')}`,
  f:()=>act('Send for approval','sendaddr','go')},
 money:{t:'Contributions',tab:'home',up:'me',r:['2.5'],a:'No totals on the Home screen, because phones get passed around.',
- b:()=>`<p class="mute">View only. Sample amounts.</p>${rows([row('Pledged this year','','$0,000'),row('Paid so far','','$0,000'),row('Remaining','','$000')])}<h3>Recent payments</h3>${rows([row('Jan 15, 2027','','$000'),row('Dec 12, 2026','','$000')])}`,
- f:()=>'<button class="btn" data-go="rock">Open in Rock</button>'},
+ b:()=>`<p class="quiet-text">View only. Sample amounts.</p>${rows([row('Pledged this year','','$0,000'),row('Paid so far','','$0,000'),row('Remaining','','$000')])}<h3 class="heading">Recent payments</h3>${rows([row('Jan 15, 2027','','$000'),row('Dec 12, 2026','','$000')])}`,
+ f:()=>go('Open in Rock','rock')},
 rock:{t:'Rock website',bare:1,up:'money',r:['2.5','2.7'],b:()=>`<div class="site">Rock website, signed in as you</div><p class="big">Contributions</p><div class="img"><span>Rock’s own page</span></div>`,f:()=>go('Back to the Jamaat app','money')},
 resources:{t:'Resources',tab:'services',up:'services',r:['2.6','2.7'],q:['contacts'],
- b:()=>`<p class="mute">These open on their own websites.</p>${rows([row('Relay','You are already signed in','Open','data-go="relay"'),row('Madresa','Shown first because you have children','Open'),row('RQA','','Open'),row('Qardan Hasana application','','Open')])}`},
+ b:()=>`<p class="quiet-text">These open on their own websites.</p>${rows([row('Relay','You are already signed in','Open','data-go="relay"'),row('Madresa','Shown first because you have children','Open'),row('RQA','','Open'),row('Qardan Hasana application','','Open')])}`},
 relay:{t:'Relay website',bare:1,up:'resources',r:['2.7'],a:'The member never sees a second login. The site bar shows they have left the app.',
  b:()=>`<div class="site">Relay website, signed in as you</div><p class="big">Relay</p><div class="img"><span>Relay’s own page</span></div><p>You did not have to log in again.</p>`,f:()=>go('Back to the Jamaat app','resources')},
 biz:{t:'Businesses',tab:'services',up:'services',r:['2.8','2.9'],q:['biz'],a:'Search matches names and services. Categories are placeholders.',
- b:()=>{const q=S.bq.toLowerCase(),l=BIZ.map((b,i)=>[b,i]).filter(([b])=>(!S.bcat||b[1]===S.bcat)&&b.join(' ').toLowerCase().includes(q));return `${inp('What do you need?','bq','','type="search" placeholder="Try dentist"')}${S.bcat||q?`<button class="link" data-act="bizall">Show all categories</button>${l.length?rows(l.map(([b,i])=>row(b[0],b[2],'',`data-act="biz:${i}"`))):'<p>No businesses match. Try a type of service, such as plumber.</p>'}`:`<h3>Browse by category</h3><div class="tiles">${[['Health','Doctors, dentists'],['Home','Repairs, trades'],['Money','Tax, insurance'],['Food','Catering, baking']].map(c=>`<button data-set="bcat=${c[0]}">${c[0]}<small>${c[1]}</small></button>`).join('')}</div>`}`}},
+ b:()=>{const q=S.bq.toLowerCase(),l=BIZ.map((b,i)=>[b,i]).filter(([b])=>(!S.bcat||b[1]===S.bcat)&&b.join(' ').toLowerCase().includes(q));return `${inp('What do you need?','bq','','type="search" placeholder="Try dentist"')}${S.bcat||q?`<button class="link" data-act="bizall">Show all categories</button>${l.length?rows(l.map(([b,i])=>row(b[0],b[2],'',`data-act="biz:${i}"`))):'<p>No businesses match. Try a type of service, such as plumber.</p>'}`:`<h3 class="heading">Browse by category</h3><div class="doors">${[['Health','Doctors, dentists'],['Home','Repairs, trades'],['Money','Tax, insurance'],['Food','Catering, baking']].map(c=>`<button data-set="bcat=${c[0]}">${c[0]}<span class="caption">${c[1]}</span></button>`).join('')}</div>`}`}},
 bizone:{t:'Business',tab:'services',up:'biz',r:['2.8','2.9'],q:['biz'],
- b:()=>{const b=BIZ[S.biz];return `<div class="img"><span>Photo from Tadatad</span></div><p class="big">${b[0]}</p><p>${b[2]}</p>${rows([row('Phone','','Call'),row('Website','','Open'),row('Address','','Directions')])}<p class="mute">Listing from the Tadatad site.</p>`}},
+ b:()=>{const b=BIZ[S.biz];return `<div class="img"><span>Photo from Tadatad</span></div><p class="big">${b[0]}</p><p>${b[2]}</p>${rows([row('Phone','','Call'),row('Website','','Open'),row('Address','','Directions')])}<p class="quiet-text">Listing from the Tadatad site.</p>`}},
 
 requests:{t:'Requests',tab:'services',up:'services',r:['3.1'],q:['req'],
  b:()=>rows(S.reqs.map((r,i)=>row(r.ty,x(r.tx),r.st,`data-act="req:${i}"`))),f:()=>go('New request','reqnew','go')},
 reqnew:{t:'New request',tab:'services',up:'requests',r:['3.1','3.2'],q:['req'],
  b:()=>`<p class="big">What do you need?</p>${rows(['Relay access','Firsot request','Question to Aamil Saheb','Question to a committee'].map(t=>row(t,t.includes('committee')?'You can ask without giving your name':'','',`data-act="rtype:${t}"`)).concat(row('Host a private event','','','data-go="pehost"')))}`},
 reqform:{t:'Your request',tab:'services',up:'reqnew',r:['3.1'],a:'Only committee questions offer the anonymous option. The app must still know where to deliver the answer, so the wording promises only that the committee will not see the name.',
- b:()=>`<p class="big">${S.rty}</p>${err()}${area('Your message','rtx')}${S.rty.includes('committee')?`<label class="check"><input type="checkbox" data-tick="anon" ${S.anon?'checked':''}><span>Hide my name<small>The committee will see “A member”. The answer still comes to you here.</small></span></label>`:''}`,f:()=>act('Send request','sendreq','go')},
+ b:()=>`<p class="big">${S.rty}</p>${err()}${area('Your message','rtx')}${S.rty.includes('committee')?`<label class="check"><input type="checkbox" data-tick="anon" ${S.anon?'checked':''}><span>Hide my name<span class="caption">The committee will see “A member”. The answer still comes to you here.</span></span></label>`:''}`,f:()=>act('Send request','sendreq','go')},
 reqone:{t:'Request',tab:'services',up:'requests',r:['3.1'],
- b:()=>{const r=S.reqs[S.rq];return `<p class="mute">${r.st}</p><p class="big">${r.ty}</p><p>${x(r.tx)}</p><p class="mute">${r.anon?'Sent as “A member”. The committee cannot see your name.':'Sent with your name.'}</p>${r.an?`<h3>Answer</h3><div class="box pin">${r.an}</div>`:`<p>The answer will appear here.</p>${demo('the committee answers','answer')}`}`}},
+ b:()=>{const r=S.reqs[S.rq];return `<p class="quiet-text">${r.st}</p><p class="big">${r.ty}</p><p>${x(r.tx)}</p><p class="quiet-text">${r.anon?'Sent as “A member”. The committee cannot see your name.':'Sent with your name.'}</p>${r.an?`<h3 class="heading">Answer</h3><div class="notice">${r.an}</div>`:`<p>The answer will appear here.</p>${demo('the committee answers','answer')}`}`}},
 pehost:{t:'Private events',tab:'services',up:'services',r:['3.2','3.3'],a:'Nobody can be invited until the request is approved in Rock.',
  b:()=>{const p=S.pe;if(!p.st)return `<p class="big">Ask to host an event</p>${inp('Event name','pe.n')}${rows([row('Date and time','Sat, Feb 20, 6:00 PM'),row('Place','Community hall')])}`;
- return `<p class="big">${x(p.n)}</p><p>Sat, Feb 20, 6:00 PM<br><span class="mute">Community hall</span></p>${p.st==='wait'?`<div class="box pin"><b>Waiting for approval</b><p class="mute">You can invite guests once it is approved.</p></div>${demo('Rock workflow approves it','approve')}`:`<div class="box pin"><b>Approved</b></div><h3>Guests</h3>${p.guests.length?rows(p.guests.map(g=>row(g,'',p.ok==='yes'&&g==='Member 7'?'Going':'Invited'))):'<p class="mute">No one invited yet.</p>'}${p.up?`<p class="mute">Update sent: ${x(p.up)}</p>`:''}`}`},
+ return `<p class="big">${x(p.n)}</p><p>Sat, Feb 20, 6:00 PM<br><span class="quiet-text">Community hall</span></p>${p.st==='wait'?`<div class="notice"><b>Waiting for approval</b><p class="quiet-text">You can invite guests once it is approved.</p></div>${demo('Rock workflow approves it','approve')}`:`<div class="notice"><b>Approved</b></div><h3 class="heading">Guests</h3>${p.guests.length?rows(p.guests.map(g=>row(g,'',p.ok==='yes'&&g==='Member 7'?'Going':'Invited'))):'<p class="quiet-text">No one invited yet.</p>'}${p.up?`<p class="quiet-text">Update sent: ${x(p.up)}</p>`:''}`}`},
  f:()=>S.pe.st===''?act('Send request','sendpe','go'):S.pe.st==='ok'?go('Invite guests','peinvite','go')+(S.pe.guests.length?go('Send guests an update','peupdate')+demo('switch to the guest’s phone','guest'):''):''},
 peinvite:{t:'Invite guests',tab:'services',up:'pehost',r:['3.3'],a:'The name appears for the host to check before the invitation goes out. Any 8-digit number works.',
- b:()=>`${err()}${inp('Guest’s ITS number','gits','8 digits','inputmode="numeric" maxlength="8"')}<div class="box"><p class="mute">Check that this is the right person</p><b>Member 7</b></div>`,f:()=>act('Send invitation','invite','go')},
+ b:()=>`${err()}${inp('Guest’s ITS number','gits','8 digits','inputmode="numeric" maxlength="8"')}<div class="card"><p class="caption">Check that this is the right person</p><b>Member 7</b></div>`,f:()=>act('Send invitation','invite','go')},
 peupdate:{t:'Update guests',tab:'services',up:'pehost',r:['3.3'],b:()=>`${inp('Message to guests','updraft')}`,f:()=>act('Send update','sendup','go')},
 invite:{t:'Invitation',tab:'calendar',up:'calendar',r:['3.3'],a:'This is the guest’s phone, not the host’s.',
- b:()=>`<p class="mute">Member 1 invited you</p><p class="big">${x(S.pe.n)}</p><p>Sat, Feb 20, 6:00 PM<br><span class="mute">Community hall</span></p>${S.pe.up?`<div class="box pin"><b>Update from the host</b><p>${x(S.pe.up)}</p></div>`:''}${S.pe.ok?`<div class="box pin"><b>${S.pe.ok==='yes'?'You are going':'You declined'}</b></div>`:''}`,f:()=>act('Accept','accept','go')+act('Decline','decline')},
+ b:()=>`<p class="quiet-text">Member 1 invited you</p><p class="big">${x(S.pe.n)}</p><p>Sat, Feb 20, 6:00 PM<br><span class="quiet-text">Community hall</span></p>${S.pe.up?`<div class="notice"><b>Update from the host</b><p>${x(S.pe.up)}</p></div>`:''}${S.pe.ok?`<div class="notice"><b>${S.pe.ok==='yes'?'You are going':'You declined'}</b></div>`:''}`,f:()=>act('Accept','accept','go')+act('Decline','decline')},
 survey:{t:'Survey',tab:'home',up:'home',r:['3.5'],a:'The survey says why this household received it, so targeting is not a surprise.',
- b:()=>`<p class="mute">Sent to families with children aged 5 to 12.</p><p class="big">Which activity would your children join?</p>${chips(['Sports','Art','Coding','Homework help'],'svpick',S.svpick)}<p style="font-weight:600;margin-top:24px">Which day works best?</p>${chips(['Saturday','Sunday','Weekday evening'],'svday',S.svday)}`,f:()=>act('Send answers','sendsurvey','go',S.svpick&&S.svday?'':'disabled')},
+ b:()=>`<p class="quiet-text">Sent to families with children aged 5 to 12.</p><p class="big">Which activity would your children join?</p>${chips(['Sports','Art','Coding','Homework help'],'svpick',S.svpick)}<p class="big">Which day works best?</p>${chips(['Saturday','Sunday','Weekday evening'],'svday',S.svday)}`,f:()=>act('Send answers','sendsurvey','go',S.svpick&&S.svday?'':'disabled')},
 surveydone:{t:'Survey',tab:'home',up:'home',r:['3.5'],b:()=>`<p class="big">Your answers are in</p><p>Results will be posted in Notices.</p>`,f:()=>go('Back to Home','home','go')},
 group:{t:'Toloba',tab:'services',up:'services',r:['3.6'],a:'A group page must give people something to do. General information stays under Resources.',
- b:()=>`<p class="mute">Sports schedule</p>${rows([row('Basketball','Sun, Feb 21, 9:00 PM',S.play?'You are playing':''),row('Volleyball','Sun, Feb 28, 9:00 PM')])}`,f:()=>act(S.play?'Leave the basketball game':'Join the basketball game','play','go')},
+ b:()=>`<p class="quiet-text">Sports schedule</p>${rows([row('Basketball','Sun, Feb 21, 9:00 PM',S.play?'You are playing':''),row('Volleyball','Sun, Feb 28, 9:00 PM')])}`,f:()=>act(S.play?'Leave the basketball game':'Join the basketball game','play','go')},
 insight:{t:'What members use',tab:'services',up:'services',r:['3.7'],a:'Totals only, never names. Apple requires consent for usage data. All numbers are invented.',
- b:()=>{const m=(l,p)=>`<div><div class="week"><span>${l}</span><b>${p}%</b></div><div class="meter"><i style="width:${p}%"></i></div></div>`;return `<h3>Notice: Relay on Friday, Feb 19</h3>${rows([row('Received','','640'),row('Read','','512'),row('Opened the event','','203')])}<h3>Members using each feature this week</h3>${m('Calendar',78)}${m('Notices',71)}${m('RSVPs',54)}${m('FMB meals',46)}${m('Businesses',12)}`}},
+ b:()=>{const m=(l,p)=>`<div><div class="week"><span>${l}</span><b>${p}%</b></div><div class="meter"><i style="width:${p}%"></i></div></div>`;return `<h3 class="heading">Notice: Relay on Friday, Feb 19</h3>${rows([row('Received','','640'),row('Read','','512'),row('Opened the event','','203')])}<h3 class="heading">Members using each feature this week</h3>${m('Calendar',78)}${m('Notices',71)}${m('RSVPs',54)}${m('FMB meals',46)}${m('Businesses',12)}`}},
 
 compose:{t:'New message',bare:1,r:['C'],q:['comms'],a:'Shown as a separate tool for senders. Members never see these screens.',
- b:()=>`<div class="site">Communications app, sender</div>${inp('Title','msg.t')}${area('Message','msg.b')}<p style="font-weight:600">Type</p>${chips(['Miqaat','Social','TNC','General'],'msg.ty',S.msg.ty)}<label class="check"><input type="checkbox" data-tick="msg.imp" ${S.msg.imp?'checked':''}><span>Important<small>Pins it and holds other messages for 2 to 3 hours</small></span></label>`,f:()=>go('Send for approval','review','go')},
+ b:()=>`<div class="site">Communications app, sender</div>${inp('Title','msg.t')}${area('Message','msg.b')}<p class="strong-text">Type</p>${chips(['Miqaat','Social','TNC','General'],'msg.ty',S.msg.ty)}<label class="check"><input type="checkbox" data-tick="msg.imp" ${S.msg.imp?'checked':''}><span>Important<span class="caption">Pins it and holds other messages for 2 to 3 hours</span></span></label>`,f:()=>go('Send for approval','review','go')},
 review:{t:'Approve message',bare:1,up:'compose',r:['C'],q:['comms'],a:'The approver can’t choose a time that clashes, so the check does not depend on memory.',
- b:()=>`<div class="site">Communications app, approver</div><div class="box"><p class="mute">${S.msg.ty}${S.msg.imp?', important':''}</p><b>${x(S.msg.t)}</b><p>${x(S.msg.b)}</p></div><h3>When should it go out?</h3><div class="chips"><button disabled>6:00 PM</button><button data-set="slot=8:30 PM" aria-pressed="${S.slot==='8:30 PM'}">8:30 PM</button><button data-set="slot=9:00 PM" aria-pressed="${S.slot==='9:00 PM'}">9:00 PM</button></div><p class="mute">6:00 PM is taken: the relay notice goes out then, and its quiet period ends at 8:30 PM.</p>`,f:()=>act('Approve and schedule','sched','go',S.slot?'':'disabled')+go('Return to sender','compose')},
+ b:()=>`<div class="site">Communications app, approver</div><div class="card"><p class="caption">${S.msg.ty}${S.msg.imp?', important':''}</p><b>${x(S.msg.t)}</b><p>${x(S.msg.b)}</p></div><h3 class="heading">When should it go out?</h3><div class="choices">${choice('6:00 PM','',0,'disabled')}${choice('8:30 PM','slot=8:30 PM',S.slot==='8:30 PM')}${choice('9:00 PM','slot=9:00 PM',S.slot==='9:00 PM')}</div><p class="quiet-text">6:00 PM is taken: the relay notice goes out then, and its quiet period ends at 8:30 PM.</p>`,f:()=>act('Approve and schedule','sched','go',S.slot?'':'disabled')+go('Return to sender','compose')},
 sched:{t:'Scheduled',bare:1,up:'review',r:['C','1.11'],q:['comms'],
  b:()=>`<div class="site">Communications app, approver</div><p class="big">Goes out today at ${S.slot||'8:30 PM'}</p>${rows([row('Jamaat app','','Ready'),row('WhatsApp','','Ready'),row('Email','','Ready')])}`,f:()=>demo('it is now '+(S.slot||'8:30 PM'),'publish')}
 };
@@ -413,7 +348,7 @@ const A={
  logout(){const p=S.phase;S=seed();S.phase=p;hist=[];nav('login',1)},
  open(i){S.ev=i;nav('event')}, notice(i){S.nid=i;nav('notice')}, week(w){S.week=+w},
  rsvp(){const r=S.rsvp[S.ev];S.n=r&&r.n||3;S.p=r&&r.p?[...r.p]:[3,4];nav('rsvp')},
- n(d){S.n=Math.max(1,Math.min(12,S.n+ +d))}, p0(d){S.p[0]=Math.max(0,Math.min(12,S.p[0]+ +d))}, p1(d){S.p[1]=Math.max(0,Math.min(12,S.p[1]+ +d))},
+ people(v){S.n=+v}, p0(d){S.p[0]=Math.max(0,Math.min(12,S.p[0]+ +d))}, p1(d){S.p[1]=Math.max(0,Math.min(12,S.p[1]+ +d))},
  saversvp(){S.rsvp[S.ev]=parts(EV[S.ev])?{p:[...S.p]}:{n:S.n};nav('saved')}, norsvp(){S.rsvp[S.ev]={n:0};nav('saved')},
  fday(d){S.fday=d;S.fsaved='';nav('fmbday')},
  size(i,z){let v=S.fmb[S.fday];if(!Array.isArray(v))v=S.fmb[S.fday]=['Medium','Medium','Medium'];v[i]=z},
@@ -445,9 +380,9 @@ const F=[
 {id:'niyaz',ph:1,pilot:1,n:'Find Niyaz and RSVP',w:'See the week, check the menu, answer for the household.',st:[
  {s:'home',h:'.tabbar '+go_('calendar'),say:'Tap Calendar'},{s:'calendar',h:act_('open:c'),say:'Tap Wednesday’s Niyaz'},{s:'event',h:act_('rsvp'),say:'Tap RSVP'},{s:'rsvp',h:act_('saversvp'),say:'Set the number, then save'},{s:'saved',d:s=>s.rsvp.c={n:3},h:go_('myrsvps'),say:'Tap “See my RSVPs”'},{s:'myrsvps'}]},
 {id:'change',ph:1,pilot:1,n:'Change an RSVP',w:'Plans change. The new answer replaces the old one.',st:[
- {s:'home',h:act_('open:a'),say:'Tap an answered event'},{s:'event',d:s=>s.ev='a',h:act_('rsvp'),say:'Tap “Change RSVP”'},{s:'rsvp',d:s=>s.n=4,h:act_('n:-1'),say:'Lower the number and save'},{s:'saved',d:s=>s.rsvp.a={n:2}}]},
+ {s:'home',h:act_('open:a'),say:'Tap an answered event'},{s:'event',d:s=>s.ev='a',h:act_('rsvp'),say:'Tap “Change RSVP”'},{s:'rsvp',d:s=>s.n=4,h:act_('people:2'),say:'Tap 2, then save'},{s:'saved',d:s=>s.rsvp.a={n:2}}]},
 {id:'read',ph:1,n:'Read and find a notice',w:'Pinned first, filter by type, search older ones.',st:[
- {s:'home',h:'.box.pin',say:'Tap the pinned notice'},{s:'notice',h:'.tabbar '+go_('notices'),say:'Tap Notices'},{s:'notices',h:'[data-bind=q]',say:'Search for “parking”'},{s:'notices',c:'Search results include old notices',d:s=>s.q='parking',h:act_('notice:park2'),say:'Tap the older notice'},{s:'notice',d:s=>s.nid='park2'}]},
+ {s:'home',h:act_('notice:relay'),say:'Tap the pinned notice'},{s:'notice',h:'.tabbar '+go_('notices'),say:'Tap Notices'},{s:'notices',h:'[data-bind=q]',say:'Search for “parking”'},{s:'notices',c:'Search results include old notices',d:s=>s.q='parking',h:act_('notice:park2'),say:'Tap the older notice'},{s:'notice',d:s=>s.nid='park2'}]},
 {id:'organize',ph:1,n:'Check the RSVP count',w:'For an organizer. Proposed, not yet agreed.',st:[
  {s:'home',h:go_('me'),say:'Tap the person icon'},{s:'me',h:go_('count'),say:'Tap “See count”'},{s:'count'}]},
 {id:'comms',ph:1,par:1,n:'Send a notice',w:'For senders and approvers, in the communications app. This runs alongside all three phases.',st:[
@@ -487,7 +422,8 @@ const val=v=>typeof v==='function'?v():v;
 function screen(id){
  const s=SC[id],tabs=[['home','Home','home'],['calendar','Calendar','cal'],['notices','Notices','bell']];if(S.phase>1)tabs.push(['services','Services','grid']);
  const root=tabs.some(t=>t[0]===id),f=s.f?s.f():'';
- return `<div class="status"><i></i></div><div class="bar">${!root&&(s.up||hist.length)?`<button class="icon back" data-back aria-label="Back" title="Back">${ic('l')}</button>`:''}<h2>${s.t}</h2>${root?`<button class="icon named" data-go="me">${ic('me')}Me</button>`:''}</div><div class="scr" tabindex="-1">${s.b()}</div>${f?`<div class="foot">${f}</div>`:''}${s.bare?'':`<div class="tabbar">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${t[1]}</button>`).join('')}</div>`}`}
+ const back=!root&&(s.up||hist.length)?`<button class="icon-btn back" data-back aria-label="Back" title="Back">${ic('l')}</button>`:'';
+ return `<div class="top lace over ${root?'':'sub'}"><div class="status"><i></i></div><div class="line">${back}<h2>${s.t}</h2>${root?`<button class="icon-btn" data-go="me">${ic('me')}${mid('Me')}</button>`:''}</div>${s.sub?`<p class="caption">${s.sub}</p>`:''}</div><div class="scr screen stack" tabindex="-1">${s.b()}</div>${f?`<div class="actions">${f}</div>`:''}${s.bare?'':`<div class="tabbar nav">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${mid(t[1])}</button>`).join('')}</div>`}`}
 let shown='';
 function draw(focus){
  const ph=$('#phone'),old=ph.querySelector('.scr'),top=old&&shown===cur?old.scrollTop:0,a=document.activeElement,b=a&&ph.contains(a)&&(a.dataset.bind?`[data-bind="${a.dataset.bind}"]`:a.dataset.act?`[data-act="${a.dataset.act}"]`:a.dataset.set?`[data-set="${a.dataset.set}"]`:''),pos=b&&a.selectionStart;
@@ -504,7 +440,7 @@ function side(){
  document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.phase===S.phase));
  const s=SC[cur];const r=val(s.r)||[];
  const tag=t=>t?`<span class="tag ${t==='Decided'?'dec':'prop'}">${t}</span>`:'';
- $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${s.q?`<h3>Still to settle</h3><ul>${s.q.map(k=>`<li>${Q[k]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Blue is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
+ $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${s.q?`<h3>Still to settle</h3><ul>${s.q.map(k=>`<li>${Q[k]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Pink is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
 }
 function nav(id,replace){
  if(SC[id].alias)id=SC[id].alias();
@@ -518,7 +454,7 @@ function free(p){flow=null;S=seed();S.phase=p;cur='home';hist=[];shown='';draw()
 
 function drawMap(){
  const keep=[S,hist];hist=[];
- const one=f=>`<h3>${f.n}${f.pilot?' <span class="tag prop">Proposed Sherullah pilot</span>':''}</h3><p class="lead">${f.w}</p><ol class="flow">${f.st.map((t,i)=>{S=stateAt(f,i);const c=t.c||(t.s==='home'?'Home':SC[t.s].t);return `<li><div class="thumb"><div class="shot" inert aria-hidden="true"><div class="phone">${screen(t.s)}</div></div><button data-jump="${f.id}:${i}" aria-label="Open step ${i+1}, ${x(c)}, in the prototype"></button><div class="cap"><b>${i+1}. ${c}</b><span>${(val(SC[t.s].r)||[]).map(k=>k==='C'?'Parallel track':k).join(', ')}</span></div></div>${i<f.st.length-1?`<div class="arrow"><svg viewBox="0 0 84 12" aria-hidden="true"><path d="M0 6h82M76 1l6 5-6 5"/></svg>${t.say}</div>`:''}</li>`}).join('')}</ol>`;
+ const one=f=>`<h3>${f.n}${f.pilot?' <span class="tag prop">Proposed Sherullah pilot</span>':''}</h3><p class="lead">${f.w}</p><ol class="flow">${f.st.map((t,i)=>{S=stateAt(f,i);const c=t.c||(t.s==='home'?'Home':SC[t.s].t);return `<li><div class="thumb"><div class="shot" inert aria-hidden="true"><div class="phone app">${screen(t.s)}</div></div><button data-jump="${f.id}:${i}" aria-label="Open step ${i+1}, ${x(c)}, in the prototype"></button><div class="cap"><b>${i+1}. ${c}</b><span>${(val(SC[t.s].r)||[]).map(k=>k==='C'?'Parallel track':k).join(', ')}</span></div></div>${i<f.st.length-1?`<div class="arrow"><svg viewBox="0 0 84 12" aria-hidden="true"><path d="M0 6h82M76 1l6 5-6 5"/></svg>${t.say}</div>`:''}</li>`}).join('')}</ol>`;
  $('#map').innerHTML=`<p>Every journey, screen by screen. Choose a screen to open it in the prototype. The numbers under each screen are requirement IDs from the phased requirements document.</p>`+[1,2,3].map(p=>`<section><h2>${PH[p][0]}: ${PH[p][1].toLowerCase()}</h2>${F.filter(f=>f.ph===p&&!f.par).map(one).join('')}</section>`).join('')+`<section><h2>Alongside every phase: communications process</h2>${F.filter(f=>f.par).map(one).join('')}</section>`;
  [S,hist]=keep}
 function view(v){$('#click').hidden=v!=='click';$('#map').hidden=v!=='map';$('#phases').hidden=v!=='click';$('#restart').hidden=v!=='click';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));if(v==='map'&&!$('#map').innerHTML)drawMap();scrollTo(0,0)}

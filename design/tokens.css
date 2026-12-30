@@ -60,6 +60,8 @@
   --lace-height: 13px;
   --lace-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 13'%3E%3Cpath fill-rule='evenodd' d='M0 0h20a10 12 0 01-20 0zM12.3 5.5a2.3 2.3 0 10-4.6 0 2.3 2.3 0 004.6 0z'/%3E%3C/svg%3E");
 
+  --tick-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E");
+
   /* Colour roles, fed by the palette below */
   --color-action: var(--main);
   --color-action-pressed: color-mix(in srgb, var(--main) 80%, black);

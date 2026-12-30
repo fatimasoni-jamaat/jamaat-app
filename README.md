@@ -1,12 +1,12 @@
 # Jamaat App
 
-Mobile app for Anjuman-e-Saifee Chicago. The repo currently holds a low-fi prototype for walking people through the user journeys. There is no app code yet.
+Mobile app for Anjuman-e-Saifee Chicago. The repo currently holds a clickable prototype and starter components for walking people through the user journeys. There is no app code yet.
 
 ## Open the prototype
 
 Live: https://fatimasoni-jamaat.github.io/jamaat-app/ (public, updates a minute or two after each push to `main`)
 
-Open `prototype/index.html` in any browser. It is one file with no build step and works offline.
+Open `prototype/index.html` in any browser. There is no build step. It uses the styles in `design/`, so keep the two folders together. Offline it works with a backup typeface.
 
 - **Click through**: pick a journey and tap the outlined control, or explore freely. Notes beside the phone list the requirements, open questions and assumptions for each screen.
 - **Flow map**: every journey, screen by screen. Add `#map` to the address to open it directly.
@@ -22,14 +22,14 @@ Icons are from [Phosphor](https://phosphoricons.com) (MIT licence), built into t
 
 ## Tokens and starter components
 
-`design/index.html` ([live](https://fatimasoni-jamaat.github.io/jamaat-app/design/)) shows the starter components with controls for trying other scales, colours and typefaces. Navy is a working choice, not a final one.
+`design/index.html` ([live](https://fatimasoni-jamaat.github.io/jamaat-app/design/)) shows the main starter components with controls for trying other scales, colours and typefaces. Navy is a working choice, not a final one.
 
 - `design/tokens.css`: master settings at the top (spacing step, body text, text scale, corners, typeface), then the scales worked out from them, then role names such as `--color-action`. Palettes are at the bottom.
 - `design/components.css`: the components. They use token names only, never a raw size or colour.
 
 To change the whole system, pick settings on the page, press **Copy settings** and paste the `--set-` lines over the ones in `tokens.css`. Set the palette with `data-palette` on the page's `<html>` element. `--set-font-shift` belongs to the typeface, so change the two together.
 
-The older prototype pages do not use these files yet.
+The clickable prototype uses these files, so changing a master setting changes all 42 screens. `directions.html` and `colours.html` are earlier explorations and keep their own styles.
 
 ## Source
 

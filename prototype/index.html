@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
 <link rel="stylesheet" href="../design/tokens.css?v=b7a09440">
-<link rel="stylesheet" href="../design/components.css?v=c7ba13fe">
+<link rel="stylesheet" href="../design/components.css?v=44fefca2">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -78,7 +78,10 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .app .hint{outline:3px solid var(--pen);outline-offset:3px}
 .app .hint:focus-visible{box-shadow:0 0 0 3px var(--color-page),0 0 0 11px var(--color-action)} /* focus must still show on the outlined control */
 .phone h2:focus{outline:0} /* focus lands here so the screen name is read out; it is not a control */
-.app .tabbar .hint,.app .row.hint,.app .event.hint{outline-offset:-3px}
+.app .tabbar .hint{outline-offset:-1px}
+/* rows have no side padding, so their outline sits 8px out, clear of the date tile and chip */
+.app .row.hint,.app .event.hint{outline:0;box-shadow:none}
+.app .row.hint::after,.app .event.hint::after{content:"";position:absolute;inset:0 -8px;border:3px solid var(--pen);border-radius:var(--corner-small);outline-offset:2px;pointer-events:none}
 
 /* ---------- flow map ---------- */
 .map{max-width:1500px;margin:0 auto;padding:24px}

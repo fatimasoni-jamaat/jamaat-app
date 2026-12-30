@@ -41,6 +41,12 @@
 .date b { font-size: var(--text-heading); }
 .date.main { background: var(--color-action); color: var(--color-on-action); }
 
+/* Rows have no side padding, so their focus ring and pressed shade sit one space out, clear of the content */
+button.event, button.row { position: relative; }
+.app button.event:focus-visible, .app button.row:focus-visible { outline: 0; }
+button.event:focus-visible::after, button.row:focus-visible::after { content: ""; position: absolute; inset: 0 calc(var(--space-1) * -1); border-radius: var(--corner-small); outline: var(--line-focus) solid var(--color-action); pointer-events: none; }
+button.event:active, button.row:active { background: var(--color-soft); box-shadow: calc(var(--space-1) * -1) 0 var(--color-soft), var(--space-1) 0 var(--color-soft); }
+
 /* Long words wrap instead of running out of their row */
 .words { overflow-wrap: anywhere; }
 
@@ -48,7 +54,6 @@
 .event { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); padding: var(--space-1) 0; }
 .event > .words { flex: 1; min-width: min(100%, 5em); text-box: trim-both cap alphabetic; }
 button.event { width: 100%; border: 0; background: none; text-align: left; }
-button.event:active { background: var(--color-soft); }
 .event .caption { display: block; }
 .event b { display: block; line-height: var(--leading-tight); }
 
@@ -131,7 +136,6 @@ button.notice:active { background: var(--color-soft-pressed); }
 .row .caption { display: block; }
 .row .end { flex: 0 1 auto; margin-left: auto; text-box: trim-both cap alphabetic; text-align: right; font-size: var(--text-caption); font-weight: var(--weight-medium); }
 button.row .end, button.row .icon { color: var(--color-action); }
-button.row:active { background: var(--color-soft); }
 
 /* Text link */
 .link { min-height: var(--height-control); padding: 0; border: 0; background: none; text-align: left; }

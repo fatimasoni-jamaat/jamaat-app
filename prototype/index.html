@@ -20,19 +20,21 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 [hidden]{display:none!important}
 
 /* ---------- workbench ---------- */
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:#fff;padding:16px;z-index:9}
+.skip:focus{top:8px}
 .head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line)}
 .head h1{font-size:18px;font-weight:600;margin-right:auto}
 .seg{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
-.seg button{border:0;background:none;padding:8px 14px;min-height:40px}
+.seg button{border:0;background:none;padding:8px 14px;min-height:44px}
 .seg button+button{border-left:1px solid var(--ink)}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.plain{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 14px;min-height:40px}
+.plain{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:8px 14px;min-height:44px}
 .plain:disabled{opacity:.45;cursor:default}
 .bench{display:grid;grid-template-columns:280px minmax(375px,1fr) 340px;gap:32px;max-width:1240px;margin:0 auto;padding:24px;align-items:start}
 .journeys h2{font-size:15px;margin:20px 0 6px}
 .journeys h2:first-child{margin-top:0}
 .journeys p{font-size:14px;color:var(--soft);margin-bottom:6px}
-.journeys button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-left:3px solid var(--line);min-height:40px}
+.journeys button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 12px;border-left:3px solid var(--line);min-height:44px}
 .journeys button:hover{background:#ffffff80}
 .journeys button[aria-current=true]{border-left-color:var(--pen);background:var(--paper);font-weight:600}
 .pick{display:none}
@@ -55,18 +57,18 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .phone{width:375px;height:740px;background:var(--paper);border:2px solid var(--ink);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative;max-width:100%;font-size:16px}
 .status{height:26px;flex:none;display:flex;justify-content:center;align-items:end}
 .status i{width:84px;height:8px;border-radius:4px;background:var(--line)}
-.bar{flex:none;display:flex;align-items:center;gap:4px;min-height:54px;padding:4px 14px 4px 16px;border-bottom:1px solid var(--line)}
+.bar{flex:none;display:flex;align-items:center;gap:4px;min-height:56px;padding:0 16px;border-bottom:1px solid var(--line)}
 .bar h2{font-size:19px;font-weight:600;flex:1;line-height:1.2}
 .icon{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;flex:none;padding:0}
-.bar .back{margin-left:-14px}
-.icon svg,.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.bar .back{margin-left:-16px}
+.icon svg,.tabbar svg{width:24px;height:24px;fill:currentColor}
+.icon.named{display:flex;align-items:center;gap:4px;width:auto;padding:0 8px;margin-right:-8px;font-size:15px}
 .scr{flex:1;overflow:auto;padding:16px;outline:0}
-.scr>*+*{margin-top:14px}
-.foot{flex:none;padding:12px 16px;border-top:1px solid var(--line);display:grid;gap:8px}
+.scr>*+*{margin-top:16px}
+.foot{flex:none;padding:16px;border-top:1px solid var(--line);display:grid;gap:8px}
 .tabbar{flex:none;display:flex;border-top:1px solid var(--ink);padding-bottom:8px}
 .tabbar button{flex:1;border:0;background:none;min-height:56px;font-size:13px;color:var(--soft);display:grid;justify-items:center;align-content:center;gap:2px}
 .tabbar button[aria-current]{color:var(--ink);font-weight:700}
-.tabbar button[aria-current] svg{stroke-width:2.4}
 .btn{display:block;width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);font-weight:600;text-align:center}
 .btn.go{background:var(--ink);color:#fff}
 .btn:disabled{background:var(--fill);color:var(--soft);border-color:var(--line);cursor:default}
@@ -74,41 +76,50 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .demo{display:block;width:100%;min-height:44px;border:1.5px dashed var(--pen);background:var(--pen-fill);color:var(--pen);border-radius:8px;padding:8px 12px}
 .phone .field{display:block;font-weight:600;font-size:15px}
 .phone .field small{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.phone input:not([type=checkbox]),.phone textarea,.phone select{display:block;width:100%;margin-top:6px;min-height:48px;padding:10px 12px;border:1.5px solid var(--soft);border-radius:8px;background:var(--paper);font-weight:400;font-size:16px}
+.phone input:not([type=checkbox]),.phone textarea,.phone select{display:block;width:100%;margin-top:8px;min-height:48px;padding:8px 16px;border:1.5px solid var(--soft);border-radius:8px;background:var(--paper);font-weight:400;font-size:16px}
 .phone textarea{min-height:104px;resize:none}
 .phone .code{font-size:24px;letter-spacing:.35em}
 .check{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
-.check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
+.phone [type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;flex:none;border:2px solid var(--soft);border-radius:6px;background:var(--paper);cursor:pointer}
+.phone [type=checkbox]:checked{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.5l3.7 3.7 7.3-8'/%3E%3C/svg%3E") center/20px}
+.phone .opt [type=checkbox]{width:20px;height:20px}
+.phone .opt [type=checkbox]:checked{background-size:16px}
 .check small{display:block;font-weight:400;color:var(--soft);font-size:14px}
-.via{border:0;padding:0;margin-inline:0;display:grid;grid-template-columns:1.35fr 1fr 1fr}
-.via legend{font-weight:600;font-size:15px;padding:0}
-.via .check{gap:8px;font-weight:400}
+.via{border:0;padding:0;margin-inline:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.via legend{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.opt{position:relative;display:grid;justify-items:center;align-content:end;gap:4px;min-height:96px;padding:16px 8px;border:1.5px solid var(--soft);border-radius:8px;font-size:15px;cursor:pointer}
+.opt svg{width:32px;height:32px;fill:currentColor}
+.opt input{position:absolute;top:8px;right:8px}
+.opt:has(:checked){background:var(--fill);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.opt:has(:focus-visible){outline:3px solid var(--pen);outline-offset:2px}
+.phone .opt input:focus-visible{outline:0}
 .err{border-left:4px solid var(--ink);padding:4px 0 4px 12px;font-weight:600}
 .mute{color:var(--soft);font-size:15px}
 .big{font-size:24px;font-weight:600;line-height:1.2}
 .phone h3{font-size:16px;font-weight:700}
 .scr h3{margin-top:24px}
 .scr h3+*{margin-top:6px}
-.box{border:1.5px solid var(--ink);border-radius:8px;padding:14px;display:block;width:100%;text-align:left;background:var(--paper)}
-.box>*+*{margin-top:6px}
+.box{border:1.5px solid var(--ink);border-radius:8px;padding:16px;display:block;width:100%;text-align:left;background:var(--paper)}
+.box>*+*{margin-top:8px}
 .box.pin{background:var(--fill);border-left-width:6px}
-.box .btn{margin-top:12px}
+.box .btn{margin-top:16px}
 .rows{border-top:1px solid var(--line)}
-.row{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:11px 0;min-height:52px}
+.row{display:flex;width:100%;gap:12px;align-items:center;text-align:left;border:0;background:none;border-bottom:1px solid var(--line);padding:8px 0;min-height:56px}
 .row>span:first-child{flex:1;min-width:0}
 .row b{font-weight:600;display:block;line-height:1.3}
 .row small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
 .row .r{flex:none;font-size:14px;text-align:right;max-width:44%}
-.day{display:grid;grid-template-columns:46px 1fr;border-top:1px solid var(--line);padding:6px 0}
-.day>div:first-child{padding-top:9px;line-height:1.15;font-size:14px;color:var(--soft)}
+.day{display:grid;grid-template-columns:46px 1fr;border-top:1px solid var(--line);padding:8px 0}
+.day>div:first-child{padding-top:8px;line-height:1.15;font-size:14px;color:var(--soft)}
 .day>div:first-child b{display:block;font-size:20px;color:var(--ink)}
-.ev{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 10px;min-height:48px;border-left:2px solid var(--line);margin:3px 0;line-height:1.3}
+.ev{display:block;width:100%;border:0;background:none;text-align:left;padding:8px;min-height:48px;border-left:2px solid var(--line);line-height:1.3}
 .ev.miq{border-left:6px solid var(--ink);background:var(--fill);font-weight:600}
+.ev+.ev{margin-top:8px}
 .ev small{display:block;font-size:14px;color:var(--soft);font-weight:400}
 .week{display:flex;align-items:center;justify-content:space-between}
 .week b{font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:1.5px solid var(--soft);background:var(--paper);border-radius:20px;min-height:42px;padding:6px 14px}
+.chips button{border:1.5px solid var(--soft);background:var(--paper);border-radius:22px;min-height:44px;padding:8px 16px}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 .chips button:disabled{color:var(--soft);border-style:dashed}
 .step{display:flex;align-items:center;gap:8px}
@@ -120,8 +131,8 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .sizes button{border:0;background:none;min-height:46px;padding:4px;font-size:15px}
 .sizes button+button{border-left:1px solid var(--line)}
 .sizes button[aria-pressed=true]{background:var(--ink);color:#fff}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tiles button{border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);text-align:left;padding:12px;min-height:84px;font-weight:600;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tiles button{border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);text-align:left;padding:16px;min-height:96px;font-weight:600;line-height:1.25;display:flex;flex-direction:column;justify-content:space-between}
 .tiles small{font-weight:400;color:var(--soft);font-size:14px;margin-top:6px}
 .img{height:110px;border:1px solid var(--line);background:linear-gradient(to top right,transparent calc(50% - .6px),var(--line) 50%,transparent calc(50% + .6px)),linear-gradient(to bottom right,transparent calc(50% - .6px),var(--line) 50%,transparent calc(50% + .6px)),var(--fill);display:grid;place-items:center;color:var(--soft);font-size:14px}
 .img span{background:var(--fill);padding:0 8px}
@@ -157,6 +168,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 </style>
 </head>
 <body>
+<a class="skip" href="#phone">Skip to the prototype</a>
 <header class="head">
   <h1>Jamaat app: low-fi prototype</h1>
   <div class="seg" role="group" aria-label="View"><button data-view="click">Click through</button><button data-view="map">Flow map</button></div>
@@ -166,7 +178,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 <main id="click" class="bench">
   <label class="pick">Journey<select id="pick"></select></label>
   <nav class="journeys" id="journeys" aria-label="Journeys"></nav>
-  <div class="stage"><div class="guide" id="guide" aria-live="polite"></div><div class="phone" id="phone"></div></div>
+  <div class="stage"><div class="guide" id="guide" aria-live="polite"></div><div class="phone" id="phone" tabindex="-1"></div></div>
   <aside class="notes" id="notes" aria-label="Requirements behind this screen"></aside>
 </main>
 <main id="map" class="map" hidden></main>
@@ -255,8 +267,9 @@ let S=base(), cur='login', hist=[], flow=null, step=0;
 
 /* ================= small builders ================= */
 const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const I={back:'M15 5l-7 7 7 7',home:'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',bell:'M6 17V11a6 6 0 0112 0v6l2 1H4zM10 21h4',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',me:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-5 4-7 8-7s8 2 8 7',l:'M15 5l-7 7 7 7',r:'M9 5l7 7-7 7'};
-const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+/* Icons: Phosphor, MIT licence, phosphoricons.com. Names ending in F are the filled versions. */
+const I={"bell": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z", "bellF": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z", "cal": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z", "calF": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z", "em": "M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z", "grid": "M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z", "gridF": "M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z", "home": "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z", "homeF": "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z", "l": "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z", "me": "M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z", "r": "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z", "sms": "M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z", "wa": "M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"};
+const ic=k=>`<svg viewBox="0 0 256 256" aria-hidden="true"><path d="${I[k]}"/></svg>`;
 const go=(l,s,c='')=>`<button class="btn ${c}" data-go="${s}">${l}</button>`;
 const act=(l,a,c='',d='')=>`<button class="btn ${c}" data-act="${a}" ${d}>${l}</button>`;
 const demo=(l,a)=>`<button class="demo" data-act="${a}">Demo control: ${l}</button>`;
@@ -279,7 +292,7 @@ const evRow=id=>{const e=EV[id];return row(e.n,`${date(e)}, ${e.t}`,answer(id)||
    t title, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
 const SC={
 login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here. Try 00000000 to see someone without access. WhatsApp, text and email match what the ITS site offers today, and all three start ticked so nobody has to choose. Requirement 1.1 mentions only the phone number, so email needs the team’s agreement. The logo is a placeholder.',
- b:()=>`<div class="img logo"><span>Logo</span></div><p class="big">Log in with your ITS number</p><p class="mute">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset class="via"><legend>Send the code by</legend>${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="check"><input type="checkbox" data-tick="via.${k}" ${S.via[k]?'checked':''}>${l}</label>`).join('')}</fieldset>`,
+ b:()=>`<div class="img logo"><span>Logo</span></div><p class="big">Log in with your ITS number</p><p class="mute">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset class="via"><legend>Send the code by</legend>${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="opt"><input type="checkbox" data-tick="via.${k}" ${S.via[k]?'checked':''}>${ic(k)}${l}</label>`).join('')}</fieldset>`,
  f:()=>act('Send my code','sendcode','go')+`<button class="link" data-go="help">My phone number has changed</button>`},
 code:{t:'Enter your code',bare:1,up:'login',r:['1.1','1.4','1.5'],a:'Any 6 digits work except 000000, which shows the wrong-code message. Three attempts and a 10-minute expiry are our suggestion.',
  b:()=>`<p class="big">Enter the code we sent you</p><p class="mute">${sentTo()} The code works for 10 minutes.</p>${err()}${inp('6-digit code','code','','class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}<p class="mute">You will stay logged in on this phone until you log out.</p>`,
@@ -309,7 +322,7 @@ calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],a:'Miqaats sit first in 
  b:()=>{const lo=S.week?15:8,ids=Object.keys(EV).filter(i=>EV[i].d>=lo&&EV[i].d<lo+7&&(!+S.mine||S.rsvp[i]));
  const days=[...new Set(ids.map(i=>EV[i].d))];if(S.pe.ok==='yes'&&S.week)days.push(20);days.sort((a,b)=>a-b);
  return `<div class="chips"><button data-set="mine=0" aria-pressed="${!+S.mine}">All events</button><button data-set="mine=1" aria-pressed="${!!+S.mine}">My RSVPs</button></div>
- <div class="week"><button class="icon" data-act="week:0" aria-label="Previous week" ${S.week?'':'disabled style="opacity:.3"'}>${ic('l')}</button><b>Feb ${lo} to ${lo+6}</b><button class="icon" data-act="week:1" aria-label="Next week" ${S.week?'disabled style="opacity:.3"':''}>${ic('r')}</button></div>
+ <div class="week"><button class="icon" data-act="week:0" aria-label="Previous week" title="Previous week" ${S.week?'':'disabled style="opacity:.3"'}>${ic('l')}</button><b>Feb ${lo} to ${lo+6}</b><button class="icon" data-act="week:1" aria-label="Next week" title="Next week" ${S.week?'disabled style="opacity:.3"':''}>${ic('r')}</button></div>
  <div>${days.map(d=>{const l=ids.filter(i=>EV[i].d===d).sort((a,b)=>(EV[b].miq||0)-(EV[a].miq||0));return `<div class="day"><div>${d===20?'Sat':EV[l[0]].w}<b>${d}</b></div><div>${d===20?`<button class="ev" data-go="invite">${x(S.pe.n)}<small>6:00 PM, private event, going</small></button>`:l.map(i=>`<button class="ev ${EV[i].miq?'miq':''}" data-act="open:${i}">${EV[i].n}<small>${EV[i].t}${EV[i].rsvp?', '+(answer(i)||'RSVP open'):''}</small></button>`).join('')}</div></div>`}).join('')||`<p>You have not answered any events this week. Choose All events to find one.</p>`}</div>`}},
 event:{t:'Event',tab:'calendar',up:'calendar',r:['1.13','1.14','1.15'],q:['rsvp','cutoff'],a:'The menu sits above the RSVP button so members see it first.',
  b:()=>{const e=EV[S.ev];return `<p class="big">${e.n}</p><p>${date(e)}, ${e.t}<br><span class="mute">Masjid, main hall</span></p>${S.rsvp[S.ev]?`<div class="box pin"><b>${answer(S.ev)}</b><p class="mute">You can change this until the cutoff.</p></div>`:''}${e.rsvp?`<h3>Menu</h3>${e.menu?rows(e.menu.map(m=>row(m))):`<p class="mute">The organizer has not added a menu yet.</p>`}`:`<p class="mute">You do not need to RSVP for this event.</p>`}`},
@@ -473,7 +486,7 @@ const val=v=>typeof v==='function'?v():v;
 function screen(id){
  const s=SC[id],tabs=[['home','Home','home'],['calendar','Calendar','cal'],['notices','Notices','bell']];if(S.phase>1)tabs.push(['services','Services','grid']);
  const root=tabs.some(t=>t[0]===id),f=s.f?s.f():'';
- return `<div class="status"><i></i></div><div class="bar">${!root&&(s.up||hist.length)?`<button class="icon back" data-back aria-label="Back">${ic('back')}</button>`:''}<h2>${s.t}</h2>${root?`<button class="icon" data-go="me" aria-label="Me">${ic('me')}</button>`:''}</div><div class="scr" tabindex="-1">${s.b()}</div>${f?`<div class="foot">${f}</div>`:''}${s.bare?'':`<div class="tabbar">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2])}${t[1]}</button>`).join('')}</div>`}`}
+ return `<div class="status"><i></i></div><div class="bar">${!root&&(s.up||hist.length)?`<button class="icon back" data-back aria-label="Back" title="Back">${ic('l')}</button>`:''}<h2>${s.t}</h2>${root?`<button class="icon named" data-go="me">${ic('me')}Me</button>`:''}</div><div class="scr" tabindex="-1">${s.b()}</div>${f?`<div class="foot">${f}</div>`:''}${s.bare?'':`<div class="tabbar">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${t[1]}</button>`).join('')}</div>`}`}
 let shown='';
 function draw(focus){
  const ph=$('#phone'),old=ph.querySelector('.scr'),top=old&&shown===cur?old.scrollTop:0,a=document.activeElement,b=a&&ph.contains(a)&&(a.dataset.bind?`[data-bind="${a.dataset.bind}"]`:a.dataset.act?`[data-act="${a.dataset.act}"]`:a.dataset.set?`[data-set="${a.dataset.set}"]`:''),pos=b&&a.selectionStart;

@@ -13,6 +13,8 @@ Open `prototype/index.html` in any browser. There is no build step. It uses the 
 - **Questions**: every open question for the team, by phase, with who can answer and the screens it affects. Add `#questions` to the address to open it directly. The list lives in `Q` in `prototype/index.html`, so add new ones there.
 - **Phase one / two / three**: shows the app as it would look at that phase.
 
+Call, Message, Email and Directions are real links with made-up details, so on a phone they open the matching app. If a newer version is published while the prototype is open, a Refresh button appears.
+
 To demo login problems, use ITS number `00000000` (no access) or code `000000` (wrong code).
 
 Icons are from [Phosphor](https://phosphoricons.com) (MIT licence), built into the file.

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
 <link rel="stylesheet" href="../design/tokens.css?v=ebeb1c10">
-<link rel="stylesheet" href="../design/components.css?v=c673d56a">
+<link rel="stylesheet" href="../design/components.css?v=4b5827b8">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -27,6 +27,8 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 
 /* ---------- workbench ---------- */
 .skip{position:absolute;left:16px;top:-80px;background:var(--w-ink);color:#fff;padding:16px;z-index:9}
+#fresh{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:9;min-height:48px;padding:0 20px;border:2px solid #fff;border-radius:8px;background:var(--pen);color:#fff;font-weight:600}
+#fresh[hidden]{display:none}
 .skip:focus{top:8px}
 .head{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:12px 24px;background:var(--w-paper);border-bottom:1px solid var(--w-line)}
 .head h1{font-size:18px;font-weight:600;margin-right:auto}
@@ -130,6 +132,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 <main id="map" class="map" hidden></main>
 <main id="ask" class="map" hidden></main>
 <p class="sr-only" id="say" role="status"></p>
+<button id="fresh" hidden>A newer version is ready. Refresh</button>
 
 <script>
 /* ================= requirements, condensed from the 22 Dec 2026 document ================= */
@@ -177,6 +180,7 @@ const Q={
  flag:['Who sets the access flag for visitors, and when does it end?',1,'Rock administrators','Document, page 10'],
  comms:['Is the communications app separate or built into this one, and when will it be ready?',1,'The team','Document, page 11'],
  contacts:['Should key contacts and resource links move up to phase one?',1,'The team','Document, page 11'],
+ msgapp:['Should Message open text messages or WhatsApp?',1,'The team','Design'],
  keeper:['Who keeps the key contacts list up to date?',1,'The team','Design'],
  helper:['Who answers members who are stuck at login?',1,'The team','Design'],
  photo:['Can the app show the ITS photo, where would it come from, and can members hide it?',1,'Rock administrators','Design'],
@@ -188,6 +192,7 @@ const Q={
  priv:['Which directory fields are visible, how do members opt out, and what are the rules for children?',2,'The team','Document, page 10'],
  hh:['Which household changes save directly, and which need approval?',2,'Rock administrators','Document, page 11'],
  biz:['Who curates business listings if they arrive automatically?',2,'The team','Document, page 11'],
+ cats:['Which business categories should there be, and can a business appear in more than one?',2,'The team','Design'],
  req:['Does the request portal connect to the Umoor apps?',3,'Each Umoor team','Document, page 11']
 };
 
@@ -238,9 +243,12 @@ const go=(l,s,c='')=>`<button class="btn ${kind(c)}" data-go="${s}">${mid(l)}</b
 const act=(l,a,c='',d='')=>`<button class="btn ${kind(c)}" data-act="${a}" ${d}>${mid(l)}</button>`;
 const demo=(l,a)=>`<button class="demo" data-act="${a}">Demo control: ${l}</button>`;
 const row=(t,s,r,at='')=>`<${at?'button':'div'} class="row" ${at}><span class="words"><b>${t}</b>${s?`<span class="caption">${s}</span>`:''}</span>${r?`<span class="end">${r}</span>`:''}${at?ic('r'):''}</${at?'button':'div'}>`;
-/* a row with its own buttons: [icon, name, what happens when tapped] */
-const reach=(t,s,a)=>`<div class="row"><span class="words"><b>${t}</b>${s?`<span class="caption">${s}</span>`:''}</span><span class="reach">${a.map(([i,l,d])=>`<button data-act="did:${d}" aria-label="${l}, ${t}">${ic(i)}${mid(l)}</button>`).join('')}</span></div>`;
-const callMsg=who=>[['phone','Call',`starts a call to ${who}`],['sms','Message',`starts a message to ${who}`]];
+/* a row with its own actions: [icon, name, what opens, link]. The links are real, so on a phone they open the phone, messages, mail or map app.
+   Details are placeholders: 555-01 numbers and example.com are reserved for made-up use */
+const reach=(t,s,a)=>`<div class="row"><span class="words"><b>${t}</b>${s?`<span class="caption">${s}</span>`:''}</span><span class="reach">${a.map(([i,l,d,h])=>`<a href="${h}" ${h.startsWith('https')?'target="_blank" rel="noopener"':''} data-act="did:${d}" aria-label="${l}, ${t}">${ic(i)}${mid(l)}</a>`).join('')}</span></div>`;
+const num=n=>`(312) 555-01${String(n).padStart(2,'0')}`, dial=n=>'+1'+num(n).replace(/\D/g,'');
+const call=(who,n)=>['phone','Call',`opens the phone app to call ${who}`,'tel:'+dial(n)];
+const callMsg=(who,n)=>[call(who,n),['sms','Message',`opens the messages app to write to ${who}`,'sms:'+dial(n)]];
 const list=(a,c)=>`<ul class="${c}" role="list">${a.map(i=>`<li>${i}</li>`).join('')}</ul>`;
 const rows=a=>list(a,'rows');
 /* the field an error belongs to, so it can be marked and focused */
@@ -329,8 +337,8 @@ myrsvps:{t:'My RSVPs',tab:'calendar',up:'calendar',r:['1.14','1.15'],
  b:()=>`<p class="quiet-text">Your household’s answers.</p>${evs(Object.keys(S.rsvp).map(evRow))}`},
 count:{t:'RSVP count',tab:'home',up:'me',r:['1.16'],q:['rsvp'],a:'Only organizers see this. It shows totals, not names, until the team agrees otherwise.',
  b:()=>{const r=S.rsvp.c,n=r?(r.p?r.p[1]:r.n):0;return `<h3 class="big">Iftar and Niyaz</h3><p>Wed, Feb 10, 5:00 PM</p><div class="card"><p class="caption">People coming</p><h3>${212+n}</h3></div>${rows([row('Households answered','','58'),row('Not going','','9'),row('Last updated','','Just now')])}`}},
-contacts:{t:'Key contacts',tab:'home',up:'me',r:['2.3'],q:()=>S.phase===1?['contacts','keeper']:['keeper'],a:'Optional in phase one, until the team decides. The document only mentions key contacts as the minimum if the phase two directory is delayed. They sit under the member’s profile so they do not need the Services tab, and they stay here in later phases.',
- b:()=>`${optional()}<p class="quiet-text">Whom to ask about what.</p>${rows(CONTACTS.map(c=>reach(c[0],c[1],callMsg('the '+c[1]))))}`},
+contacts:{t:'Key contacts',tab:'home',up:'me',r:['2.3'],q:()=>S.phase===1?['contacts','keeper','msgapp']:['keeper','msgapp'],a:'Optional in phase one, until the team decides. The document only mentions key contacts as the minimum if the phase two directory is delayed. They sit under the member’s profile so they do not need the Services tab, and they stay here in later phases.',
+ b:()=>`${optional()}<p class="quiet-text">Whom to ask about what.</p>${rows(CONTACTS.map((c,i)=>reach(c[0],c[1],callMsg('the '+c[1],10+i))))}`},
 me:{t:NAME,sub:'ITS ending in 0001',photo:1,tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16','2.3']:['2.4','2.5','1.4','2.3'],q:()=>S.phase===1?['photo','hhphase','contacts']:['photo'],a:'The photo is meant to be the one ITS already has, so members do not upload another. Anyone without a photo sees the person icon. The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
  b:()=>`${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[]),row('Key contacts','Whom to ask about what','','data-go="contacts"')])}${optional()}<h3 class="heading">Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
  f:()=>act('Log out','logout')},
@@ -345,7 +353,7 @@ fmbday:{t:'Change meal',tab:'services',up:'fmb',r:['2.1'],q:['fmb'],
 directory:{t:'Directory',tab:'services',up:'services',r:['2.3'],q:['dirphase','priv'],a:'Key contacts are their own screen under the member’s profile, so they can ship before the full directory. This screen links to them.',
  b:()=>{const q=S.dq.toLowerCase(),l=PEOPLE.map((p,i)=>[p,i]).filter(([p])=>p[0].toLowerCase().includes(q));return `${inp('Search by name','dq','','type="search"')+(l.length?rows(l.map(([p,i])=>row(p[0],'','',`data-act="person:${i}"`))):'<p>No one matches that name. Check the spelling.</p>')}<h3 class="heading">Not sure whom to ask?</h3>${rows([row('Key contacts','Whom to ask about what','','data-go="contacts"')])}`}},
 person:{t:'Member details',tab:'services',up:'directory',r:['2.3'],q:['priv'],a:'Shows only what the member has chosen to share.',
- b:()=>`<div class="img logo"><span>Photo</span></div><h3 class="big">${PEOPLE[S.person][0]}</h3>${rows([reach('Phone','Shared by this member',callMsg(PEOPLE[S.person][0])),reach('Email','Shared by this member',[['em','Email','starts an email to '+PEOPLE[S.person][0]]]),row('Address','Not shared')])}`},
+ b:()=>{const n=PEOPLE[S.person][0],m=n.toLowerCase().replace(' ','')+'@example.com';return `<div class="img logo"><span>Photo</span></div><h3 class="big">${n}</h3><p class="quiet-text">Shows only what this member chose to share.</p>${rows([reach('Phone',num(20+S.person),callMsg(n,20+S.person)),reach('Email',m,[['em','Email',`opens the mail app to write to ${n}`,'mailto:'+m]]),row('Address','Not shared')])}`}},
 household:{t:'My household',tab:'home',up:'me',r:['2.4'],q:['hh'],
  b:()=>`${S.pend?`<div class="notice"><b>Address change sent</b><p>${x(S.pend)}</p><p class="quiet-text">The office is checking it. Your old address stays until then.</p></div>`:''}<h3 class="heading">People</h3>${rows([row('Your name','You'),row('Family member 1','Adult'),row('Family member 2','Child'),row('Family member 3','Child')])}<h3 class="heading">Home</h3>${rows([row('Address',x(S.addr),S.phase>1?'Change':'',S.phase>1?'data-go="hhedit"':'')])}`,
  f:()=>S.phase===1?'<p class="quiet-text">To correct something, contact the Jamaat office.</p>':''},
@@ -360,10 +368,10 @@ resources:{t:'Resources',tab:'services',up:'services',r:['2.6','2.7'],q:['contac
  b:()=>`<p class="quiet-text">These open on their own websites.</p>${rows([row('Relay','You are already signed in','Open','data-go="relay"'),row('Madresa','Shown first because you have children','Open','data-act="did:opens the Madresa website"'),row('RQA','','Open','data-act="did:opens the RQA website"'),row('Qardan Hasana application','','Open','data-act="did:opens the Qardan Hasana application website"')])}`},
 relay:{t:'Relay website',bare:1,up:'resources',r:['2.7'],a:'The member never sees a second login. The site bar shows they have left the app.',
  b:()=>`<div class="site">Relay website, signed in as you</div><h3 class="big">Relay</h3><div class="img"><span>Relay’s own page</span></div><p>You did not have to log in again.</p>`,f:()=>go('Back to the Jamaat app','resources')},
-biz:{t:'Businesses',tab:'services',up:'services',r:['2.8','2.9'],q:['biz'],a:'Search matches names and services. Categories are placeholders.',
+biz:{t:'Businesses',tab:'services',up:'services',r:['2.8','2.9'],q:['cats','biz'],a:'We read “guided by category” as two ways in: choose a category and see its businesses, or search. Search matches the name, the type of service and the category. Categories are placeholders.',
  b:()=>{const q=S.bq.toLowerCase(),l=BIZ.map((b,i)=>[b,i]).filter(([b])=>(!S.bcat||b[1]===S.bcat)&&b.join(' ').toLowerCase().includes(q));return `${inp('What do you need?','bq','','type="search" placeholder="Try dentist"')}${S.bcat||q?`<button class="link" data-act="bizall">Show all categories</button>${l.length?rows(l.map(([b,i])=>row(b[0],b[2],'',`data-act="biz:${i}"`))):'<p>No businesses match. Try a type of service, such as plumber.</p>'}`:`<h3 class="heading">Browse by category</h3><div class="doors">${[['Health','Doctors, dentists'],['Home','Repairs, trades'],['Money','Tax, insurance'],['Food','Catering, baking']].map(c=>`<button data-set="bcat=${c[0]}">${c[0]}<span class="caption">${c[1]}</span></button>`).join('')}</div>`}`}},
 bizone:{t:'Business',tab:'services',up:'biz',r:['2.8','2.9'],q:['biz'],
- b:()=>{const b=BIZ[S.biz];return `<div class="img"><span>Photo from Tadatad</span></div><h3 class="big">${b[0]}</h3><p>${b[2]}</p>${rows([reach('Phone','',[['phone','Call','starts a call to '+b[0]]]),reach('Website','',[['globe','Open','opens the business website']]),reach('Address','',[['pin','Directions','opens the map app']])])}<p class="quiet-text">Listing from the Tadatad site.</p>`}},
+ b:()=>{const b=BIZ[S.biz];return `<div class="img"><span>Photo from Tadatad</span></div><h3 class="big">${b[0]}</h3><p>${b[2]}</p>${rows([reach('Phone',num(30+S.biz),[call(b[0],30+S.biz)]),reach('Website','example.com',[['globe','Open','opens the business website','https://example.com']]),reach('Address','123 Sample Street',[['pin','Directions','opens the map app','https://www.google.com/maps/search/?api=1&query=123+Sample+Street+Chicago']])])}<p class="quiet-text">Listing from the Tadatad site.</p>`}},
 
 requests:{t:'Requests',tab:'services',up:'services',r:['3.1'],q:['req'],
  b:()=>rows(S.reqs.map((r,i)=>row(r.ty,x(r.tx),r.st,`data-act="req:${i}"`))),f:()=>go('New request','reqnew','go')},
@@ -400,7 +408,7 @@ sched:{t:'Scheduled',bare:1,up:'review',r:['C','1.11'],q:['comms'],
 
 /* ================= actions ================= */
 const A={
- did(t){S.did=t}, /* leaves the app, so the prototype only says what would happen */
+ did(t){S.did=t}, /* says which app opens, for anyone clicking through on a computer */
  sendcode(){if(!/^\d{8}$/.test(S.its))return S.err='Enter all 8 digits of your ITS number.';if(!Object.values(S.via).some(Boolean))return S.err='Choose at least one way to get your code.';S.err='';S.tries=0;nav(S.its==='00000000'?'noaccess':'code')},
  login(){if(!/^\d{6}$/.test(S.code))return S.err='Enter all 6 digits of the code.';if(S.code==='000000'){S.tries++;return S.err=S.tries>2?'Too many wrong codes. Choose “I did not get a code” for help.':`That code is not right. You have ${3-S.tries} ${S.tries===2?'try':'tries'} left.`}S.err='';hist=[];nav('home',1)},
  logout(){const p=S.phase;S=seed();S.phase=p;hist=[];nav('login',1)},
@@ -496,7 +504,7 @@ function draw(focus){
  const typing=stay&&b&&a.matches('[type=search]');
  if(typing)around(old,a,b);else ph.innerHTML=screen(cur);
  const sc=ph.querySelector('.scr'),h=ph.querySelector('h2');sc.scrollTop=top;mark(ph,sc);
- if(sc.scrollHeight>sc.clientHeight&&!sc.querySelector('button,input,textarea')){sc.tabIndex=0;sc.setAttribute('role','group');sc.setAttribute('aria-label',h.textContent)}
+ if(sc.scrollHeight>sc.clientHeight&&!sc.querySelector('button,a,input,textarea')){sc.tabIndex=0;sc.setAttribute('role','group');sc.setAttribute('aria-label',h.textContent)}
  if(S.err)(ph.querySelector('[aria-invalid]')||h).focus();
  else if(stay&&b&&!typing){const e=ph.querySelector(b);(e&&!e.disabled?e:ph.querySelector('.week button:not(:disabled)')||h).focus({preventScroll:true})}
  else if(!stay&&focus)h.focus({preventScroll:true});
@@ -555,6 +563,7 @@ function drawAsk(){
 function view(v){$('#click').hidden=v!=='click';$('#map').hidden=v!=='map';$('#ask').hidden=v!=='ask';$('#phases').hidden=v!=='click';$('#restart').hidden=v!=='click';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));if(v==='map'){if(!$('#map').innerHTML)drawMap();document.title='Flow map, Jamaat app low-fi prototype'}if(v==='ask'){drawAsk();document.title='Questions, Jamaat app low-fi prototype'}scrollTo(0,0)}
 
 document.addEventListener('click',e=>{
+ const l=e.target.closest('#phone a[data-act]');if(l){A.did(l.dataset.act.slice(4));return setTimeout(draw)} /* let the link open first */
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.view){view(d.view);return d.view==='click'?draw():undefined}
  if(d.see){const[k,p]=d.see.split(':');view('click');flow=null;S=seed();S.phase=+p;cur=k;hist=[];shown='';return draw(true)}
@@ -572,6 +581,12 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{const k=e.target.dataset.bind;if(k){put(k,e.target.value);if(['q','dq','bq'].includes(k)){same();draw()}}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tick)put(t.dataset.tick,t.checked);if(t.id==='pick')t.value?start(F.find(f=>f.id===t.value)):free(S.phase)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#phone input:not([type=search])')){const g=$('#phone .btn.go');if(g)g.click()}});
+/* tells anyone with an old copy open that a newer one has been published */
+const mine_=[document.currentScript.textContent,...[...document.querySelectorAll('link[rel=stylesheet]')].map(l=>l.getAttribute('href'))];
+async function newer(){if(!location.protocol.startsWith('http')||document.hidden||!$('#fresh').hidden)return;
+ try{const r=await fetch(location.pathname,{cache:'no-store'});if(!r.ok)return;const t=await r.text();if(!mine_.every(m=>t.includes(m))){$('#fresh').hidden=false;say('A newer version of this prototype is ready. Refresh to see it.')}}catch{}}
+$('#fresh').onclick=()=>location.reload();
+document.addEventListener('visibilitychange',newer);setInterval(newer,60000);newer();
 start(F[0]);
 if(location.hash==='#map')view('map');
 if(location.hash==='#questions')view('ask');

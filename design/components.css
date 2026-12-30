@@ -5,7 +5,7 @@
 .app :where(h1, h2, h3, h4, p, ul, fieldset) { margin: 0; padding: 0; border: 0; min-width: 0; }
 .app :where(button, input) { font: inherit; color: inherit; }
 .app :where(button:not(:disabled), label) { cursor: pointer; }
-.app :where(button, input):focus-visible, .app .is-focus { outline: var(--line-focus) solid var(--color-action); outline-offset: var(--line-strong); }
+.app :where(button, a, input):focus-visible, .app .is-focus { outline: var(--line-focus) solid var(--color-action); outline-offset: var(--line-strong); }
 .app .icon { width: var(--size-icon); height: var(--size-icon); fill: currentColor; flex: none; }
 
 /* Label: the box is exactly as tall as a capital letter, so text centres in any typeface */
@@ -141,10 +141,10 @@ button.notice:active { background: var(--color-soft-pressed); }
 .icon-btn:active { background: var(--color-soft); }
 .app .icon-btn:disabled { color: var(--color-on-disabled); opacity: .4; }
 
-/* Row buttons: an icon with its name under it, for rows that offer more than one action */
+/* Row actions, as links that open another app: an icon with its name under it, for rows that offer more than one action */
 .reach { display: flex; flex-wrap: wrap; margin-left: auto; gap: var(--space-1); }
-.reach button { display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-width: calc(var(--height-control) + var(--space-1)); min-height: calc(var(--height-control) + var(--space-1)); padding: var(--space-half) var(--space-1); border: 0; border-radius: var(--corner-small); background: var(--color-soft); color: var(--color-action); font-size: var(--text-caption); font-weight: var(--weight-medium); }
-.reach button:active { background: var(--color-tint); }
+.reach a { display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-width: calc(var(--height-control) + var(--space-1)); min-height: calc(var(--height-control) + var(--space-1)); padding: var(--space-half) var(--space-1); border: 0; border-radius: var(--corner-small); background: var(--color-soft); color: var(--color-action); font-size: var(--text-caption); font-weight: var(--weight-medium); text-decoration: none; }
+.reach a:active { background: var(--color-tint); }
 
 /* List row. A row you can tap ends in an arrow. */
 .rows, .events { list-style: none; }
@@ -208,7 +208,7 @@ button.row .end, button.row .icon { color: var(--color-action); }
 
 /* High contrast mode drops backgrounds, so edges and selected states need lines and system colours */
 @media (forced-colors: active) {
-  .app button:not(.event, .icon-btn, .profile), .chip, .date, .card, .notice { border: var(--line) solid; }
+  .app button:not(.event, .icon-btn, .profile), .reach a, .chip, .date, .card, .notice { border: var(--line) solid; }
   .app [aria-pressed=true], .app .nav [aria-current=page], .date.main { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .app :disabled { color: GrayText; }
   .check input { appearance: auto; -webkit-appearance: auto; }

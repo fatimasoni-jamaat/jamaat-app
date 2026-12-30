@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
-<link rel="stylesheet" href="../design/tokens.css?v=ebeb1c10">
-<link rel="stylesheet" href="../design/components.css?v=dc7ed1f8">
+<link rel="stylesheet" href="../design/tokens.css?v=35e39f31">
+<link rel="stylesheet" href="../design/components.css?v=9c481084">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -290,11 +290,11 @@ function weekView(){const lo=S.week?15:8,a=[...Array(7)].flatMap((_,i)=>dayRows(
  return arrows('week',`Feb ${lo} to ${lo+6}`,S.week,'Previous week','Next week')+(a.length?evs(a):'<p>You have not answered any events this week. Choose All events to find one.</p>')}
 /* February and March 2027 both start on a Monday, so neither needs blank days first */
 const WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-function monthView(){const name=S.mon?'March':'February',sel=+S.day,cell=d=>{const l=S.mon?[]:dayIds(d),n=l.length+(!S.mon&&hosted(d)?1:0),m=l.some(i=>EV[i].miq);
-  return n?`<button class="${m?'main':''}" data-set="day=${d}" aria-pressed="${sel===d}" aria-label="${WD[(d-1)%7]}, ${name} ${d}, ${n===1?'1 event':n+' events'}${m?', Miqaat':''}">${mid(d)}</button>`:`<span aria-hidden="true">${mid(d)}</span>`};
+function monthView(){const name=S.mon?'March':'February',sel=+S.day,cell=d=>{const l=S.mon?[]:[...(hosted(d)?[[x(S.pe.n),0]]:[]),...dayIds(d).map(i=>[EV[i].n,EV[i].miq])],few=l.length>3?2:3;
+  return l.length?`<button data-set="day=${d}" aria-pressed="${sel===d}" aria-label="${WD[(d-1)%7]}, ${name} ${d}, ${l.map(([n,m])=>n+(m?', Miqaat':'')).join(', ')}"><b>${d}</b>${l.slice(0,few).map(([n,m])=>`<i class="${m?'main':''}">${n}</i>`).join('')}${l.length>few?`<small>+${l.length-few} more</small>`:''}</button>`:`<span aria-hidden="true"><b>${d}</b></span>`};
  const a=S.mon?[]:dayRows(sel);
- return arrows('mon',name+' 2027',S.mon,'Previous month','Next month')+`<div class="month" role="group" aria-label="Days with events, ${name}">${WD.map(w=>`<b aria-hidden="true">${w.slice(0,3)}</b>`).join('')}${[...Array(S.mon?31:28)].map((_,i)=>cell(i+1)).join('')}</div>`
- +(S.mon?'<p>No events have been added for March yet.</p>':`<h3 class="heading day-head">${WD[(sel-1)%7]}, Feb ${sel}</h3>${a.length?evs(a):`<p>${+S.mine?'You have not answered any events on this day.':'No events on this day.'} Tap a shaded day.</p>`}<p class="caption">Dark days have a Miqaat. Grey days have other events.</p>`)
+ return arrows('mon',name+' 2027',S.mon,'Previous month','Next month')+`<div class="month" role="group" aria-label="Events by day, ${name}">${WD.map(w=>`<em aria-hidden="true">${w.slice(0,3)}</em>`).join('')}${[...Array(S.mon?31:28)].map((_,i)=>cell(i+1)).join('')}</div>`
+ +(S.mon?'<p>No events have been added for March yet.</p>':`<h3 class="heading day-head">${WD[(sel-1)%7]}, Feb ${sel}</h3>${a.length?evs(a):`<p>${+S.mine?'You have not answered any events on this day.':'No events on this day.'} Tap a day with an event.</p>`}<p class="caption">Dark names are Miqaats. Tap a day for times and RSVPs.</p>`)
  +'<p class="team-note">Month view is not in the requirements. Ask the team if members need it, and in which phase.</p>'}
 /* blue, because it is a note for the team and not part of the app */
 const optional=()=>S.phase===1?'<p class="team-note">Key contacts: optional in phase one. Ask the team when this should come in.</p>':'';
@@ -513,6 +513,9 @@ let shown='',told='';
 const say=t=>{$('#say').textContent=t};
 const texts=(e,q)=>[...e.querySelectorAll(q)].map(n=>n.textContent.trim());
 const where=a=>['bind','act','set','tick'].filter(k=>a.dataset[k]).map(k=>`[data-${k}="${a.dataset[k]}"]`)[0]||'';
+/* month: after a day is tapped, bring its events up into view without losing the day itself */
+function showDay(){const sc=$('#phone .scr'),l=sc.querySelector('.day-head ~ .caption'),c=sc.querySelector('.month [aria-pressed=true]');if(!l||!c)return;
+ const r=sc.getBoundingClientRect(),need=l.getBoundingClientRect().top-r.bottom,room=c.getBoundingClientRect().top-r.top-8;sc.scrollTop+=Math.max(0,Math.min(need,room))}
 function draw(focus){
  const ph=$('#phone'),old=ph.querySelector('.scr'),stay=old&&shown===cur,top=stay?old.scrollTop:0,a=document.activeElement,b=a&&ph.contains(a)?where(a):'',before=stay?texts(old,'.notice'):[];
  const typing=stay&&b&&a.matches('[type=search]');
@@ -592,7 +595,7 @@ document.addEventListener('click',e=>{
  else if(d.go)nav(d.go);
  else if(d.set){const i=d.set.indexOf('=');put(d.set.slice(0,i),d.set.slice(i+1));same()}
  else if(d.act){const[k,...a]=d.act.split(':');const c=cur;A[k](...a);if(c===cur)same()}
- draw(true)});
+ draw(true);if(d.set?.startsWith('day='))showDay()});
 document.addEventListener('input',e=>{const k=e.target.dataset.bind;if(k){put(k,e.target.value);if(['q','dq','bq'].includes(k)){same();draw()}}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tick)put(t.dataset.tick,t.checked);if(t.id==='pick')t.value?start(F.find(f=>f.id===t.value)):free(S.phase)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#phone input:not([type=search])')){const g=$('#phone .btn.go');if(g)g.click()}});

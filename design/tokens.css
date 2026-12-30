@@ -32,6 +32,7 @@
   --text-caption: var(--size-small);
   --text-tab: min(var(--size-small), 17px);  /* tab names stop growing here so four still fit on a phone */
   --text-day: min(var(--size-body), 22px);  /* dates in the month view, capped so seven still fit across */
+  --text-event: clamp(11px, calc(var(--size-small) * 0.8), 14px);  /* event names inside the month view; the full name is always in the list below */
   --text-body: var(--size-body);
   --text-heading: var(--size-1);
   --text-card-title: var(--size-2);

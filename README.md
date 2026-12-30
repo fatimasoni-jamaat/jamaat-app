@@ -1,12 +1,12 @@
 # Jamaat App
 
-Mobile app for Anjuman-e-Saifee Chicago. The repo currently holds a clickable prototype and starter components for walking people through the user journeys. There is no app code yet.
+Mobile app for Anjuman-e-Saifee Chicago. The repo currently holds a low-fi clickable prototype and starter components for walking people through the user journeys. There is no app code yet.
 
 ## Open the prototype
 
 Live: https://fatimasoni-jamaat.github.io/jamaat-app/ (public, updates a minute or two after each push to `main`)
 
-Open `prototype/index.html` in any browser. There is no build step. It uses the styles in `design/`, so keep the two folders together. Offline it works with a backup typeface.
+Open `prototype/index.html` in any browser. There is no build step. It uses the styles in `design/`, so keep the two folders together. It works offline. It is black and white on purpose, so reviews stay on the flow; colour options are on the starter components page. The steps for switching to the designed look are in a comment at the top of its styles.
 
 - **Click through**: pick a journey and tap the outlined control, or explore freely. Notes beside the phone list the requirements, open questions and assumptions for each screen.
 - **Flow map**: every journey, screen by screen. Add `#map` to the address to open it directly.
@@ -29,7 +29,7 @@ Icons are from [Phosphor](https://phosphoricons.com) (MIT licence), built into t
 
 To change the whole system, pick settings on the page, press **Copy settings** and paste the `--set-` lines over the ones in `tokens.css`. Set the palette with `data-palette` on the page's `<html>` element. `--set-font-shift` belongs to the typeface, so change the two together.
 
-The clickable prototype uses these files, so changing a master setting changes all 42 screens. `directions.html` and `colours.html` are earlier explorations and keep their own styles.
+The clickable prototype uses these files, so all 42 screens follow them. It replaces the typeface, corners, lace and palette with plain low-fi ones. `directions.html` and `colours.html` are earlier explorations and keep their own styles.
 
 ## Source
 

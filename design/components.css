@@ -108,7 +108,7 @@ button.notice:active { background: var(--color-soft-pressed); }
 /* Compact header for screens below a tab: back button, then a smaller title */
 .top.sub { padding: var(--space-half) var(--space-2) var(--space-1); }
 .top.sub h2 { font-size: var(--text-heading); }
-.top .line { display: flex; align-items: center; gap: var(--space-half); }
+.top .line { display: flex; align-items: center; min-height: var(--height-control); gap: var(--space-half); }
 .top .line h2 { flex: 1; min-width: 0; text-box: trim-both cap alphabetic; }
 .top.over { flex: none; padding-top: var(--space-half); margin-bottom: 0; z-index: 1; }
 

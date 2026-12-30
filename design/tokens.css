@@ -88,3 +88,5 @@
 [data-palette=indigo]      { --main:#453a94; --tint:#e2dff6; --soft:#f1effb; --page:#fdfcff; --ink:#211b45; --quiet:#595479; }
 [data-palette=brick]       { --main:#963d29; --tint:#f5dfd7; --soft:#fbf0ec; --page:#fffdfc; --ink:#3a1a12; --quiet:#73524a; }
 [data-palette=slate]       { --main:#3c4b59; --tint:#e1e7ec; --soft:#f0f3f5; --page:#ffffff; --ink:#1e2831; --quiet:#54626e; }
+/* Black and white, for talking about the flow without the look getting in the way */
+[data-palette=wireframe] { --main:#1c1c1c; --tint:#e4e4e4; --soft:#f1f1f1; --page:#ffffff; --ink:#1c1c1c; --quiet:#595959; --color-error:#1c1c1c; --color-error-soft:#ffffff; }

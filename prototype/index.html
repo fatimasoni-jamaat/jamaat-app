@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-palette="wireframe">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jamaat app: clickable prototype</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap">
+<title>Jamaat app: low-fi prototype</title>
 <link rel="stylesheet" href="../design/tokens.css">
 <link rel="stylesheet" href="../design/components.css">
 <style>
-/* The workbench around the phone. Pink = our notes about the design, never part of the app. */
+/* The workbench around the phone. Blue = our notes about the design, never part of the app. */
+/* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
+   To see the designed look, remove data-palette from the <html> tag, this block and the "low-fi only" rules. */
+:root{--set-font:system-ui,sans-serif;--set-font-shift:-.055em;--set-round:.5;--lace-height:0px}
 :root{
-  --w-desk:#dde2e6; --w-paper:#fff; --w-ink:#1c2329; --w-soft:#59636b; --w-line:#aab3ba; --w-fill:#edf0f2;
-  --pen:#b3126f; --pen-fill:#fdeaf4;
+  --w-desk:#e2e2e2; --w-paper:#fff; --w-ink:#1c2329; --w-soft:#59636b; --w-line:#aab3ba; --w-fill:#edf0f2;
+  --pen:#0a58b0; --pen-fill:#e6f0fb;
   --w-font:"Avenir Next","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
 }
 *{box-sizing:border-box}
@@ -68,6 +69,10 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .phone .img{height:112px;border-radius:var(--corner-small);background:var(--color-soft);display:grid;place-items:center;font-size:var(--text-caption);color:var(--color-text-quiet)}
 .phone .logo{width:88px;height:88px}
 .phone .site{padding:8px 16px;border-radius:var(--corner-small);background:var(--color-text);color:var(--color-page);font-size:var(--text-caption)}
+.app .lace::after{display:none} /* low-fi only */
+.app .card.lace{border-radius:var(--corner-large)} /* low-fi only */
+.app .notice.error{box-shadow:inset 0 0 0 2px var(--color-error)} /* low-fi only */
+.app .btn:disabled,.app .choices button:disabled{background:none;border:2px dashed var(--color-border)} /* low-fi only */
 .demo{display:block;width:100%;min-height:48px;border:2px dashed var(--pen);background:var(--pen-fill);color:var(--pen);border-radius:8px;padding:8px 16px}
 .app .demo{color:var(--pen)}
 .app .hint{outline:3px solid var(--pen);outline-offset:3px}
@@ -100,7 +105,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 <body>
 <a class="skip" href="#phone">Skip to the prototype</a>
 <header class="head">
-  <h1>Jamaat app: clickable prototype</h1>
+  <h1>Jamaat app: low-fi prototype</h1>
   <div class="seg" role="group" aria-label="View"><button data-view="click">Click through</button><button data-view="map">Flow map</button></div>
   <div class="seg" id="phases" role="group" aria-label="Show the app as of"><button data-phase="1">Phase one</button><button data-phase="2">Phase two</button><button data-phase="3">Phase three</button></div>
   <button class="plain" id="restart">Restart</button>
@@ -440,7 +445,7 @@ function side(){
  document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.phase===S.phase));
  const s=SC[cur];const r=val(s.r)||[];
  const tag=t=>t?`<span class="tag ${t==='Decided'?'dec':'prop'}">${t}</span>`:'';
- $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${s.q?`<h3>Still to settle</h3><ul>${s.q.map(k=>`<li>${Q[k]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Pink is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
+ $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${s.q?`<h3>Still to settle</h3><ul>${s.q.map(k=>`<li>${Q[k]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Black and white on purpose, so we can focus on the flow. Blue is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
 }
 function nav(id,replace){
  if(SC[id].alias)id=SC[id].alias();

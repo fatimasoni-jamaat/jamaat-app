@@ -188,7 +188,8 @@ const EV={
  i:{d:19,w:'Fri',t:'7:00 PM',n:'Relay',miq:1},
  j:{d:21,w:'Sun',t:'9:00 PM',n:'Toloba basketball'}
 };
-const PEOPLE=[['Member 1','Member'],['Member 2','Member'],['Member 3','Member'],['Member 4','Member'],['Member 5','Member'],['Member 6','Member'],['Member 7','Member']];
+/* placeholders on purpose: this site is public, so no names that could match a real member */
+const PEOPLE=[1,2,3,4,5,6,7].map(n=>['Member '+n,'Member']);
 const CONTACTS=[['Book an event or hall','Events coordinator'],['Lost and found','Front office'],['FMB meals','FMB team'],['Madresa','Madresa office'],['Update my ITS phone number','Jamaat office']];
 const BIZ=[['Sample Family Dental','Health','Dentist'],['Example Pediatrics','Health','Children’s doctor'],['Placeholder Plumbing','Home','Plumber'],['Sample Electric','Home','Electrician'],['Example Tax and Books','Money','Accountant'],['Placeholder Insurance','Money','Insurance agent'],['Sample Kitchen','Food','Caterer'],['Example Bakes','Food','Cakes and desserts']];
 const FMB={Mon:['Chicken curry','Dal','Rice'],Tue:['Kheema','Vegetable','Roti'],Wed:['Kari','Rice','Salad'],Thu:['Baked pasta','Soup','Bread']};
@@ -233,7 +234,7 @@ const err=()=>S.err?`<div class="notice error" role="alert" id="err"><b>${S.err}
 const ppl=n=>n===1?'1 person':n+' people';
 const parts=e=>S.phase===3&&e.menu;
 function answer(id){const r=S.rsvp[id];if(!r)return'';if(r.p)return r.p[0]+r.p[1]?`Iftar ${r.p[0]}, Niyaz ${r.p[1]}`:'Not going';return r.n?`Going, ${ppl(r.n)}`:'Not going'}
-const sentTo=()=>{const p=[S.via.wa&&'WhatsApp',S.via.sms&&'text'].filter(Boolean).join(' and '),a=[p&&`by ${p} to the number ending in 42`,S.via.em&&'by email to z•••@•••.com'].filter(Boolean);return `Sent ${a.join(', and ')}.`};
+const sentTo=()=>{const p=[S.via.wa&&'WhatsApp',S.via.sms&&'text'].filter(Boolean).join(' and '),a=[p&&`by ${p} to the number ending in 42`,S.via.em&&'by email to m•••@•••.com'].filter(Boolean);return `Sent ${a.join(', and ')}.`};
 const date=e=>`${e.w}, Feb ${e.d}`;
 const tag_=id=>{const r=S.rsvp[id];if(!r)return EV[id].rsvp?['RSVP','ask']:'';if(r.p)return[r.p[0]+r.p[1]?'Going':'Not going',''];return[r.n?`${r.n} going`:'Not going','']};
 /* blue, because it is a note for the team and not part of the app */

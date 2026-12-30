@@ -80,6 +80,9 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .check{display:flex;gap:12px;align-items:center;min-height:48px;font-weight:600}
 .check input{width:22px;height:22px;accent-color:var(--ink);flex:none}
 .check small{display:block;font-weight:400;color:var(--soft);font-size:14px}
+.via{border:0;padding:0;margin-inline:0;display:grid;grid-template-columns:1.35fr 1fr 1fr}
+.via legend{font-weight:600;font-size:15px;padding:0}
+.via .check{gap:8px;font-weight:400}
 .err{border-left:4px solid var(--ink);padding:4px 0 4px 12px;font-weight:600}
 .mute{color:var(--soft);font-size:15px}
 .big{font-size:24px;font-weight:600;line-height:1.2}
@@ -235,7 +238,7 @@ const PEOPLE=[['Member 1','Member'],['Member 2','Member'],['Member 3','Member'],
 const CONTACTS=[['Book an event or hall','Events coordinator'],['Lost and found','Front office'],['FMB meals','FMB team'],['Madresa','Madresa office'],['Update my ITS phone number','Jamaat office']];
 const BIZ=[['Sample Family Dental','Health','Dentist'],['Example Pediatrics','Health','Children’s doctor'],['Placeholder Plumbing','Home','Plumber'],['Sample Electric','Home','Electrician'],['Example Tax and Books','Money','Accountant'],['Placeholder Insurance','Money','Insurance agent'],['Sample Kitchen','Food','Caterer'],['Example Bakes','Food','Cakes and desserts']];
 const FMB={Mon:['Chicken curry','Dal','Rice'],Tue:['Kheema','Vegetable','Roti'],Wed:['Kari','Rice','Salad'],Thu:['Baked pasta','Soup','Bread']};
-const base=()=>({phase:1,its:'00000001',code:'123456',err:'',tries:0,rsvp:{a:{n:4}},ev:'c',n:3,p:[3,4],week:0,mine:0,type:'All',q:'',nid:'relay',
+const base=()=>({phase:1,its:'00000001',code:'123456',via:{wa:true,sms:true,em:true},err:'',tries:0,rsvp:{a:{n:4}},ev:'c',n:3,p:[3,4],week:0,mine:0,type:'All',q:'',nid:'relay',
  notices:[
   {id:'relay',t:'Relay on Friday, Feb 19: arrive early',ty:'Miqaat',when:'Today',pin:'Pinned until Fri, Feb 19',b:'The relay starts at 7:00 PM. Doors open one hour before. Parking details are below.'},
   {id:'park',t:'Parking for Niyaz this week',ty:'Miqaat',when:'Today',b:'Use the north lot first. Volunteers will direct you to overflow parking.'},
@@ -268,20 +271,21 @@ const err=()=>S.err?`<p class="err" role="alert">${S.err}</p>`:'';
 const ppl=n=>n===1?'1 person':n+' people';
 const parts=e=>S.phase===3&&e.menu;
 function answer(id){const r=S.rsvp[id];if(!r)return'';if(r.p)return r.p[0]+r.p[1]?`Iftar ${r.p[0]}, Niyaz ${r.p[1]}`:'Not going';return r.n?`Going, ${ppl(r.n)}`:'Not going'}
+const sentTo=()=>{const p=[S.via.wa&&'WhatsApp',S.via.sms&&'text'].filter(Boolean).join(' and '),a=[p&&`by ${p} to the number ending in 42`,S.via.em&&'by email to z•••@•••.com'].filter(Boolean);return `Sent ${a.join(', and ')}.`};
 const date=e=>`${e.w}, Feb ${e.d}`;
 const evRow=id=>{const e=EV[id];return row(e.n,`${date(e)}, ${e.t}`,answer(id)||(e.rsvp?'RSVP open':''),`data-act="open:${id}"`)};
 
 /* ================= screens =================
    t title, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
 const SC={
-login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here. Try 00000000 to see someone without access. The app name and logo are placeholders.',
- b:()=>`<div class="img logo"><span>Logo</span></div><p class="big">Log in with your ITS number</p><p class="mute">We will text a code to the phone number ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}`,
- f:()=>act('Text me a code','sendcode','go')+`<button class="link" data-go="help">My phone number has changed</button>`},
+login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here. Try 00000000 to see someone without access. WhatsApp, text and email match what the ITS site offers today, and all three start ticked so nobody has to choose. Requirement 1.1 mentions only the phone number, so email needs the team’s agreement. The logo is a placeholder.',
+ b:()=>`<div class="img logo"><span>Logo</span></div><p class="big">Log in with your ITS number</p><p class="mute">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset class="via"><legend>Send the code by</legend>${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="check"><input type="checkbox" data-tick="via.${k}" ${S.via[k]?'checked':''}>${l}</label>`).join('')}</fieldset>`,
+ f:()=>act('Send my code','sendcode','go')+`<button class="link" data-go="help">My phone number has changed</button>`},
 code:{t:'Enter your code',bare:1,up:'login',r:['1.1','1.4','1.5'],a:'Any 6 digits work except 000000, which shows the wrong-code message. Three attempts and a 10-minute expiry are our suggestion.',
- b:()=>`<p class="big">Enter the code we texted you</p><p class="mute">Sent to the number ending in 42. The code works for 10 minutes.</p>${err()}${inp('6-digit code','code','','class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}<p class="mute">You will stay logged in on this phone until you log out.</p>`,
+ b:()=>`<p class="big">Enter the code we sent you</p><p class="mute">${sentTo()} The code works for 10 minutes.</p>${err()}${inp('6-digit code','code','','class="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code"')}<p class="mute">You will stay logged in on this phone until you log out.</p>`,
  f:()=>act('Log in','login','go',S.tries>2?'disabled':'')+`<button class="link" data-go="help">I did not get a code</button>`},
 help:{t:'Login help',bare:1,up:'login',r:['1.2','1.6'],q:['contacts'],a:'The contact is a placeholder. The team needs to name who handles this.',
- b:()=>`<p class="big">Get back in</p><h3>Your phone number has changed</h3><p>The code goes to the number in ITS. Update it there, then come back and log in.</p><h3>You share a phone with family</h3><p>Ask whoever has the phone to read you the code.</p><h3>Still stuck?</h3>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
+ b:()=>`<p class="big">Get back in</p><h3>Your phone number has changed</h3><p>WhatsApp and text codes go to the number in ITS. Update it there, then come back and log in. If ITS has your email, you can get the code by email instead.</p><h3>You share a phone with family</h3><p>Ask whoever has the phone to read you the code.</p><h3>Still stuck?</h3>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
  f:()=>go('Back to log in','login')},
 noaccess:{t:'No access yet',bare:1,up:'login',r:['1.3','1.2'],q:['flag'],a:'The screen gives a next step but says nothing about the Jamaat or the member record.',
  b:()=>`<p class="big">This ITS number does not have access yet</p><p>If you are visiting or have just moved to Chicago, the Jamaat office can turn on access for you.</p>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
@@ -390,7 +394,7 @@ sched:{t:'Scheduled',bare:1,up:'review',r:['C','1.11'],q:['comms'],
 
 /* ================= actions ================= */
 const A={
- sendcode(){if(!/^\d{8}$/.test(S.its))return S.err='Enter all 8 digits of your ITS number.';S.err='';S.tries=0;nav(S.its==='00000000'?'noaccess':'code')},
+ sendcode(){if(!/^\d{8}$/.test(S.its))return S.err='Enter all 8 digits of your ITS number.';if(!Object.values(S.via).some(Boolean))return S.err='Choose at least one way to get your code.';S.err='';S.tries=0;nav(S.its==='00000000'?'noaccess':'code')},
  login(){if(!/^\d{6}$/.test(S.code))return S.err='Enter all 6 digits of the code.';if(S.code==='000000'){S.tries++;return S.err=S.tries>2?'Too many wrong codes. Choose “I did not get a code” for help.':`That code is not right. You have ${3-S.tries} ${S.tries===2?'try':'tries'} left.`}S.err='';hist=[];nav('home',1)},
  logout(){const p=S.phase;S=seed();S.phase=p;hist=[];nav('login',1)},
  open(i){S.ev=i;nav('event')}, notice(i){S.nid=i;nav('notice')}, week(w){S.week=+w},
@@ -420,10 +424,10 @@ S=seed();
 /* ================= journeys: s screen, d state set on arrival, h what to tap, say in words ================= */
 const act_=n=>`[data-act="${n}"]`, go_=n=>`[data-go="${n}"]`;
 const F=[
-{id:'login',ph:1,pilot:1,n:'Log in for the first time',w:'ITS number, texted code, and in. No password.',st:[
- {s:'login',h:act_('sendcode'),say:'Tap “Text me a code”'},{s:'code',h:act_('login'),say:'Tap “Log in”'},{s:'home'}]},
+{id:'login',ph:1,pilot:1,n:'Log in for the first time',w:'ITS number, one-time code, and in. No password.',st:[
+ {s:'login',h:act_('sendcode'),say:'Tap “Send my code”'},{s:'code',h:act_('login'),say:'Tap “Log in”'},{s:'home'}]},
 {id:'stuck',ph:1,pilot:1,n:'Get help logging in',w:'An old phone number, or an ITS number without access.',st:[
- {s:'login',h:go_('help'),say:'Tap “My phone number has changed”'},{s:'help',h:go_('login'),say:'Tap “Back to log in”'},{s:'login',c:'Enter a number without access',d:s=>s.its='00000000',h:act_('sendcode'),say:'Tap “Text me a code”'},{s:'noaccess'}]},
+ {s:'login',h:go_('help'),say:'Tap “My phone number has changed”'},{s:'help',h:go_('login'),say:'Tap “Back to log in”'},{s:'login',c:'Enter a number without access',d:s=>s.its='00000000',h:act_('sendcode'),say:'Tap “Send my code”'},{s:'noaccess'}]},
 {id:'niyaz',ph:1,pilot:1,n:'Find Niyaz and RSVP',w:'See the week, check the menu, answer for the household.',st:[
  {s:'home',h:'.tabbar '+go_('calendar'),say:'Tap Calendar'},{s:'calendar',h:act_('open:c'),say:'Tap Wednesday’s Niyaz'},{s:'event',h:act_('rsvp'),say:'Tap RSVP'},{s:'rsvp',h:act_('saversvp'),say:'Set the number, then save'},{s:'saved',d:s=>s.rsvp.c={n:3},h:go_('myrsvps'),say:'Tap “See my RSVPs”'},{s:'myrsvps'}]},
 {id:'change',ph:1,pilot:1,n:'Change an RSVP',w:'Plans change. The new answer replaces the old one.',st:[

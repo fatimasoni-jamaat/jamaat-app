@@ -4,6 +4,8 @@ Mobile app for Anjuman-e-Saifee Chicago. The repo currently holds a low-fi proto
 
 ## Open the prototype
 
+Live: https://fatimasoni-jamaat.github.io/jamaat-app/ (public, updates a minute or two after each push to `main`)
+
 Open `prototype/index.html` in any browser. It is one file with no build step and works offline.
 
 - **Click through**: pick a journey and tap the outlined control, or explore freely. Notes beside the phone list the requirements, open questions and assumptions for each screen.

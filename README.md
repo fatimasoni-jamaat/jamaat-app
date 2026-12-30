@@ -10,6 +10,7 @@ Open `prototype/index.html` in any browser. There is no build step. It uses the 
 
 - **Click through**: pick a journey and tap the outlined control, or explore freely. Notes beside the phone list the requirements, open questions and assumptions for each screen.
 - **Flow map**: every journey, screen by screen. Add `#map` to the address to open it directly.
+- **Questions**: every open question for the team, by phase, with who can answer and the screens it affects. Add `#questions` to the address to open it directly. The list lives in `Q` in `prototype/index.html`, so add new ones there.
 - **Phase one / two / three**: shows the app as it would look at that phase.
 
 To demo login problems, use ITS number `00000000` (no access) or code `000000` (wrong code).
@@ -44,7 +45,8 @@ All names, events, menus, businesses and numbers are invented. Nothing connects 
 - Login codes go out by WhatsApp, text and email, as on the ITS site. Requirement 1.1 mentions only the phone number.
 - One RSVP per household, with a headcount.
 - Household details are view-only in phase one and editable in phase two. The document's summary and requirement 2.4 disagree on the phase.
-- Key contacts sit under Me from phase one, marked as optional. The team still needs to decide when they come in: the document mentions them only as the minimum if the phase two directory is delayed (2.3), and asks whether to move them up.
+- The header shows the member's ITS photo and first name. The document does not mention photos, so the team needs to confirm that the app can show them and where they come from.
+- Key contacts sit under the member's profile from phase one, marked as optional. The team still needs to decide when they come in: the document mentions them only as the minimum if the phase two directory is delayed (2.3), and asks whether to move them up.
 - The calendar opens on the week, as requirement 1.12 describes. A Month option is added as a question for the team, because the document does not mention one.
 - Phases two and three add a single Services tab, so existing tabs never move.
 - Address changes are approved in Rock before they are saved.

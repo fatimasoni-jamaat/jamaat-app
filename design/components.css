@@ -128,6 +128,12 @@ button.notice:active { background: var(--color-soft-pressed); }
 .top:not(.sub) .line h2 { min-width: min-content; }
 .top .line { display: flex; flex-wrap: wrap; align-items: center; min-height: var(--height-control); gap: var(--space-half); }
 .top .line h2 { flex: 1; min-width: 0; text-box: trim-both cap alphabetic; }
+/* Photo, with the person icon when there is none. The profile button puts the first name under it */
+.avatar { display: grid; place-items: center; flex: none; width: var(--size-avatar); height: var(--size-avatar); border: var(--line) solid var(--color-text-quiet); border-radius: 50%; background: var(--color-page); overflow: hidden; }
+.profile { display: grid; justify-items: center; gap: var(--space-1); flex: none; max-width: 100%; min-width: var(--height-control); min-height: var(--height-control); padding: 0; border: 0; border-radius: var(--corner-small); background: none; font-size: var(--text-caption); }
+.profile:active { background: var(--color-soft); }
+.top .who { display: grid; gap: var(--space-1); flex: 1; min-width: min(100%, 6em); margin-left: var(--space-half); }
+.top .line + .caption { margin-top: var(--space-half); }
 .top.over { flex: none; padding-top: var(--space-half); margin-bottom: 0; z-index: 1; }
 
 /* Icon button, with an optional visible name */
@@ -202,7 +208,7 @@ button.row .end, button.row .icon { color: var(--color-action); }
 
 /* High contrast mode drops backgrounds, so edges and selected states need lines and system colours */
 @media (forced-colors: active) {
-  .app button:not(.event, .icon-btn), .chip, .date, .card, .notice { border: var(--line) solid; }
+  .app button:not(.event, .icon-btn, .profile), .chip, .date, .card, .notice { border: var(--line) solid; }
   .app [aria-pressed=true], .app .nav [aria-current=page], .date.main { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .app :disabled { color: GrayText; }
   .check input { appearance: auto; -webkit-appearance: auto; }

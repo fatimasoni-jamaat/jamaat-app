@@ -5,8 +5,8 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
-<link rel="stylesheet" href="../design/tokens.css?v=c09184bb">
-<link rel="stylesheet" href="../design/components.css?v=ad29863e">
+<link rel="stylesheet" href="../design/tokens.css?v=ebeb1c10">
+<link rel="stylesheet" href="../design/components.css?v=c673d56a">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -89,6 +89,11 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .map>p{max-width:68ch}
 .map section>h2{font-size:26px;font-weight:600;margin:40px 0 2px;padding-top:14px;border-top:2px solid var(--w-ink)}
 .map section>h3{font-size:18px;margin:28px 0 2px}
+.ask{list-style:none;padding:0;max-width:760px}
+.ask li{padding:16px 0;border-bottom:1px solid var(--w-line)}
+.ask b{display:block;font-size:18px;font-weight:600;line-height:1.35}
+.ask p{color:var(--w-soft);margin:4px 0 0}
+.ask div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .map .lead{color:var(--w-soft);max-width:70ch}
 .flow{display:flex;flex-wrap:wrap;gap:22px 0;margin-top:12px;padding:0;list-style:none}
 .flow li{display:flex}
@@ -112,7 +117,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 <a class="skip" href="#phone">Skip to the prototype</a>
 <header class="head">
   <h1>Jamaat app: low-fi prototype</h1>
-  <div class="seg" role="group" aria-label="View"><button data-view="click">Click through</button><button data-view="map">Flow map</button></div>
+  <div class="seg" role="group" aria-label="View"><button data-view="click">Click through</button><button data-view="map">Flow map</button><button data-view="ask">Questions</button></div>
   <div class="seg" id="phases" role="group" aria-label="Show the app as of"><button data-phase="1">Phase one</button><button data-phase="2">Phase two</button><button data-phase="3">Phase three</button></div>
   <button class="plain" id="restart">Restart</button>
 </header>
@@ -123,6 +128,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
   <aside class="notes" id="notes" aria-label="Requirements behind this screen"></aside>
 </main>
 <main id="map" class="map" hidden></main>
+<main id="ask" class="map" hidden></main>
 <p class="sr-only" id="say" role="status"></p>
 
 <script>
@@ -163,18 +169,26 @@ const REQ={
 '3.6':['Groups publish content people act on.','For example, a Toloba sports schedule.'],
 '3.7':['The team gets read receipts, response counts and feature use.']
 };
+/* every open question, once: [question, phase it holds up, who can answer, where it came from]. Screens list them by name, and the Questions page shows them all */
 const Q={
- rsvp:'Which events take RSVPs at launch, and is the answer per person or per household?',
- cutoff:'What is the cutoff for changing an RSVP?',
- flag:'Who sets the access flag for visitors, and when does it end?',
- comms:'Is the communications app separate or built into this one, and when will it be ready?',
- contacts:'Should key contacts and resource links move up to phase one?',
- fmb:'Will FMB provide an API, or is a new app needed?',
- hh:'Which household changes save directly, and which need approval?',
- biz:'Who curates business listings if they arrive automatically?',
- req:'Does the request portal connect to the Umoor apps?',
- month:'Should the calendar also have a month view, and in which phase? The document only describes a week.',
- priv:'Which directory fields are visible, how do members opt out, and what are the rules for children?'
+ pilot:['Does the small Ramzan pilot go ahead, with login, the calendar and Niyaz RSVPs?',1,'The team, in early January','Document, page 10'],
+ rsvp:['Which events take RSVPs at launch, and is the answer per person or per household?',1,'Event organizers','Document, page 10'],
+ cutoff:['What is the cutoff for changing an RSVP?',1,'Event organizers','Document, page 6'],
+ flag:['Who sets the access flag for visitors, and when does it end?',1,'Rock administrators','Document, page 10'],
+ comms:['Is the communications app separate or built into this one, and when will it be ready?',1,'The team','Document, page 11'],
+ contacts:['Should key contacts and resource links move up to phase one?',1,'The team','Document, page 11'],
+ keeper:['Who keeps the key contacts list up to date?',1,'The team','Design'],
+ helper:['Who answers members who are stuck at login?',1,'The team','Design'],
+ photo:['Can the app show the ITS photo, where would it come from, and can members hide it?',1,'Rock administrators','Design'],
+ month:['Do members need a month view, or is the week enough for the first release? The document only describes a week.',1,'The team','Design'],
+ misri:['Should the calendar show Misri dates too?',1,'The team','Design'],
+ hhphase:['Do household details come in phase one or phase two? The summary on page 3 and requirement 2.4 disagree.',1,'The team','Design'],
+ fmb:['Will FMB provide an API, or is a new app needed?',2,'FMB team','Document, page 11'],
+ dirphase:['Is the member directory agreed for phase two? Page 3 says it is set, but requirement 2.3 is marked proposed.',2,'The team','Design'],
+ priv:['Which directory fields are visible, how do members opt out, and what are the rules for children?',2,'The team','Document, page 10'],
+ hh:['Which household changes save directly, and which need approval?',2,'Rock administrators','Document, page 11'],
+ biz:['Who curates business listings if they arrive automatically?',2,'The team','Document, page 11'],
+ req:['Does the request portal connect to the Umoor apps?',3,'Each Umoor team','Document, page 11']
 };
 
 /* ================= sample data: everything here is invented ================= */
@@ -189,6 +203,8 @@ const EV={
  i:{d:19,w:'Fri',t:'7:00 PM',n:'Relay',miq:1},
  j:{d:21,w:'Sun',t:'9:00 PM',n:'Toloba basketball'}
 };
+/* the signed-in member's first name, shown in the greeting, the header and the profile */
+const NAME='Member';
 /* placeholders on purpose: this site is public, so no names that could match a real member */
 const PEOPLE=[1,2,3,4,5,6,7].map(n=>['Member '+n,'Member']);
 const CONTACTS=[['Book an event or hall','Events coordinator'],['Lost and found','Front office'],['FMB meals','FMB team'],['Madresa','Madresa office'],['Update my ITS phone number','Jamaat office']];
@@ -214,6 +230,8 @@ const x=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"
 /* Icons: Phosphor, MIT licence, phosphoricons.com. Names ending in F are the filled versions. */
 const I={"phone": "M222.37,158.46l-47.11-21.11-.13-.06a16,16,0,0,0-15.17,1.4,8.12,8.12,0,0,0-.75.56L134.87,160c-15.42-7.49-31.34-23.29-38.83-38.51l20.78-24.71c.2-.25.39-.5.57-.77a16,16,0,0,0,1.32-15.06l0-.12L97.54,33.64a16,16,0,0,0-16.62-9.52A56.26,56.26,0,0,0,32,80c0,79.4,64.6,144,144,144a56.26,56.26,0,0,0,55.88-48.92A16,16,0,0,0,222.37,158.46ZM176,208A128.14,128.14,0,0,1,48,80,40.2,40.2,0,0,1,82.87,40a.61.61,0,0,0,0,.12l21,47L83.2,111.86a6.13,6.13,0,0,0-.57.77,16,16,0,0,0-1,15.7c9.06,18.53,27.73,37.06,46.46,46.11a16,16,0,0,0,15.75-1.14,8.44,8.44,0,0,0,.74-.56L168.89,152l47,21.05h0s.08,0,.11,0A40.21,40.21,0,0,1,176,208Z", "globe": "M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z", "pin": "M128,64a40,40,0,1,0,40,40A40,40,0,0,0,128,64Zm0,64a24,24,0,1,1,24-24A24,24,0,0,1,128,128Zm0-112a88.1,88.1,0,0,0-88,88c0,31.4,14.51,64.68,42,96.25a254.19,254.19,0,0,0,41.45,38.3,8,8,0,0,0,9.18,0A254.19,254.19,0,0,0,174,200.25c27.45-31.57,42-64.85,42-96.25A88.1,88.1,0,0,0,128,16Zm0,206c-16.53-13-72-60.75-72-118a72,72,0,0,1,144,0C200,161.23,144.53,209,128,222Z", "bell": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z", "bellF": "M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216Z", "cal": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z", "calF": "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32Zm0,48H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z", "em": "M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z", "grid": "M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z", "gridF": "M120,56v48a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V56A16,16,0,0,1,56,40h48A16,16,0,0,1,120,56Zm80-16H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm-96,96H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm96,0H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Z", "home": "M219.31,108.68l-80-80a16,16,0,0,0-22.62,0l-80,80A15.87,15.87,0,0,0,32,120v96a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V160h32v56a8,8,0,0,0,8,8h64a8,8,0,0,0,8-8V120A15.87,15.87,0,0,0,219.31,108.68ZM208,208H160V152a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8v56H48V120l80-80,80,80Z", "homeF": "M224,120v96a8,8,0,0,1-8,8H160a8,8,0,0,1-8-8V164a4,4,0,0,0-4-4H108a4,4,0,0,0-4,4v52a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V120a16,16,0,0,1,4.69-11.31l80-80a16,16,0,0,1,22.62,0l80,80A16,16,0,0,1,224,120Z", "l": "M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z", "me": "M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z", "r": "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z", "sms": "M140,128a12,12,0,1,1-12-12A12,12,0,0,1,140,128ZM84,116a12,12,0,1,0,12,12A12,12,0,0,0,84,116Zm88,0a12,12,0,1,0,12,12A12,12,0,0,0,172,116Zm60,12A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-16,0A88,88,0,1,0,51.81,172.06a8,8,0,0,1,.66,6.54L40,216,77.4,203.53a7.85,7.85,0,0,1,2.53-.42,8,8,0,0,1,4,1.08A88,88,0,0,0,216,128Z", "wa": "M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74,23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,0,0,36.18,176.88L24.83,210.93a16,16,0,0,0,20.24,20.24l34.05-11.35A104,104,0,1,0,128,24Zm0,192a87.87,87.87,0,0,1-44.06-11.81,8,8,0,0,0-6.54-.67L40,216,52.47,178.6a8,8,0,0,0-.66-6.54A88,88,0,1,1,128,216Z"};
 const ic=k=>`<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d="${I[k]}"/></svg>`;
+/* stands in for the ITS photo */
+const avatar=`<span class="avatar">${ic('me')}</span>`;
 const mid=t=>`<span class="label">${t}</span>`; // centres text on its letters
 const kind=c=>c.includes('go')?c:'quiet '+c;
 const go=(l,s,c='')=>`<button class="btn ${kind(c)}" data-go="${s}">${mid(l)}</button>`;
@@ -272,14 +290,14 @@ login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here.
 code:{t:'Enter your code',bare:1,up:'login',r:['1.1','1.4','1.5'],a:'Any 6 digits work except 000000, which shows the wrong-code message. Three attempts and a 10-minute expiry are our suggestion.',
  b:()=>`<h3 class="big">Enter the code we sent you</h3><p class="quiet-text">${sentTo()} The code works for 10 minutes.</p>${err()}${inp('6-digit code','code','','inputmode="numeric" maxlength="6" autocomplete="one-time-code"','code')}<p class="quiet-text">You will stay logged in on this phone until you log out.</p>`,
  f:()=>act('Log in','login','go',S.tries>2?'disabled':'')+`<button class="link" data-go="help">I did not get a code</button>`},
-help:{t:'Login help',bare:1,up:'login',r:['1.2','1.6'],q:['contacts'],a:'The contact is a placeholder. The team needs to name who handles this.',
+help:{t:'Login help',bare:1,up:'login',r:['1.2','1.6'],q:['helper'],a:'The contact is a placeholder. The team needs to name who handles this.',
  b:()=>`<h3 class="big">Get back in</h3><h3 class="heading">Your phone number has changed</h3><p>WhatsApp and text codes go to the number in ITS. Update it there, then come back and log in. If ITS has your email, you can get the code by email instead.</p><h3 class="heading">You share a phone with family</h3><p>Ask whoever has the phone to read you the code.</p><h3 class="heading">Still stuck?</h3>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
  f:()=>go('Back to log in','login')},
 noaccess:{t:'No access yet',bare:1,up:'login',r:['1.3','1.2'],q:['flag'],a:'The screen gives a next step but says nothing about the Jamaat or the member record.',
  b:()=>`<h3 class="big">This ITS number does not have access yet</h3><p>If you are visiting or have just moved to Chicago, the Jamaat office can turn on access for you.</p>${rows([row('Jamaat office','Contact name to be confirmed','Call or message')])}`,
  f:()=>go('Try another ITS number','login')},
 
-home:{t:'Salaam, Member',sub:'Monday, February 8',tab:'home',r:['1.7','1.9'],a:'Order is one pinned notice, the next thing that needs an answer, then the two weeks ahead. Later phases add to this screen without rearranging it.',
+home:{t:`Salaam, ${NAME}`,sub:'Monday, February 8',tab:'home',r:['1.7','1.9'],q:()=>S.phase===1?['pilot']:0,a:'Order is one pinned notice, the next thing that needs an answer, then the two weeks ahead. Later phases add to this screen without rearranging it.',
  b:()=>{const need=['c','g','h'].find(i=>!S.rsvp[i]),e=need&&EV[need],pin=S.notices.find(n=>n.pin);
  return `${pin?`<button class="notice" data-act="notice:${pin.id}"><b>${x(pin.t)}</b><span class="caption">${pin.pin}</span></button>`:''}
  ${e?`<div class="card lace"><p class="caption">Waiting for your answer</p><h3>${e.n}</h3><p>${date(e)}, ${e.t}</p>${act('See menu and RSVP','open:'+need,'go')}</div>`:''}
@@ -293,7 +311,7 @@ notices:{t:'Notices',tab:'notices',r:['1.8','1.9','1.10'],a:'Older notices stay 
 notice:{t:'Notice',tab:'notices',up:'notices',r:['1.9','1.11'],
  b:()=>{const n=S.notices.find(n=>n.id===S.nid);return `<p class="quiet-text">${n.ty}, ${n.when}</p><h3 class="big">${x(n.t)}</h3>${n.pin?`<p class="quiet-text">${n.pin}</p>`:''}<p>${x(n.b)}</p>${n.id==='relay'?`<div class="img"><span>Parking map</span></div>${go('See it in the calendar','event-i')}`:''}${n.id==='craft'?act('Open the event','open:g'):''}`}},
 
-calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['month'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. A solid date tile means Miqaat, and the word sits beside the time so nobody has to rely on shade.',
+calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['month','misri'],a:'Miqaats sit first in each day even when something else starts earlier, as on Thursday. A solid date tile means Miqaat, and the word sits beside the time so nobody has to rely on shade.',
  b:()=>`<div class="sizes" role="group" aria-label="View">${choice('Week','view=week',S.view==='week')}${choice('Month','view=month',S.view==='month')}</div>
  <div class="choices" role="group" aria-label="Show">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
  ${S.view==='month'?monthView():weekView()}`},
@@ -311,10 +329,10 @@ myrsvps:{t:'My RSVPs',tab:'calendar',up:'calendar',r:['1.14','1.15'],
  b:()=>`<p class="quiet-text">Your household’s answers.</p>${evs(Object.keys(S.rsvp).map(evRow))}`},
 count:{t:'RSVP count',tab:'home',up:'me',r:['1.16'],q:['rsvp'],a:'Only organizers see this. It shows totals, not names, until the team agrees otherwise.',
  b:()=>{const r=S.rsvp.c,n=r?(r.p?r.p[1]:r.n):0;return `<h3 class="big">Iftar and Niyaz</h3><p>Wed, Feb 10, 5:00 PM</p><div class="card"><p class="caption">People coming</p><h3>${212+n}</h3></div>${rows([row('Households answered','','58'),row('Not going','','9'),row('Last updated','','Just now')])}`}},
-contacts:{t:'Key contacts',tab:'home',up:'me',r:['2.3'],q:()=>S.phase===1?['contacts']:0,a:'Optional in phase one, until the team decides. The document only mentions key contacts as the minimum if the phase two directory is delayed. They sit under Me so they do not need the Services tab, and they stay here in later phases.',
+contacts:{t:'Key contacts',tab:'home',up:'me',r:['2.3'],q:()=>S.phase===1?['contacts','keeper']:['keeper'],a:'Optional in phase one, until the team decides. The document only mentions key contacts as the minimum if the phase two directory is delayed. They sit under the member’s profile so they do not need the Services tab, and they stay here in later phases.',
  b:()=>`${optional()}<p class="quiet-text">Whom to ask about what.</p>${rows(CONTACTS.map(c=>reach(c[0],c[1],callMsg('the '+c[1]))))}`},
-me:{t:'Me',tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16','2.3']:['2.4','2.5','1.4','2.3'],q:()=>S.phase===1?['contacts']:0,a:'The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
- b:()=>`<h3 class="big">Your name</h3><p class="quiet-text">ITS ending in 0001</p>${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[]),row('Key contacts','Whom to ask about what','','data-go="contacts"')])}${optional()}<h3 class="heading">Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
+me:{t:NAME,sub:'ITS ending in 0001',photo:1,tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16','2.3']:['2.4','2.5','1.4','2.3'],q:()=>S.phase===1?['photo','hhphase','contacts']:['photo'],a:'The photo is meant to be the one ITS already has, so members do not upload another. Anyone without a photo sees the person icon. The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
+ b:()=>`${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[]),row('Key contacts','Whom to ask about what','','data-go="contacts"')])}${optional()}<h3 class="heading">Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
  f:()=>act('Log out','logout')},
 
 services:{t:'Services',tab:'services',r:()=>S.phase===2?['2.1','2.3','2.6','2.8']:['3.1','3.3','3.6'],a:'One new tab holds everything phases two and three add, so the tabs members already know never move.',
@@ -324,9 +342,9 @@ fmb:{t:'FMB meals',tab:'services',up:'services',r:['2.1','2.2'],q:['fmb'],a:'Siz
 fmbday:{t:'Change meal',tab:'services',up:'fmb',r:['2.1'],q:['fmb'],
  b:()=>`<h3 class="big">${{Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday'}[S.fday]}</h3>${FMB[S.fday].map((m,i)=>{const v=(Array.isArray(S.fmb[S.fday])?S.fmb[S.fday]:[])[i]||'Medium';return `<div class="stack"><p class="strong-text">${m}</p><div class="sizes" role="group" aria-label="${m} size">${['None','Small','Medium','Large'].map(z=>`<button data-act="size:${i}:${z}" aria-pressed="${z===v}">${mid(z)}</button>`).join('')}</div></div>`}).join('')}`,
  f:()=>act('Save meal','savemeal','go')+act('Cancel this day’s meal','cancelmeal')},
-directory:{t:'Directory',tab:'services',up:'services',r:['2.3'],q:['priv'],a:'Key contacts are their own screen under Me, so they can ship before the full directory. This screen links to them.',
+directory:{t:'Directory',tab:'services',up:'services',r:['2.3'],q:['dirphase','priv'],a:'Key contacts are their own screen under the member’s profile, so they can ship before the full directory. This screen links to them.',
  b:()=>{const q=S.dq.toLowerCase(),l=PEOPLE.map((p,i)=>[p,i]).filter(([p])=>p[0].toLowerCase().includes(q));return `${inp('Search by name','dq','','type="search"')+(l.length?rows(l.map(([p,i])=>row(p[0],'','',`data-act="person:${i}"`))):'<p>No one matches that name. Check the spelling.</p>')}<h3 class="heading">Not sure whom to ask?</h3>${rows([row('Key contacts','Whom to ask about what','','data-go="contacts"')])}`}},
-person:{t:'Member',tab:'services',up:'directory',r:['2.3'],q:['priv'],a:'Shows only what the member has chosen to share.',
+person:{t:'Member details',tab:'services',up:'directory',r:['2.3'],q:['priv'],a:'Shows only what the member has chosen to share.',
  b:()=>`<div class="img logo"><span>Photo</span></div><h3 class="big">${PEOPLE[S.person][0]}</h3>${rows([reach('Phone','Shared by this member',callMsg(PEOPLE[S.person][0])),reach('Email','Shared by this member',[['em','Email','starts an email to '+PEOPLE[S.person][0]]]),row('Address','Not shared')])}`},
 household:{t:'My household',tab:'home',up:'me',r:['2.4'],q:['hh'],
  b:()=>`${S.pend?`<div class="notice"><b>Address change sent</b><p>${x(S.pend)}</p><p class="quiet-text">The office is checking it. Your old address stays until then.</p></div>`:''}<h3 class="heading">People</h3>${rows([row('Your name','You'),row('Family member 1','Adult'),row('Family member 2','Child'),row('Family member 3','Child')])}<h3 class="heading">Home</h3>${rows([row('Address',x(S.addr),S.phase>1?'Change':'',S.phase>1?'data-go="hhedit"':'')])}`,
@@ -426,9 +444,9 @@ const F=[
 {id:'read',ph:1,n:'Read and find a notice',w:'Pinned first, filter by type, search older ones.',st:[
  {s:'home',h:act_('notice:relay'),say:'Tap the pinned notice'},{s:'notice',h:'.tabbar '+go_('notices'),say:'Tap Notices'},{s:'notices',h:'[data-bind=q]',say:'Search for “parking”'},{s:'notices',c:'Search results include old notices',d:s=>s.q='parking',h:act_('notice:park2'),say:'Tap the older notice'},{s:'notice',d:s=>s.nid='park2'}]},
 {id:'organize',ph:1,n:'Check the RSVP count',w:'For an organizer. Proposed, not yet agreed.',st:[
- {s:'home',h:go_('me'),say:'Tap the person icon'},{s:'me',h:go_('count'),say:'Tap “See count”'},{s:'count'}]},
-{id:'contact',ph:1,n:'Find whom to ask',w:'Key contacts under Me. Optional in phase one: the team has not decided when this comes in.',st:[
- {s:'home',h:go_('me'),say:'Tap the person icon'},{s:'me',h:go_('contacts'),say:'Tap Key contacts'},{s:'contacts'}]},
+ {s:'home',h:go_('me'),say:'Tap your photo'},{s:'me',h:go_('count'),say:'Tap “See count”'},{s:'count'}]},
+{id:'contact',ph:1,n:'Find whom to ask',w:'Key contacts, under your profile. Optional in phase one: the team has not decided when this comes in.',st:[
+ {s:'home',h:go_('me'),say:'Tap your photo'},{s:'me',h:go_('contacts'),say:'Tap Key contacts'},{s:'contacts'}]},
 {id:'comms',ph:1,par:1,n:'Send a notice',w:'For senders and approvers, in the communications app. This runs alongside all three phases.',st:[
  {s:'compose',h:go_('review'),say:'Tap “Send for approval”'},{s:'review',h:'[data-set="slot=8:30 PM"]',say:'Pick a clear time and approve'},{s:'sched',d:s=>s.slot='8:30 PM',h:act_('publish'),say:'The send time arrives'},{s:'notice',c:'The member sees it',d:s=>{s.sent=1;s.notices.unshift({id:'new',t:s.msg.t,b:s.msg.b,ty:s.msg.ty,when:'Just now',pin:'Pinned until Wed, Feb 10'});s.nid='new'}}]},
 {id:'fmb',ph:2,n:'Change FMB meals',w:'Choose a size for each dish, or cancel the day.',st:[
@@ -467,7 +485,7 @@ function screen(id){
  const s=SC[id],tabs=[['home','Home','home'],['calendar','Calendar','cal'],['notices','Notices','bell']];if(S.phase>1)tabs.push(['services','Services','grid']);
  const root=tabs.some(t=>t[0]===id),f=(S.did?`<p class="team-note">In the real app, this ${S.did}.</p>`:'')+(s.f?s.f():'');
  const back=!root&&(s.up||hist.length)?`<button class="icon-btn back" data-back aria-label="Back" title="Back">${ic('l')}</button>`:'';
- return `<div class="top lace over ${root?'':'sub'}"><div class="status"><i></i></div><div class="line">${back}<h2 tabindex="-1">${s.t}</h2>${root?`<button class="icon-btn" data-go="me">${ic('me')}${mid('Me')}</button>`:''}</div>${s.sub?`<p class="caption">${s.sub}</p>`:''}</div><div class="scr screen stack" tabindex="-1">${s.b()}</div>${f?`<div class="actions">${f}</div>`:''}${s.bare?'':`<nav class="tabbar nav" aria-label="App">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${mid(t[1])}</button>`).join('')}</nav>`}`}
+ return `<div class="top lace over ${root?'':'sub'}"><div class="status"><i></i></div><div class="line">${back}${s.photo?`${avatar}<div class="who"><h2 tabindex="-1">${s.t}</h2><p class="caption">${s.sub}</p></div>`:`<h2 tabindex="-1">${s.t}</h2>`}${root?`<button class="profile" data-go="me" aria-label="${NAME}, your profile" title="Your profile">${avatar}${mid(NAME)}</button>`:''}</div>${s.sub&&!s.photo?`<p class="caption">${s.sub}</p>`:''}</div><div class="scr screen stack" tabindex="-1">${s.b()}</div>${f?`<div class="actions">${f}</div>`:''}${s.bare?'':`<nav class="tabbar nav" aria-label="App">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${mid(t[1])}</button>`).join('')}</nav>`}`}
 let shown='',told='';
 /* read out by screen readers; nothing appears on screen */
 const say=t=>{$('#say').textContent=t};
@@ -508,7 +526,7 @@ function side(change=''){
  document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.phase===S.phase));
  const s=SC[cur];const r=val(s.r)||[];
  const tag=t=>t?`<span class="tag ${t==='Decided'?'dec':'prop'}">${t}</span>`:'';
- $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${val(s.q)?`<h3>Still to settle</h3><ul>${val(s.q).map(k=>`<li>${Q[k]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Black and white on purpose, so we can focus on the flow. Blue is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
+ $('#notes').innerHTML=`<h2>${flow?flow.n:s.t}</h2><p>${flow?flow.w:'Requirements behind the screen you are looking at.'}</p><h3>What this screen covers</h3><ul>${r.map(k=>`<li><b>${k==='C'?'Parallel track':k}</b>${tag(REQ[k][2])} ${REQ[k][0]}${REQ[k][1]?`<span class="done">${REQ[k][1]}</span>`:''}</li>`).join('')}</ul>${val(s.q)?`<h3>Still to settle</h3><ul>${val(s.q).map(k=>`<li>${Q[k][0]}</li>`).join('')}</ul>`:''}${s.a?`<h3>What we assumed</h3><p>${s.a}</p>`:''}<h3>About this prototype</h3><p>All people, dates, menus and numbers are samples. Black and white on purpose, so we can focus on the flow. Blue is a note about the design, not part of the app. iPhone and Android are identical, so there is one set of screens (1.17).</p>`;
  if(k){const e=$(k);(e&&!e.disabled?e:$('[data-step]:not(:disabled)')||$('#restart')).focus({preventScroll:true})}
  const guide=flow?`Step ${step+1} of ${flow.st.length}. ${last?'End of this journey':st.say}`:'';
  const both=[change,guide!==told?guide:''].filter(Boolean).join('. ');told=guide;if(both)say(both);
@@ -528,11 +546,18 @@ function drawMap(){
  const one=f=>`<h3>${f.n}${f.pilot?' <span class="tag prop">Proposed Sherullah pilot</span>':''}</h3><p class="lead">${f.w}</p><ol class="flow">${f.st.map((t,i)=>{S=stateAt(f,i);const c=t.c||(t.s==='home'?'Home':SC[t.s].t);return `<li><div class="thumb"><div class="shot" inert aria-hidden="true"><div class="phone app">${screen(t.s)}</div></div><button data-jump="${f.id}:${i}" aria-label="Open step ${i+1}, ${x(c)}, in the prototype"></button><div class="cap"><b>${i+1}. ${c}</b><span>${(val(SC[t.s].r)||[]).map(k=>k==='C'?'Parallel track':k).join(', ')}</span></div></div>${i<f.st.length-1?`<div class="arrow"><svg viewBox="0 0 84 12" aria-hidden="true"><path d="M0 6h82M76 1l6 5-6 5"/></svg>${t.say}</div>`:''}</li>`}).join('')}</ol>`;
  $('#map').innerHTML=`<p>Every journey, screen by screen. Choose a screen to open it in the prototype. The numbers under each screen are requirement IDs from the phased requirements document.</p>`+[1,2,3].map(p=>`<section><h2>${PH[p][0]}: ${PH[p][1].toLowerCase()}</h2>${F.filter(f=>f.ph===p&&!f.par).map(one).join('')}</section>`).join('')+`<section><h2>Alongside every phase: communications process</h2>${F.filter(f=>f.par).map(one).join('')}</section>`;
  [S,hist]=keep}
-function view(v){$('#click').hidden=v!=='click';$('#map').hidden=v!=='map';$('#phases').hidden=v!=='click';$('#restart').hidden=v!=='click';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));if(v==='map'){if(!$('#map').innerHTML)drawMap();document.title='Flow map, Jamaat app low-fi prototype'}scrollTo(0,0)}
+/* the first two screens that raise a question, and the phase to open each in */
+function drawAsk(){
+ const keep=S,on=k=>{const a=[];for(const p of [1,2,3]){S={...base(),phase:p};for(const id in SC)if((val(SC[id].q)||[]).includes(k)&&!a.some(e=>e[0]===id)&&p>=Q[k][1])a.push([id,p])}return a.slice(0,2)};
+ const n=Object.values(Q),mine=n.filter(q=>q[3]==='Design').length;
+ $('#ask').innerHTML=`<p>All ${n.length} open questions in one place. ${n.length-mine} come from the phased requirements document and ${mine} came up while designing the screens. “Holds up” is the phase that needs the answer.</p>`+[1,2,3].map(p=>`<section><h2>Holds up ${PH[p][0].toLowerCase()}</h2><ul class="ask" role="list">${Object.keys(Q).filter(k=>Q[k][1]===p).map(k=>`<li><b>${Q[k][0]}</b><p>Who can answer: ${Q[k][2]}. From: ${Q[k][3]==='Design'?'designing the screens':Q[k][3].toLowerCase()}.</p><div>${on(k).map(([id,ph])=>`<button class="plain" data-see="${id}:${ph}">See ${id==='home'?'Home':id==='me'?'Profile':SC[id].t}</button>`).join('')}</div></li>`).join('')}</ul></section>`).join('');
+ S=keep}
+function view(v){$('#click').hidden=v!=='click';$('#map').hidden=v!=='map';$('#ask').hidden=v!=='ask';$('#phases').hidden=v!=='click';$('#restart').hidden=v!=='click';document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v));if(v==='map'){if(!$('#map').innerHTML)drawMap();document.title='Flow map, Jamaat app low-fi prototype'}if(v==='ask'){drawAsk();document.title='Questions, Jamaat app low-fi prototype'}scrollTo(0,0)}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.view){view(d.view);return d.view==='click'?draw():undefined}
+ if(d.see){const[k,p]=d.see.split(':');view('click');flow=null;S=seed();S.phase=+p;cur=k;hist=[];shown='';return draw(true)}
  if(d.phase)return free(+d.phase);
  if(b.id==='restart')return flow?start(flow):free(S.phase);
  if(d.flow)return start(F.find(f=>f.id===d.flow));
@@ -549,6 +574,7 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset.tick)put(t.
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('#phone input:not([type=search])')){const g=$('#phone .btn.go');if(g)g.click()}});
 start(F[0]);
 if(location.hash==='#map')view('map');
+if(location.hash==='#questions')view('ask');
 </script>
 </body>
 </html>

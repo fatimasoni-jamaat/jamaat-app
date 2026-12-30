@@ -47,6 +47,7 @@
   --height-chip: max(calc(var(--set-space) * 4), calc(var(--size-small) * 2));
   --size-date: max(calc(var(--set-space) * 6.5), calc(var(--size-small) + var(--size-1) + var(--space-3)));
   --size-icon: calc(var(--set-text) * 1.4);
+  --size-avatar: calc(var(--set-text) * 2.4);
   --line: 1px;
   --line-strong: 2px;
   --line-focus: 3px;

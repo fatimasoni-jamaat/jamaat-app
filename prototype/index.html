@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
 <link rel="stylesheet" href="../design/tokens.css?v=35e39f31">
-<link rel="stylesheet" href="../design/components.css?v=0e1999f4">
+<link rel="stylesheet" href="../design/components.css?v=27205171">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -178,6 +178,7 @@ const Q={
  pilot:['Does the small Ramzan pilot go ahead, with login, the calendar and Niyaz RSVPs?',1,'The team, in early January','Document, page 10'],
  rsvp:['Which events take RSVPs at launch, and is the answer per person or per household?',1,'Event organizers','Document, page 10'],
  place:['Should each event say where it takes place? The document does not mention locations.',1,'Event organizers','Design'],
+ plan:['Should events show a schedule? The document mentions only menus. If so, who adds it?',1,'Event organizers','Design'],
  menu:['Who adds the menu to an event, and where?',1,'Event organizers','Design'],
  order:['Does “Miqaats come first” mean first within each day, or at the top of the whole week?',1,'The team','Design'],
  cutoff:['What is the cutoff for changing an RSVP?',1,'Event organizers','Document, page 6'],
@@ -204,10 +205,10 @@ const Q={
 const EV={
  a:{d:8,w:'Mon',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,food:1,menu:['Dates and sherbet','Chicken biryani','Dal and rice','Kheer']},
  b:{d:9,w:'Tue',t:'8:30 PM',n:'Madresa parents’ evening'},
- c:{d:10,w:'Wed',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,food:1,menu:['Dates and sherbet','Kari chawal','Vegetable cutlets','Fruit cream']},
+ c:{d:10,w:'Wed',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,food:1,menu:['Dates and sherbet','Kari chawal','Vegetable cutlets','Fruit cream'],plan:[['5:00 PM','Iftar'],['5:20 PM','Namaz'],['5:45 PM','Niyaz'],['7:00 PM','Finish']]},
  e:{d:11,w:'Thu',t:'10:00 AM',n:'Seniors’ social'},
  f:{d:11,w:'Thu',t:'7:00 PM',n:'Miqaat majlis',miq:1},
- g:{d:13,w:'Sat',t:'11:00 AM',n:'Family craft morning',rsvp:1},
+ g:{d:13,w:'Sat',t:'11:00 AM',n:'Family craft morning',rsvp:1,plan:[['11:00 AM','Arrive and sign in'],['11:15 AM','Crafts by age group'],['12:15 PM','Show what you made'],['12:30 PM','Finish']]},
  h:{d:15,w:'Mon',t:'5:00 PM',n:'Iftar and Niyaz',miq:1,rsvp:1,food:1},
  i:{d:19,w:'Fri',t:'7:00 PM',n:'Relay',miq:1},
  j:{d:21,w:'Sun',t:'9:00 PM',n:'Toloba basketball'}
@@ -243,7 +244,7 @@ const ic=k=>`<svg class="icon" viewBox="0 0 256 256" aria-hidden="true"><path d=
 /* stands in for the ITS photo */
 const avatar=`<span class="avatar">${ic('me')}</span>`;
 const mid=t=>`<span class="label">${t}</span>`; // centres text on its letters
-const kind=c=>c.includes('go')?c:'quiet '+c;
+const kind=c=>c.includes('go')||c==='ghost'?c:'quiet '+c;
 const go=(l,s,c='')=>`<button class="btn ${kind(c)}" data-go="${s}">${mid(l)}</button>`;
 const act=(l,a,c='',d='')=>`<button class="btn ${kind(c)}" data-act="${a}" ${d}>${mid(l)}</button>`;
 const demo=(l,a)=>`<button class="demo" data-act="${a}">Demo control: ${l}</button>`;
@@ -347,10 +348,10 @@ calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['order','month','misr
  b:()=>`<div class="sizes" role="group" aria-label="View">${choice('Week','view=week',S.view==='week')}${choice('Month','view=month',S.view==='month')}</div>
  <div class="choices filters" role="group" aria-label="Show">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
  ${S.view==='month'?monthView():weekView()}`},
-event:{t:'Event',title:()=>EV[S.ev].n,tab:'calendar',up:'calendar',r:()=>S.phase===3?['1.13','3.4','1.14','1.15']:['1.13','1.14','1.15'],q:['place','menu','rsvp','cutoff'],a:'Everything happens here: read the menu, check the number, tap RSVP. The number starts on your answer, then the one you gave last time, then your household in Rock. One answer per household, up to 12. In phase three, Iftar and Niyaz get their own counts (3.4). Meals without a menu say so. Events without food, such as the craft morning, show no menu.',
- b:()=>{const e=EV[S.ev];return `<div class="event">${tile(e.d,e.miq)}<div class="words"><b>${dayTime(e.d,e.t)}</b>${e.miq?'<span class="caption">Miqaat</span>':''}</div></div>${e.menu||e.food?`<h3 class="heading">Menu</h3>${e.menu?list(e.menu,'dishes'):'<p class="quiet-text">The organizer has not added a menu yet.</p>'}`:''}${e.rsvp?counts(e):'<p class="quiet-text">You do not need to RSVP for this event.</p>'}`},
+event:{t:'Event',title:()=>EV[S.ev].n,tab:'calendar',up:'calendar',r:()=>S.phase===3?['1.13','3.4','1.14','1.15']:['1.13','1.14','1.15'],q:['plan','place','menu','rsvp','cutoff'],a:'The schedule is a mock-up on two events: Iftar and Niyaz on Wednesday has a schedule and a menu, and the craft morning has a schedule only. The times are invented. Events without a schedule look the same as before. Everything happens here: read the menu, check the number, tap RSVP. The number starts on your answer, then the one you gave last time, then your household in Rock. One answer per household, up to 12. A yes is what organizers need, so “We are not going” is a quiet text button: nobody has to tap it, but it lets a household cancel or clear the reminder on Home. In phase three, Iftar and Niyaz get their own counts (3.4). Meals without a menu say so. Events without food, such as the craft morning, show no menu.',
+ b:()=>{const e=EV[S.ev];return `<div class="event">${tile(e.d,e.miq)}<div class="words"><b>${dayTime(e.d,e.t)}</b>${e.miq?'<span class="caption">Miqaat</span>':''}</div></div>${e.plan?`<h3 class="heading">Schedule</h3>${list(e.plan.map(([t,w])=>`<span class="quiet-text">${t}</span> <span>${w}</span>`),'plan')}`:''}${e.menu||e.food?`<h3 class="heading">Menu</h3>${e.menu?list(e.menu,'dishes'):'<p class="quiet-text">The organizer has not added a menu yet.</p>'}`:''}${e.rsvp?counts(e):'<p class="quiet-text">You do not need to RSVP for this event.</p>'}`},
  f:()=>{const e=EV[S.ev];if(!e.rsvp)return'';const n=parts(e)?'':pick().n;
- return `${act(S.rsvp[S.ev]?`Update RSVP${n&&` to ${n}`}`:`RSVP${n&&` for ${n}`}`,'saversvp','go')}${act('We are not going','norsvp')}<p class="quiet-text">Answer or change by: cutoff to be agreed</p>`}},
+ return `<p class="caption">Answer or change by: cutoff to be agreed</p>${act(S.rsvp[S.ev]?`Update RSVP${n&&` to ${n}`}`:`RSVP${n&&` for ${n}`}`,'saversvp','go')}${act('We are not going','norsvp','ghost')}`}},
 myrsvps:{t:'My RSVPs',tab:'calendar',up:'calendar',r:['1.14','1.15'],
  b:()=>`<p class="quiet-text">Your household’s answers.</p>${evs(Object.keys(S.rsvp).map(evRow))}`},
 count:{t:'RSVP count',tab:'home',up:'me',r:['1.16'],q:['rsvp'],a:'Only organizers see this. It shows totals, not names, until the team agrees otherwise.',

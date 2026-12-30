@@ -25,6 +25,9 @@
 .btn:active, .btn.is-pressed { background: var(--color-action-pressed); }
 .app .btn.quiet { background: var(--color-soft); color: var(--color-action); }
 .app .btn.quiet:active, .app .btn.quiet.is-pressed { background: var(--color-soft-pressed); }
+/* Ghost: an optional answer nobody has to give. The underline shows it can be tapped */
+.app .btn.ghost { background: none; color: var(--color-action); font-weight: var(--weight-medium); text-decoration: underline; text-underline-offset: var(--space-half); }
+.app .btn.ghost:active, .app .btn.ghost.is-pressed { background: var(--color-soft); }
 .app .btn:disabled { background: var(--color-disabled); color: var(--color-on-disabled); }
 .btn .spin { width: var(--size-icon); height: var(--size-icon); border: var(--line-focus) solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
 @keyframes spin { to { rotate: 1turn; } }
@@ -142,7 +145,15 @@ button.notice:active { background: var(--color-soft-pressed); }
 .app .icon-btn:disabled { color: var(--color-on-disabled); opacity: .4; }
 
 /* A plain list to read, such as a menu. Not chips, which look like buttons */
-.dishes { display: grid; gap: var(--space-1); margin: 0; padding-left: var(--space-3); list-style: disc; }
+/* A date at the top of a screen needs no extra space around it */
+.screen > div.event { padding-block: 0; }
+
+/* Schedule: times line up on the left */
+.plan { display: grid; gap: var(--space-half); margin: 0; padding: 0; list-style: none; }
+.plan li { display: flex; flex-wrap: wrap; column-gap: var(--space-2); }
+.plan li > :first-child { min-width: 5em; font-variant-numeric: tabular-nums; }
+/* Menu: two across when the names fit */
+.dishes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr)); gap: var(--space-half) var(--space-3); margin: 0; padding-left: var(--space-3); list-style: disc; }
 /* Row actions, as links that open another app: an icon with its name under it, for rows that offer more than one action */
 .reach { display: flex; flex-wrap: wrap; margin-left: auto; gap: var(--space-1); }
 .reach a { display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-width: calc(var(--height-control) + var(--space-1)); min-height: calc(var(--height-control) + var(--space-1)); padding: var(--space-half) var(--space-1); border: 0; border-radius: var(--corner-small); background: var(--color-soft); color: var(--color-action); font-size: var(--text-caption); font-weight: var(--weight-medium); text-decoration: none; }

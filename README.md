@@ -1,0 +1,27 @@
+# Jamaat App
+
+Mobile app for Anjuman-e-Saifee Chicago. The repo currently holds a low-fi prototype for walking people through the user journeys. There is no app code yet.
+
+## Open the prototype
+
+Open `prototype/index.html` in any browser. It is one file with no build step and works offline.
+
+- **Click through**: pick a journey and tap the outlined control, or explore freely. Notes beside the phone list the requirements, open questions and assumptions for each screen.
+- **Flow map**: every journey, screen by screen. Add `#map` to the address to open it directly.
+- **Phase one / two / three**: shows the app as it would look at that phase.
+
+To demo login problems, use ITS number `00000000` (no access) or code `000000` (wrong code).
+
+## Source
+
+"Anjuman-E-Saifee Chicago Mobile Application: Phased requirements", 22 December 2026. Requirement IDs in the prototype match that document.
+
+All names, events, menus, businesses and numbers are invented. Nothing connects to ITS, Rock or any other system.
+
+## Assumptions to confirm
+
+- One RSVP per household, with a headcount.
+- Household details are view-only in phase one and editable in phase two. The document's summary and requirement 2.4 disagree on the phase.
+- Phases two and three add a single Services tab, so existing tabs never move.
+- Address changes are approved in Rock before they are saved.
+- Tiffin size names, business categories, help contacts, code expiry and attempt limits are placeholders.

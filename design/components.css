@@ -198,6 +198,28 @@ button.row .end, button.row .icon { color: var(--color-action); }
 .meter { height: var(--space-1); border-radius: var(--corner-chip); background: var(--color-tint); overflow: hidden; }
 .meter i { display: block; height: 100%; background: var(--color-action); }
 
+/* Filters: slimmer than answers, but each still takes a full-height tap. They share one row when they fit */
+.choices.filters button { flex: 0 1 auto; padding: 0 calc(var(--space-1) * 1.25); border: solid transparent; border-width: var(--space-half) 0; background-clip: padding-box; font-size: var(--text-caption); }
+
+/* Tag: what kind of notice this is. Not a button */
+.tagline { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-half) var(--space-1); padding-top: var(--space-half); }
+.kind { padding: 2px var(--space-1); border-radius: var(--space-half); background: var(--color-tint); color: var(--color-text); font-weight: var(--weight-medium); line-height: var(--leading-tight); }
+.kind.main { background: var(--color-action); color: var(--color-on-action); }
+.pinned { display: flex; align-items: center; gap: var(--space-half); }
+.pinned .icon { width: 1.2em; height: 1.2em; flex: none; }
+.pinned .count { margin-left: auto; }
+
+/* Split: one thing on the left, one on the right. They stack when text is large */
+.split { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--space-2); }
+.screen > .split { margin-block: calc(var(--space-1) * -1); }
+
+/* Swipe row: cards side by side. The next one shows at the edge so people know there is more. Never moves by itself */
+.swipe { display: flex; gap: var(--space-1); padding: var(--space-1) 0; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; list-style: none; }
+.screen > .swipe { margin: calc(var(--space-1) * -1) calc(var(--space-2) * -1); padding-inline: var(--space-2); scroll-padding: var(--space-2); }
+.swipe::-webkit-scrollbar { display: none; }
+.swipe > li { flex: 0 0 84%; display: flex; scroll-snap-align: start; }
+.swipe .notice { display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-half); }
+
 /* Fixed actions under a scrolling screen */
 /* Toast: confirms something that just worked, then goes away */
 .toast { margin: 0; padding: var(--space-2); border-radius: var(--corner-small); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-medium); }

@@ -12,6 +12,10 @@ Open `prototype/index.html` in any browser. It is one file with no build step an
 
 To demo login problems, use ITS number `00000000` (no access) or code `000000` (wrong code).
 
+## Visual directions
+
+`prototype/directions.html` shows three looks (Familiar, Festive, Clear) on the same Home, Calendar and RSVP screens, for the team to react to. None is chosen yet. It loads typefaces from Google Fonts, so open it online to see the intended type.
+
 ## Source
 
 "Anjuman-E-Saifee Chicago Mobile Application: Phased requirements", 22 December 2026. Requirement IDs in the prototype match that document.

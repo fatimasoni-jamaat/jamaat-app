@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
 <link rel="stylesheet" href="../design/tokens.css?v=ebeb1c10">
-<link rel="stylesheet" href="../design/components.css?v=ee68105e">
+<link rel="stylesheet" href="../design/components.css?v=239f2249">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -67,7 +67,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .phone .status i{width:84px;height:8px;border-radius:4px;background:var(--color-text);opacity:.25}
 .phone .scr{flex:1;overflow:auto;outline:0}
 .phone .back{margin-left:-16px}
-.phone .actions{position:relative}.phone .toast{position:absolute;inset:auto 16px calc(100% + 16px);pointer-events:none}
+.phone .top{position:relative}.phone .toast{position:absolute;inset:calc(100% + 16px) 8px auto;min-height:calc(var(--size-date) + 16px);display:grid;align-items:center;pointer-events:none} /* covers the date row exactly, never the count */
 .phone .week{display:flex;align-items:center;justify-content:space-between}.week b{flex:1;min-width:0;text-align:center}
 .phone .img{height:112px;border-radius:var(--corner-small);background:var(--color-soft);display:grid;place-items:center;font-size:var(--text-caption);color:var(--color-text-quiet)}
 .phone .logo{width:88px;height:88px}
@@ -308,7 +308,7 @@ const evRow=id=>{const e=EV[id];return evBtn(`data-act="open:${id}"`,e.w,e.d,e.m
 const evs=a=>list(a,'events');
 
 /* ================= screens =================
-   t title, top picture, name and line for the header instead of the title, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
+   t title, title a title that changes (the event's name), top picture, name and line for the header, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
 const SC={
 login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here. Try 00000000 to see someone without access. WhatsApp, text and email match what the ITS site offers today, and all three start ticked so nobody has to choose. Requirement 1.1 mentions only the phone number, so email needs the team’s agreement. The logo is a placeholder.',
  b:()=>`<div class="img logo"><span>Logo</span></div><h3 class="big">Log in with your ITS number</h3><p class="quiet-text">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset><legend class="strong-text">Send the code by</legend><div class="tiles">${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="tile"><input type="checkbox" data-tick="via.${k}" ${flag('via.'+k)} ${S.via[k]?'checked':''}>${ic(k)}${mid(l)}<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5"/></svg></span></label>`).join('')}</div></fieldset><p class="quiet-text">New phone number? Update it in ITS, or ask the Jamaat office.</p>`,
@@ -341,8 +341,8 @@ calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['order','month','misr
  b:()=>`<div class="sizes" role="group" aria-label="View">${choice('Week','view=week',S.view==='week')}${choice('Month','view=month',S.view==='month')}</div>
  <div class="choices" role="group" aria-label="Show">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
  ${S.view==='month'?monthView():weekView()}`},
-event:{t:'Event',top:()=>{const e=EV[S.ev];return[tile(e.d,e.miq),e.n,dayTime(e.d,e.t+(e.miq?', Miqaat':''))]},tab:'calendar',up:'calendar',r:()=>S.phase===3?['1.13','3.4','1.14','1.15']:['1.13','1.14','1.15'],q:['place','menu','rsvp','cutoff'],a:'Everything happens here: read the menu, check the number, tap RSVP. The number starts on your answer, then the one you gave last time, then your household in Rock. One answer per household, up to 12. In phase three, Iftar and Niyaz get their own counts (3.4). Meals without a menu say so. Events without food, such as the craft morning, show no menu.',
- b:()=>{const e=EV[S.ev];return `${e.menu||e.food?`<h3 class="heading">Menu</h3>${e.menu?list(e.menu,'dishes'):'<p class="quiet-text">The organizer has not added a menu yet.</p>'}`:''}${e.rsvp?counts(e):'<p class="quiet-text">You do not need to RSVP for this event.</p>'}`},
+event:{t:'Event',title:()=>EV[S.ev].n,tab:'calendar',up:'calendar',r:()=>S.phase===3?['1.13','3.4','1.14','1.15']:['1.13','1.14','1.15'],q:['place','menu','rsvp','cutoff'],a:'Everything happens here: read the menu, check the number, tap RSVP. The number starts on your answer, then the one you gave last time, then your household in Rock. One answer per household, up to 12. In phase three, Iftar and Niyaz get their own counts (3.4). Meals without a menu say so. Events without food, such as the craft morning, show no menu.',
+ b:()=>{const e=EV[S.ev];return `<div class="event">${tile(e.d,e.miq)}<div class="words"><b>${dayTime(e.d,e.t)}</b>${e.miq?'<span class="caption">Miqaat</span>':''}</div></div>${e.menu||e.food?`<h3 class="heading">Menu</h3>${e.menu?list(e.menu,'dishes'):'<p class="quiet-text">The organizer has not added a menu yet.</p>'}`:''}${e.rsvp?counts(e):'<p class="quiet-text">You do not need to RSVP for this event.</p>'}`},
  f:()=>{const e=EV[S.ev];if(!e.rsvp)return'';const n=parts(e)?'':pick().n;
  return `${act(S.rsvp[S.ev]?`Update RSVP${n&&` to ${n}`}`:`RSVP${n&&` for ${n}`}`,'saversvp','go')}${act('We are not going','norsvp')}<p class="quiet-text">Answer or change by: cutoff to be agreed</p>`}},
 myrsvps:{t:'My RSVPs',tab:'calendar',up:'calendar',r:['1.14','1.15'],
@@ -507,7 +507,7 @@ function screen(id){
  const s=SC[id],tabs=[['home','Home','home'],['calendar','Calendar','cal'],['notices','Notices','bell']];if(S.phase>1)tabs.push(['services','Services','grid']);
  const root=tabs.some(t=>t[0]===id),hd=s.top&&s.top(),f=(S.did?`<p class="team-note">In the real app, this ${S.did}.</p>`:'')+(s.f?s.f():'');
  const back=!root&&(s.up||hist.length)?`<button class="icon-btn back" data-back aria-label="Back" title="Back">${ic('l')}</button>`:'';
- return `<div class="top lace over ${root?'':'sub'}"><div class="status"><i></i></div><div class="line">${back}${hd?`${hd[0]}<div class="who"><h2 tabindex="-1">${hd[1]}</h2><p class="caption">${hd[2]}</p></div>`:`<h2 tabindex="-1">${s.t}</h2>`}${root?`<button class="profile" data-go="me" aria-label="${NAME}, your profile" title="Your profile">${avatar}${mid(NAME)}</button>`:''}</div>${s.sub?`<p class="caption">${s.sub}</p>`:''}</div><div class="scr screen stack" tabindex="-1">${s.b()}</div>${f?`<div class="actions">${S.done?`<p class="toast">RSVP saved. ${answer(S.ev)}</p>`:''}${f}</div>`:''}${s.bare?'':`<nav class="tabbar nav" aria-label="App">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${mid(t[1])}</button>`).join('')}</nav>`}`}
+ return `<div class="top lace over ${root?'':'sub'}"><div class="status"><i></i></div><div class="line">${back}${hd?`${hd[0]}<div class="who"><h2 tabindex="-1">${hd[1]}</h2><p class="caption">${hd[2]}</p></div>`:`<h2 tabindex="-1">${s.title?s.title():s.t}</h2>`}${root?`<button class="profile" data-go="me" aria-label="${NAME}, your profile" title="Your profile">${avatar}${mid(NAME)}</button>`:''}</div>${s.sub?`<p class="caption">${s.sub}</p>`:''}${S.done?`<p class="toast">RSVP saved. ${answer(S.ev)}</p>`:''}</div><div class="scr screen stack" tabindex="-1">${s.b()}</div>${f?`<div class="actions">${f}</div>`:''}${s.bare?'':`<nav class="tabbar nav" aria-label="App">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${mid(t[1])}</button>`).join('')}</nav>`}`}
 let shown='',told='';
 /* read out by screen readers; nothing appears on screen */
 const say=t=>{$('#say').textContent=t};

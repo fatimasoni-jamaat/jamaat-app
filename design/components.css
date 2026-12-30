@@ -85,11 +85,6 @@ button.notice:active { background: var(--color-soft-pressed); }
 .notice.error { background: var(--color-error-soft); color: var(--color-error); }
 .notice.error .caption { color: inherit; }
 
-/* Number picker */
-.picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-1); }
-.picker button { display: grid; place-items: center; min-height: var(--height-control); padding: 0; border: 0; border-radius: var(--corner-small); background: var(--color-soft); font-size: var(--text-heading); font-weight: var(--weight-medium); }
-.picker button:active { background: var(--color-soft-pressed); }
-.picker [aria-pressed=true] { background: var(--color-action); color: var(--color-on-action); }
 
 /* Text field and code entry */
 .field { display: grid; gap: var(--space-1); }
@@ -199,6 +194,8 @@ button.row .end, button.row .icon { color: var(--color-action); }
 .meter i { display: block; height: 100%; background: var(--color-action); }
 
 /* Fixed actions under a scrolling screen */
+/* Toast: confirms something that just worked, then goes away */
+.toast { margin: 0; padding: var(--space-2); border-radius: var(--corner-small); background: var(--color-action); color: var(--color-on-action); font-weight: var(--weight-medium); }
 .actions { flex: none; display: grid; gap: var(--space-1); padding: var(--space-2); border-top: var(--line) solid var(--color-tint); background: var(--color-page); }
 
 /* Spacing between parts of a screen */
@@ -210,7 +207,7 @@ button.row .end, button.row .icon { color: var(--color-action); }
 
 /* High contrast mode drops backgrounds, so edges and selected states need lines and system colours */
 @media (forced-colors: active) {
-  .app button:not(.event, .icon-btn, .profile), .reach a, .chip, .date, .card, .notice { border: var(--line) solid; }
+  .app button:not(.event, .icon-btn, .profile), .reach a, .chip, .date, .card, .notice, .toast { border: var(--line) solid; }
   .app [aria-pressed=true], .app .nav [aria-current=page], .date.main { forced-color-adjust: none; background: Highlight; color: HighlightText; }
   .app :disabled { color: GrayText; }
   .check input { appearance: auto; -webkit-appearance: auto; }

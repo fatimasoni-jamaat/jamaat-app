@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="tokens.css?v=ebeb1c10">
-<link rel="stylesheet" href="components.css?v=818f7f8f">
+<link rel="stylesheet" href="components.css?v=239f2249">
 <style>
 /* Styles for this page only. The app's own styles are in the two files above. */
 *{box-sizing:border-box}
@@ -65,8 +65,7 @@ const chip=(t,c='')=>`<span class="chip ${c}">${l(t)}</span>`;
 const date=(w,d,m)=>`<div class="date ${m?'main':''}">${l(w)}<b class="label">${d}</b></div>`;
 const ev=(w,d,t,s,m,st='')=>`<div class="event">${date(w,d,m)}<div class="words"><b>${t}</b><span class="caption">${s}</span></div>${st}</div>`;
 const card=c=>`<div class="card ${c}"><p class="caption">Waiting for your answer</p><h3>Iftar and Niyaz</h3><p>Wed, Feb 10, 5:00 PM</p>${btn('See menu and RSVP')}</div>`;
-let num=3,uid=0;
-const picker=()=>`<div class="picker" role="group" aria-label="How many are coming">${[1,2,3,4,5,6,7,8].map(i=>`<button type="button" data-n="${i}" aria-pressed="${i===num}">${l(i)}</button>`).join('')}</div>`;
+let uid=0;
 const field=(t,v,{c='',p='',a=''}={})=>{const i='f'+ ++uid;return`<div class="field ${c}"><label for="${i}">${t}</label><input id="${i}" inputmode="numeric" autocomplete="off" value="${v}" ${a} ${p?`aria-invalid="true" aria-describedby="${i}e"`:''}>${p?`<p class="problem" id="${i}e">${p}</p>`:''}</div>`};
 const tile=(k,t,on,a='')=>`<label class="tile"><input type="checkbox" ${on?'checked':''} ${a}>${ic(k)}${l(t)}<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5"/></svg></span></label>`;
 const top_=(t,s)=>`<div class="top lace"><h2>${t}</h2><p class="caption">${s}</p></div>`;
@@ -88,13 +87,13 @@ sec('On real screens','The components below, put together. Change a setting and 
 +sec('Month','For looking further ahead. Dark days have a Miqaat, grey days have other events. The ringed day is open.',fig('Two weeks shown',`<div class="month" role="group" aria-label="Days with events">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<b aria-hidden="true">${w}</b>`).join('')}${[8,9,10,11,12,13,14,15,16,17,18,19,20,21].map(n=>[8,10,11,15,19].includes(n)?`<button type="button" class="main" aria-pressed="${n===10}" aria-label="February ${n}, Miqaat"><span class="label">${n}</span></button>`:[9,13,21].includes(n)?`<button type="button" aria-pressed="false" aria-label="February ${n}"><span class="label">${n}</span></button>`:`<span aria-hidden="true"><span class="label">${n}</span></span>`).join('')}</div>`))
 +sec('Card','For the one thing the member should do next.',fig('Soft, lace',card('lace'))+fig('Soft, plain',card(''))+fig('Strong, lace',card('strong lace')))
 +sec('Notice','For news and problems that affect the whole screen.',fig('News','<div class="notice"><b>Relay on Friday, Feb 19: arrive early</b><span class="caption">Pinned notice</span></div>')+fig('Problem','<div class="notice error"><b>Your RSVP was not saved</b><span class="caption">Check your connection and try again.</span></div>'))
-+sec('Number picker','For small counts. Tap to try it.',fig('One selected',picker()))
 +sec('Text field and code entry','The label always stays visible. A problem says what to do next.',fig('Filled in',field('ITS number','12345678'))+fig('Problem',field('ITS number','1234',{c:'error',p:'Enter all 8 digits of your ITS number.'}))+fig('Not available',field('ITS number','12345678',{a:'disabled'}))+fig('Code',field('6-digit code','123456',{c:'code'})))
 +sec('Checkbox tile','For choosing one or more. The whole tile can be tapped.',fig('One selected',`<div class="tiles">${tile('wa','WhatsApp',1)}${tile('sms','Text',0)}${tile('em','Email',0)}</div>`)+fig('Not available',`<div class="tiles">${tile('wa','WhatsApp',0,'disabled')}</div>`))
 +sec('Checkbox with a sentence','For one yes or no choice that needs explaining.',fig('Ticked','<label class="check"><input type="checkbox" checked><span>Hide my name<span class="caption">The committee will see “A member”.</span></span></label>')+fig('Not ticked','<label class="check"><input type="checkbox"><span>Hide my name<span class="caption">The committee will see “A member”.</span></span></label>'))
 +sec('Choice chips','For filters and single answers. Taller than plain chips because you tap them.',fig('One selected',`<div class="choices">${['All','Miqaat','Social'].map((x,i)=>`<button type="button" aria-pressed="${!i}">${l(x)}</button>`).join('')}</div>`)+fig('Not available',`<div class="choices"><button type="button" disabled>${l('6:00 PM')}</button></div>`))
 +sec('Size picker','For one choice from a short, fixed set.',fig('One selected',`<div class="sizes">${['None','Small','Medium','Large'].map((x,i)=>`<button type="button" aria-pressed="${i===2}">${l(x)}</button>`).join('')}</div>`))
-+sec('Stepper','For two or more counts on one screen. Use the number picker when there is only one.',fig('Count',`<div class="stepper"><span class="words">Iftar<span class="caption">5:00 PM</span></span><button type="button" aria-label="One fewer">${l('−')}</button><output>3</output><button type="button" aria-label="One more">${l('+')}</button></div>`))
++sec('Stepper','For small counts. It starts on the most likely number, so most people only need to save. Tap to try it.',fig('Count',`<div class="stepper"><span class="words">Iftar<span class="caption">5:00 PM</span></span><button type="button" aria-label="One fewer">${l('−')}</button><output>3</output><button type="button" aria-label="One more">${l('+')}</button></div>`))
++sec('Toast','Confirms something that just worked, then goes away after a few seconds. The result also stays on the page.',fig('Saved',`<p class="toast">RSVP saved. Going, 4 people</p>`))
 +sec('List row','A row you can tap ends in an arrow.',fig('Can be tapped',`<div class="rows"><button type="button" class="row"><span class="words"><b>My household</b><span class="caption">4 people</span></span><span class="end">View</span>${ic('r')}</button></div>`)+fig('With its own actions',`<div class="rows"><div class="row"><span class="words"><b>Lost and found</b><span class="caption">Front office</span></span><span class="reach"><a href="tel:+13125550111" aria-label="Call, Lost and found">${ic('phone')}<span class="label">Call</span></a><a href="sms:+13125550111" aria-label="Message, Lost and found">${ic('sms')}<span class="label">Message</span></a></span></div></div>`)+fig('Information only','<div class="rows"><div class="row"><span class="words"><b>Read</b></span><span class="end">512</span></div></div>'))
 +sec('Door','A large tile that leads to a section.',fig('Pair','<div class="doors"><button type="button">FMB meals<span class="caption">Menu, sizes, cancel</span></button><button type="button">Businesses<span class="caption">Find local services</span></button></div>'))
 +sec('Header and bottom navigation','The open tab is filled in and bold, not only coloured.',fig('Header',top_('Calendar','February 8 to 14'))+fig('Header below a tab',`<div class="top sub lace"><div class="line"><button type="button" class="icon-btn" aria-label="Back">${ic('l')}</button><h2>My household</h2></div></div>`)+fig('Navigation',nav('cal')));}
@@ -108,7 +107,7 @@ panel.addEventListener('change',e=>{S[e.target.name]=e.target.value;said.textCon
 panel.addEventListener('submit',e=>e.preventDefault());
 reset.onclick=()=>{SET.forEach(([k,,,,d])=>S[k]=d);said.textContent='';apply()};
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);said.textContent='Copied'}catch(e){said.textContent='Select the text above and copy it'}};
-main.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b){num=+b.dataset.n;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+main.addEventListener('click',e=>{const b=e.target.closest('.stepper button');if(b){const o=b.parentElement.querySelector('output');o.textContent=Math.max(1,Math.min(12,+o.textContent+(b.textContent==='+'?1:-1)))}});
 build();apply();
 </script>
 </body>

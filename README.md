@@ -45,7 +45,7 @@ All names, events, menus, businesses and numbers are invented. Nothing connects 
 ## Assumptions to confirm
 
 - Login codes go out by WhatsApp, text and email, as on the ITS site. Requirement 1.1 mentions only the phone number.
-- One RSVP per household, with a headcount.
+- One RSVP per household, with a headcount set on the event page. It starts on the current answer, then last time's number, then the household size.
 - Household details are view-only in phase one and editable in phase two. The document's summary and requirement 2.4 disagree on the phase.
 - The header shows the member's ITS photo and first name. The document does not mention photos, so the team needs to confirm that the app can show them and where they come from.
 - Key contacts sit under the member's profile from phase one, marked as optional. The team still needs to decide when they come in: the document mentions them only as the minimum if the phase two directory is delayed (2.3), and asks whether to move them up.

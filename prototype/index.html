@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jamaat app: low-fi prototype</title>
 <link rel="stylesheet" href="../design/tokens.css?v=ebeb1c10">
-<link rel="stylesheet" href="../design/components.css?v=239f2249">
+<link rel="stylesheet" href="../design/components.css?v=ee68105e">
 <style>
 /* The workbench around the phone. Blue = our notes about the design, never part of the app. */
 /* Low-fi on purpose: black and white, plain edges, the phone's own typeface, so the talk stays on the flow.
@@ -67,7 +67,7 @@ h1,h2,h3,h4,p,ul,ol,dl,dd{margin:0}
 .phone .status i{width:84px;height:8px;border-radius:4px;background:var(--color-text);opacity:.25}
 .phone .scr{flex:1;overflow:auto;outline:0}
 .phone .back{margin-left:-16px}
-.phone .top{position:relative}.phone .toast{position:absolute;inset:calc(100% + 8px) 16px auto;pointer-events:none}
+.phone .actions{position:relative}.phone .toast{position:absolute;inset:auto 16px calc(100% + 16px);pointer-events:none}
 .phone .week{display:flex;align-items:center;justify-content:space-between}.week b{flex:1;min-width:0;text-align:center}
 .phone .img{height:112px;border-radius:var(--corner-small);background:var(--color-soft);display:grid;place-items:center;font-size:var(--text-caption);color:var(--color-text-quiet)}
 .phone .logo{width:88px;height:88px}
@@ -298,14 +298,17 @@ function monthView(){const name=S.mon?'March':'February',sel=+S.day,cell=d=>{con
  +'<p class="team-note">Month view is not in the requirements. Ask the team if members need it, and in which phase.</p>'}
 /* blue, because it is a note for the team and not part of the app */
 const optional=()=>S.phase===1?'<p class="team-note">Key contacts: optional in phase one. Ask the team when this should come in.</p>':'';
-/* the top of a single event: date tile, name, then day and time on one line */
-const evHead=(n,d,m,s)=>`<div class="event"><span class="date ${m?'main':''}">${mid('Feb')}<b class="label">${d}</b></span><div class="words"><h3 class="big">${n}</h3><p class="caption">${WD[(d-1)%7]}, ${s}</p></div></div>`;
+/* the date tile, and the line that goes with it */
+const tile=(d,m)=>`<span class="date ${m?'main':''}">${mid('Feb')}<b class="label">${d}</b></span>`;
+const dayTime=(d,s)=>`${WD[(d-1)%7]}, ${s}`;
+/* one event inside a screen that has its own title */
+const evHead=(n,d,m,s)=>`<div class="event">${tile(d,m)}<div class="words"><h3 class="big">${n}</h3><p class="caption">${dayTime(d,s)}</p></div></div>`;
 const evBtn=(at,w,d,m,n,s,g)=>`<button class="event" ${at}><span class="date ${m?'main':''}">${mid(w)}<b class="label">${d}</b></span><span class="words"><b>${n}</b><span class="caption">${s}</span></span>${g?`<span class="chip status ${g[1]}">${mid(g[0])}${g[1]==='ask'?'<span class="sr-only">, not answered yet</span>':''}</span>`:''}</button>`;
 const evRow=id=>{const e=EV[id];return evBtn(`data-act="open:${id}"`,e.w,e.d,e.miq,e.n,`${e.t}${e.miq?', Miqaat':''}${S.rsvp[id]&&S.rsvp[id].p?`. ${answer(id)}`:''}`,tag_(id))};
 const evs=a=>list(a,'events');
 
 /* ================= screens =================
-   t title, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
+   t title, top picture, name and line for the header instead of the title, tab active tab, up parent, r requirement IDs, q open questions, a our assumption, b body, f sticky footer */
 const SC={
 login:{t:'Log in',bare:1,r:['1.1','1.2','1.6'],a:'Any 8-digit number works here. Try 00000000 to see someone without access. WhatsApp, text and email match what the ITS site offers today, and all three start ticked so nobody has to choose. Requirement 1.1 mentions only the phone number, so email needs the team’s agreement. The logo is a placeholder.',
  b:()=>`<div class="img logo"><span>Logo</span></div><h3 class="big">Log in with your ITS number</h3><p class="quiet-text">We will send a code to the phone and email ITS has for you. You do not need a password.</p>${err()}${inp('ITS number','its','8 digits','inputmode="numeric" maxlength="8"')}<fieldset><legend class="strong-text">Send the code by</legend><div class="tiles">${[['wa','WhatsApp'],['sms','Text'],['em','Email']].map(([k,l])=>`<label class="tile"><input type="checkbox" data-tick="via.${k}" ${flag('via.'+k)} ${S.via[k]?'checked':''}>${ic(k)}${mid(l)}<span class="tick"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.5 3.5L13 5"/></svg></span></label>`).join('')}</div></fieldset><p class="quiet-text">New phone number? Update it in ITS, or ask the Jamaat office.</p>`,
@@ -338,8 +341,8 @@ calendar:{t:'Calendar',tab:'calendar',r:['1.12','1.14'],q:['order','month','misr
  b:()=>`<div class="sizes" role="group" aria-label="View">${choice('Week','view=week',S.view==='week')}${choice('Month','view=month',S.view==='month')}</div>
  <div class="choices" role="group" aria-label="Show">${choice('All events','mine=0',!+S.mine)}${choice('My RSVPs','mine=1',+S.mine)}</div>
  ${S.view==='month'?monthView():weekView()}`},
-event:{t:'Event',tab:'calendar',up:'calendar',r:()=>S.phase===3?['1.13','3.4','1.14','1.15']:['1.13','1.14','1.15'],q:['place','menu','rsvp','cutoff'],a:'Everything happens here: read the menu, check the number, tap RSVP. The number starts on your answer, then the one you gave last time, then your household in Rock. One answer per household, up to 12. In phase three, Iftar and Niyaz get their own counts (3.4). Meals without a menu say so. Events without food, such as the craft morning, show no menu.',
- b:()=>{const e=EV[S.ev];return `${evHead(e.n,e.d,e.miq,e.t+(e.miq?', Miqaat':''))}${e.menu||e.food?`<h3 class="heading">Menu</h3>${e.menu?list(e.menu,'dishes'):'<p class="quiet-text">The organizer has not added a menu yet.</p>'}`:''}${e.rsvp?counts(e):'<p class="quiet-text">You do not need to RSVP for this event.</p>'}`},
+event:{t:'Event',top:()=>{const e=EV[S.ev];return[tile(e.d,e.miq),e.n,dayTime(e.d,e.t+(e.miq?', Miqaat':''))]},tab:'calendar',up:'calendar',r:()=>S.phase===3?['1.13','3.4','1.14','1.15']:['1.13','1.14','1.15'],q:['place','menu','rsvp','cutoff'],a:'Everything happens here: read the menu, check the number, tap RSVP. The number starts on your answer, then the one you gave last time, then your household in Rock. One answer per household, up to 12. In phase three, Iftar and Niyaz get their own counts (3.4). Meals without a menu say so. Events without food, such as the craft morning, show no menu.',
+ b:()=>{const e=EV[S.ev];return `${e.menu||e.food?`<h3 class="heading">Menu</h3>${e.menu?list(e.menu,'dishes'):'<p class="quiet-text">The organizer has not added a menu yet.</p>'}`:''}${e.rsvp?counts(e):'<p class="quiet-text">You do not need to RSVP for this event.</p>'}`},
  f:()=>{const e=EV[S.ev];if(!e.rsvp)return'';const n=parts(e)?'':pick().n;
  return `${act(S.rsvp[S.ev]?`Update RSVP${n&&` to ${n}`}`:`RSVP${n&&` for ${n}`}`,'saversvp','go')}${act('We are not going','norsvp')}<p class="quiet-text">Answer or change by: cutoff to be agreed</p>`}},
 myrsvps:{t:'My RSVPs',tab:'calendar',up:'calendar',r:['1.14','1.15'],
@@ -348,7 +351,7 @@ count:{t:'RSVP count',tab:'home',up:'me',r:['1.16'],q:['rsvp'],a:'Only organizer
  b:()=>{const r=S.rsvp.c,n=r?(r.p?r.p[1]:r.n):0;return `${evHead(EV.c.n,10,1,'5:00 PM, Miqaat')}<div class="card"><p class="caption">People coming</p><h3>${212+n}</h3></div>${rows([row('Households answered','','58'),row('Not going','','9'),row('Last updated','','Just now')])}`}},
 contacts:{t:'Key contacts',tab:'home',up:'me',r:['2.3'],q:()=>S.phase===1?['contacts','keeper','msgapp']:['keeper','msgapp'],a:'Optional in phase one, until the team decides. The document only mentions key contacts as the minimum if the phase two directory is delayed. They sit under the member’s profile so they do not need the Services tab, and they stay here in later phases.',
  b:()=>`${optional()}<p class="quiet-text">Whom to ask about what.</p>${rows(CONTACTS.map((c,i)=>reach(c[0],c[1],callMsg('the '+c[1],10+i))))}`},
-me:{t:NAME,sub:'ITS ending in 0001',photo:1,tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16','2.3']:['2.4','2.5','1.4','2.3'],q:()=>S.phase===1?['photo','hhphase','contacts']:['photo'],a:'The photo is meant to be the one ITS already has, so members do not upload another. Anyone without a photo sees the person icon. The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
+me:{t:NAME,top:()=>[avatar,NAME,'ITS ending in 0001'],tab:'home',up:'home',r:()=>S.phase===1?['1.4','1.16','2.3']:['2.4','2.5','1.4','2.3'],q:()=>S.phase===1?['photo','hhphase','contacts']:['photo'],a:'The photo is meant to be the one ITS already has, so members do not upload another. Anyone without a photo sees the person icon. The document’s summary lists household details in phase one, while requirement 2.4 is in phase two. Here, phase one shows the household and phase two lets you change it.',
  b:()=>`${rows([row('My household','4 people',S.phase>1?'View or change':'View','data-go="household"'),row('My RSVPs',Object.keys(S.rsvp).length+' answered','','data-go="myrsvps"'),...(S.phase>1?[row('Contributions and pledges','View only','','data-go="money"')]:[]),row('Key contacts','Whom to ask about what','','data-go="contacts"')])}${optional()}<h3 class="heading">Events I organize</h3>${rows([row('Iftar and Niyaz, Wed, Feb 10','','See count','data-go="count"')])}`,
  f:()=>act('Log out','logout')},
 
@@ -502,9 +505,9 @@ const $=s=>document.querySelector(s);
 const val=v=>typeof v==='function'?v():v;
 function screen(id){
  const s=SC[id],tabs=[['home','Home','home'],['calendar','Calendar','cal'],['notices','Notices','bell']];if(S.phase>1)tabs.push(['services','Services','grid']);
- const root=tabs.some(t=>t[0]===id),f=(S.did?`<p class="team-note">In the real app, this ${S.did}.</p>`:'')+(s.f?s.f():'');
+ const root=tabs.some(t=>t[0]===id),hd=s.top&&s.top(),f=(S.did?`<p class="team-note">In the real app, this ${S.did}.</p>`:'')+(s.f?s.f():'');
  const back=!root&&(s.up||hist.length)?`<button class="icon-btn back" data-back aria-label="Back" title="Back">${ic('l')}</button>`:'';
- return `<div class="top lace over ${root?'':'sub'}"><div class="status"><i></i></div><div class="line">${back}${s.photo?`${avatar}<div class="who"><h2 tabindex="-1">${s.t}</h2><p class="caption">${s.sub}</p></div>`:`<h2 tabindex="-1">${s.t}</h2>`}${root?`<button class="profile" data-go="me" aria-label="${NAME}, your profile" title="Your profile">${avatar}${mid(NAME)}</button>`:''}</div>${s.sub&&!s.photo?`<p class="caption">${s.sub}</p>`:''}${S.done?`<p class="toast">RSVP saved. ${answer(S.ev)}</p>`:''}</div><div class="scr screen stack" tabindex="-1">${s.b()}</div>${f?`<div class="actions">${f}</div>`:''}${s.bare?'':`<nav class="tabbar nav" aria-label="App">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${mid(t[1])}</button>`).join('')}</nav>`}`}
+ return `<div class="top lace over ${root?'':'sub'}"><div class="status"><i></i></div><div class="line">${back}${hd?`${hd[0]}<div class="who"><h2 tabindex="-1">${hd[1]}</h2><p class="caption">${hd[2]}</p></div>`:`<h2 tabindex="-1">${s.t}</h2>`}${root?`<button class="profile" data-go="me" aria-label="${NAME}, your profile" title="Your profile">${avatar}${mid(NAME)}</button>`:''}</div>${s.sub?`<p class="caption">${s.sub}</p>`:''}</div><div class="scr screen stack" tabindex="-1">${s.b()}</div>${f?`<div class="actions">${S.done?`<p class="toast">RSVP saved. ${answer(S.ev)}</p>`:''}${f}</div>`:''}${s.bare?'':`<nav class="tabbar nav" aria-label="App">${tabs.map(t=>`<button data-go="${t[0]}" ${s.tab===t[0]?'aria-current="page"':''}>${ic(t[2]+(s.tab===t[0]?'F':''))}${mid(t[1])}</button>`).join('')}</nav>`}`}
 let shown='',told='';
 /* read out by screen readers; nothing appears on screen */
 const say=t=>{$('#say').textContent=t};
@@ -519,7 +522,7 @@ function draw(focus){
  if(S.err)(ph.querySelector('[aria-invalid]')||h).focus();
  else if(stay&&b&&!typing){const e=ph.querySelector(b);(e&&!e.disabled?e:ph.querySelector('.week button:not(:disabled)')||h).focus({preventScroll:true})}
  else if(!stay&&focus)h.focus({preventScroll:true});
- document.title=`${SC[cur].t}, Jamaat app low-fi prototype`;
+ document.title=`${h.textContent}, Jamaat app low-fi prototype`;
  shown=cur;side(stay?news(sc,before,b):'')}
 /* while someone types, replace everything except the field, so it is not read out again on every letter */
 function around(old,a,b){

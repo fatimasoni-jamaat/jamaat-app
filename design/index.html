@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Baloo+Bhaijaan+2:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="tokens.css?v=ebeb1c10">
-<link rel="stylesheet" href="components.css?v=239f2249">
+<link rel="stylesheet" href="components.css?v=dc7ed1f8">
 <style>
 /* Styles for this page only. The app's own styles are in the two files above. */
 *{box-sizing:border-box}
@@ -95,7 +95,7 @@ sec('On real screens','The components below, put together. Change a setting and 
 +sec('Stepper','For small counts. It starts on the most likely number, so most people only need to save. Tap to try it.',fig('Count',`<div class="stepper"><span class="words">Iftar<span class="caption">5:00 PM</span></span><button type="button" aria-label="One fewer">${l('−')}</button><output>3</output><button type="button" aria-label="One more">${l('+')}</button></div>`))
 +sec('Toast','Confirms something that just worked, then goes away after a few seconds. The result also stays on the page.',fig('Saved',`<p class="toast">RSVP saved. Going, 4 people</p>`))
 +sec('List row','A row you can tap ends in an arrow.',fig('Can be tapped',`<div class="rows"><button type="button" class="row"><span class="words"><b>My household</b><span class="caption">4 people</span></span><span class="end">View</span>${ic('r')}</button></div>`)+fig('With its own actions',`<div class="rows"><div class="row"><span class="words"><b>Lost and found</b><span class="caption">Front office</span></span><span class="reach"><a href="tel:+13125550111" aria-label="Call, Lost and found">${ic('phone')}<span class="label">Call</span></a><a href="sms:+13125550111" aria-label="Message, Lost and found">${ic('sms')}<span class="label">Message</span></a></span></div></div>`)+fig('Information only','<div class="rows"><div class="row"><span class="words"><b>Read</b></span><span class="end">512</span></div></div>'))
-+sec('Door','A large tile that leads to a section.',fig('Pair','<div class="doors"><button type="button">FMB meals<span class="caption">Menu, sizes, cancel</span></button><button type="button">Businesses<span class="caption">Find local services</span></button></div>'))
++sec('Door','A large tile that leads to a section.',fig('Pair','<div class="doors"><button type="button">Member directory<span class="caption">Search for a member</span></button><button type="button">Businesses<span class="caption">Find local services</span></button></div>'))
 +sec('Header and bottom navigation','The open tab is filled in and bold, not only coloured.',fig('Header',top_('Calendar','February 8 to 14'))+fig('Header below a tab',`<div class="top sub lace"><div class="line"><button type="button" class="icon-btn" aria-label="Back">${ic('l')}</button><h2>My household</h2></div></div>`)+fig('Navigation',nav('cal')));}
 panel.innerHTML+=SET.map(([k,n,,c])=>`<label>${n}<select name="${k}">${c.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select></label>`).join('')+'<button type="button" id="reset">Reset</button><div><b>Your settings</b><pre id="out" tabindex="0"></pre></div><button type="button" id="copy">Copy settings</button><span id="said" role="status"></span>';
 function apply(){SET.forEach(([k,,t])=>{panel.elements[k].value=S[k];k==='palette'?root.dataset.palette=S[k]:root.style.setProperty(t,k==='font'?FONTS[S[k]]:S[k])});root.style.setProperty('--set-font-shift',SHIFT[S.font]);

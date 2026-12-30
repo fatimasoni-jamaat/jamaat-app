@@ -113,8 +113,8 @@ button.notice:active { background: var(--color-soft-pressed); }
 /* Top header and bottom navigation */
 .top { padding: var(--space-3) var(--space-2) var(--space-2); background: var(--color-tint); --lace-color: var(--color-trim); }
 .top h2 { font-size: var(--text-title); font-weight: var(--weight-bold); line-height: var(--leading-tight); }
-.nav { display: flex; background: var(--color-bar); padding: var(--space-half) 0; }
-.nav button { flex: 1; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: var(--height-control); padding: var(--space-half) 0; border: 0; background: none; font-size: var(--text-tab); color: var(--color-text-quiet); }
+.nav { display: flex; flex-wrap: wrap; column-gap: var(--space-half); background: var(--color-bar); padding: var(--space-half) var(--space-1); }
+.nav button { flex: 1 1 0; min-width: max-content; display: grid; justify-items: center; align-content: center; gap: var(--space-1); min-height: var(--height-control); padding: var(--space-half) 0; border: 0; background: none; font-size: var(--text-tab); color: var(--color-text-quiet); }
 .nav [aria-current=page] { color: var(--color-action); font-weight: var(--weight-bold); }
 
 /* Compact header for screens below a tab: back button, then a smaller title */

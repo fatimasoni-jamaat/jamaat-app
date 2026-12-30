@@ -50,6 +50,6 @@ All names, events, menus, businesses and numbers are invented. Nothing connects 
 - The header shows the member's ITS photo and first name. The document does not mention photos, so the team needs to confirm that the app can show them and where they come from.
 - Key contacts sit under the member's profile from phase one, marked as optional. The team still needs to decide when they come in: the document mentions them only as the minimum if the phase two directory is delayed (2.3), and asks whether to move them up.
 - The calendar opens on the week, as requirement 1.12 describes. A Month option is added as a question for the team, because the document does not mention one.
-- Phases two and three add a single Services tab, so existing tabs never move.
+- Phase two adds two tabs after the first three: FMB for meals, and Services for everything else phases two and three add. The document does not describe the tabs.
 - Address changes are approved in Rock before they are saved.
 - Tiffin size names, business categories, help contacts, code expiry and attempt limits are placeholders.
